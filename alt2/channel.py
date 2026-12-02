@@ -197,6 +197,8 @@ def item_feed(ytc_id,page):
     order = 'newest'
     videocount = db_session.query(func.count(MvVideo.extractor_data)).filter_by(source_extractor_data=ytc_id).scalar()
     channel = db_session.execute(select(MvChannel).filter(MvChannel.extractor_data == ytc_id)).scalar_one_or_none()
+    if channel is None:
+        abort(404)
     videos = channeli_videos_newest(ytc_id, PER_PAGE, offset)
     if not videos and page != 1:
         abort(404)

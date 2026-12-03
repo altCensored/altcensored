@@ -5,7 +5,7 @@ import re
 from flask import (
     Blueprint, render_template, request, make_response, session, current_app, abort, flash, jsonify, redirect, url_for)
 from markupsafe import Markup
-from sqlalchemy import func, text, case, select
+from sqlalchemy import func, text, case, select, nullslast
 from sqlalchemy.orm.attributes import flag_modified
 from threading import Thread
 from .database import db_session
@@ -219,7 +219,7 @@ def watch():
         if video.published is not None:
             vid_filter.append(MvVideo.published <= video.published)
         videos = db_session.query(MvVideo).filter(*vid_filter) \
-            .order_by(MvVideo.published.desc(), MvVideo.extractor_data.desc()).limit(PER_PAGE)
+            .order_by(nullslast(MvVideo.published.desc()), MvVideo.extractor_data.desc()).limit(PER_PAGE)
 
     IARCHIVEURL = current_app.config['IARCHIVEURL']
     IARCHIVEITEMURL = current_app.config['IARCHIVEITEMURL']
@@ -307,7 +307,7 @@ def _get_next_video(video, playlist=None, userlist=None):
         q = db_session.query(MvVideo.extractor_data).filter(MvVideo.source_extractor_data == video.source_extractor_data)
         if first_vid_pub is not None:
             q = q.filter(MvVideo.published <= first_vid_pub)
-        channel_vids = q.order_by(MvVideo.published.desc(), MvVideo.extractor_data.desc()).limit(PER_PAGE)
+        channel_vids = q.order_by(nullslast(MvVideo.published.desc()), MvVideo.extractor_data.desc()).limit(PER_PAGE)
 
         if channel_vids.count() > 1:
             vlist = [r[0] for r in channel_vids]
@@ -417,7 +417,7 @@ def _search_sections(q, video_order, offset, fuzzy):
     tsu = bm25.where(q, bm25.USER_FIELDS, (), fuzzy)
     if video_order is None:
         # relevance; equal scores (every fuzzy match scores the same) go to the most viewed
-        video_order = (bm25.score('mv_video'), MvVideo.view_count.desc())
+        video_order = (bm25.score('mv_video'), nullslast(MvVideo.view_count.desc()))
     else:
         video_order = (video_order,)
     return dict(
@@ -506,13 +506,13 @@ def search_latest(page):
 @bp.route("/search/new", defaults={'page': 1})
 @bp.route('/search/new/page/<int:page>')
 def search_new(page):
-    return _search_impl(request.args.get('q'), MvVideo.published.desc(), 'newest', page)
+    return _search_impl(request.args.get('q'), nullslast(MvVideo.published.desc()), 'newest', page)
 
 
 @bp.route("/search/popular", defaults={'page': 1})
 @bp.route('/search/popular/page/<int:page>')
 def search_popular(page):
-    return _search_impl(request.args.get('q'), MvVideo.view_count.desc(), 'popular', page)
+    return _search_impl(request.args.get('q'), nullslast(MvVideo.view_count.desc()), 'popular', page)
 
 
 @bp.route('/play-next', methods=['GET', 'POST'])

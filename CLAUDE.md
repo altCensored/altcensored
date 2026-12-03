@@ -12,3 +12,9 @@ After pushing to `origin` (GitHub), also push to `codeberg` and `bbucket_key` (B
 
 
 Push to `codeberg` and `bbucket_key` without `-u`: keep the branch's upstream on `origin`, or `gh pr create` fails with `could not resolve remote "bbucket_key"`.
+
+After merging a PR, also delete the branch on `codeberg` and `bbucket_key`: `gh pr merge --delete-branch` only removes it from `origin`.
+
+Merge, then clean up with `&&`, never `;`: a draft PR makes `gh pr merge` fail, and `;` would still delete the local, `codeberg` and `bbucket_key` branches. Run `gh pr ready` first.
+
+Page data is cached in Redis (`cache.memoize`, 1 hour, e.g. `channeli`), so a changed row can keep serving for an hour. Clear one entry, not Redis: from `/opt/altcen/altcensored`, `sudo venv/bin/python -I` with `create_app()` in its app context, then `cache.delete_memoized(util.<fn>, <arg>)`.

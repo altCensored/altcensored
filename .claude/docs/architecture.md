@@ -167,6 +167,12 @@ Thumbnails and channel images are never hotlinked from YouTube. They go through 
 
 `config.py` hardcodes Redis DB 1, the database production uses for its cache and rate limiter. Never run the app against production Redis or the production database from a development machine.
 
+## Link previews
+
+- Image proxy requests (`/ip/`, `/acip/`) are logged in `/var/log/nginx/cache.log`, not `access.log`.
+- WhatsApp builds previews on the sender's phone (UA `WhatsApp/2.23.20.0`, the phone's own IP), so its requests look like ordinary clients.
+- Don't add `og:image:width/height` to video pages: with them, WhatsApp showed no preview for WebP thumbnails (~42% of videos). Without them it shows a small thumbnail, as on user and playlist pages (tested on a phone, PR #27). Why WhatsApp behaves this way is inferred, not documented.
+
 ## Testing and checks
 
 - `tests/` is a pytest suite that runs a real app against a seeded PostgreSQL database. It drops every table in that database, so it runs only on `www2` (`tests/run_www2.sh`). It covers public pages, auth and decorators, playlists, history, settings, admin (shell-outs recorded), sitemaps, feeds, the player, the IA lookup, cache and rate limits, error pages and translations.
@@ -178,3 +184,7 @@ Thumbnails and channel images are never hotlinked from YouTube. They go through 
 - `EmailList` uses new column names (`subscribed`, `last_sent`, ...) while `User` keeps its `email_*` names, so code touching both must branch on the model.
 - `scripts/mutation_check.py` points at the retired legacy venv.
 - `alt2/templates/auth_old/` is not referenced by any Python module and looks like a leftover. Two email helpers coexist: `alt2/email.py` (used by `auth/email.py`) and `alt2/services/email.py`.
+
+## Hidden channels
+
+`source.hidden = true` (set by hand in SQL) removes the channel from `mv_channel`, so the channel pages (`/channel/<id>`, `/popular`, `/feed` all 404), channel lists and counts, sitemap, channel search and the admin channel table drop it. Its videos are hidden separately.

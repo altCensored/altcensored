@@ -100,7 +100,5 @@ def test_deleted_channel_feed_lists_the_deleted_channel(client):
     assert "Beta Channel" in body and "Alpha Channel" not in body
 
 
-def test_unknown_channel_feed_is_an_empty_feed_not_a_404(client):
-    r = client.get("/channel/UCnope/feed")
-    assert r.status_code == 200
-    assert not [e for e in parse(r).iter() if e.tag == "item"]
+def test_unknown_channel_feed_is_a_404(client):
+    assert client.get("/channel/UCnope/feed").status_code == 404

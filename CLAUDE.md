@@ -17,4 +17,4 @@ After merging a PR, also delete the branch on `codeberg` and `bbucket_key`: `gh 
 
 Merge, then clean up with `&&`, never `;`: a draft PR makes `gh pr merge` fail, and `;` would still delete the local, `codeberg` and `bbucket_key` branches. Run `gh pr ready` first.
 
-Page data is cached in Redis (`cache.memoize`, 1 hour, e.g. `channeli`), so a changed row can keep serving for an hour. Clear one entry, not Redis: from `/opt/altcen/altcensored`, `sudo venv/bin/python -I` with `create_app()` in its app context, then `cache.delete_memoized(util.<fn>, <arg>)`.
+Page data is cached in Redis (`cache.memoize`, 1 hour, e.g. `channeli`), so a changed row can keep serving for an hour. To clear the cache, run `redis-cli flushall`.

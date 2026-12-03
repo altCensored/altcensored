@@ -1,5 +1,5 @@
 from flask import ( Blueprint, render_template, session, abort )
-from sqlalchemy import func
+from sqlalchemy import func, nullslast
 from .database import db_session
 from .models import MvVideo, MvCategory, User
 from .pagination import Pagination
@@ -62,7 +62,7 @@ def item_new(cat_id,page):
         abort(404)
     cat_name = category.name
     videocount = db_session.query(func.count(MvVideo.extractor_data)).filter_by(category=cat_name).scalar()
-    videos = MvVideo.query.filter_by(category=cat_name).order_by(MvVideo.published.desc(), MvVideo.id.desc()).limit(PER_PAGE).offset(offset)
+    videos = MvVideo.query.filter_by(category=cat_name).order_by(nullslast(MvVideo.published.desc()), MvVideo.id.desc()).limit(PER_PAGE).offset(offset)
     if not videos and page != 1:
         abort(404)
     pagination = Pagination(page, PER_PAGE, videocount)
@@ -88,7 +88,7 @@ def item_popular(cat_id,page):
         abort(404)
     cat_name = category.name
     videocount = db_session.query(func.count(MvVideo.extractor_data)).filter_by(category=cat_name).scalar()
-    videos = MvVideo.query.filter_by(category=cat_name).order_by(MvVideo.view_count.desc(), MvVideo.id.desc()).limit(PER_PAGE).offset(offset)
+    videos = MvVideo.query.filter_by(category=cat_name).order_by(nullslast(MvVideo.view_count.desc()), MvVideo.id.desc()).limit(PER_PAGE).offset(offset)
     if not videos and page != 1:
         abort(404)
     pagination = Pagination(page, PER_PAGE, videocount)

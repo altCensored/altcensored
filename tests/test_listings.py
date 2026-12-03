@@ -1,5 +1,6 @@
 """Channel and category listings, pagination, and the small static blueprints."""
 import pytest
+from flask import template_rendered
 
 from tests import schema
 from tests.conftest import flashes
@@ -145,3 +146,39 @@ def test_theme_toggle_flips_between_light_and_dark(client):
     client.post("/theme/toggle")
     with client.session_transaction() as s:
         assert s["theme"] == before
+
+
+# --- rows without a sort value -----------------------------------------------------
+
+@pytest.mark.ytac
+@pytest.mark.writes
+@pytest.mark.parametrize("path", [
+    "/popular", "/newest", "/category/1/popular", "/category/1/new",
+    f"/channel/{schema.ALPHA}", f"/channel/{schema.ALPHA}/popular",
+    "/search/popular?q=deleted", "/search/new?q=deleted",
+    "/channel/new", "/channel/popular", "/channel/deleted"])
+def test_rows_without_a_sort_value_come_last(client, engine, path):
+    from sqlalchemy import text
+    from tests import seed
+    # the row that otherwise sorts first loses its values
+    with engine.begin() as c:
+        c.execute(text("UPDATE video SET view_count = NULL, published = NULL, category = 'Music' "
+                       "WHERE extractor_data = 'vid_ac_00003'"))
+        c.execute(text("UPDATE video SET category = 'Music' WHERE extractor_data = 'vid_ia_00002'"))
+        c.execute(text("UPDATE source SET view_count = NULL, published_at = NULL, deleted = true, "
+                       "deleted_date = NULL WHERE extractor_data = :c"), {"c": schema.BETA})
+        c.execute(text("UPDATE source SET deleted = true, deleted_date = '2026-01-01' "
+                       "WHERE extractor_data = :c"), {"c": schema.ALPHA})
+    seed.refresh_matviews(engine)
+    rows = "channels" if path in ("/channel/new", "/channel/popular", "/channel/deleted") else "videos"
+    seen = []
+
+    def collect(app, template, context, **k):
+        # some views pass a lazy query: read it while the request's session is open
+        if not seen:
+            seen.extend(r.extractor_data for r in context[rows])
+
+    with template_rendered.connected_to(collect, client.application):
+        assert client.get(path).status_code == 200
+    empty = schema.BETA if rows == "channels" else "vid_ac_00003"
+    assert len(seen) > 1 and seen[-1] == empty, seen

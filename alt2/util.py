@@ -540,7 +540,8 @@ def channels_popular(PER_PAGE, offset):
 def channels_deleted(PER_PAGE, offset):
     return _exec_listing(
         select(MvChannel).filter(MvChannel.deleted)
-        .order_by(nullslast(MvChannel.deleted_date.desc()), MvChannel.extractor_data.desc()),
+        .order_by(nullslast(func.coalesce(MvChannel.deleted_date, MvChannel.added_date).desc()),
+                  MvChannel.extractor_data.desc()),
         PER_PAGE, offset,
     )
 

@@ -6,11 +6,11 @@ database whose name contains `test`; the suite drops and recreates everything in
     tests/run.sh [pytest args]
 
 runs the suite from this clone against `ytac_ac_test` on www, through the libpq service
-`ytac_ac_test-www2` (`~/.pg_service.conf` + `~/.pgpass` on www only; no other node holds
+`ytac_ac_test-www` (`~/.pg_service.conf` + `~/.pgpass` on www only; no other node holds
 any). It needs `venv/` with `pip install -r requirements.txt -r requirements-test.txt`
 and the `ytac` package (`pip install ~/src/ytac-suite/ytac`). Never point it at the production databases or orcl.
 The seed also loads `fixtures/bm25.sql` and `fixtures/search_words.sql`, so the test database needs the `pg_search` and `pg_trgm` extensions.
-The raw form is `ALTC_TEST_DATABASE_URL='postgresql+psycopg2:///ytac_ac_test?service=ytac_ac_test-www2'
+The raw form is `ALTC_TEST_DATABASE_URL='postgresql+psycopg2:///ytac_ac_test?service=ytac_ac_test-www'
 venv/bin/python -m pytest tests`.
 
 ## Layout
@@ -71,7 +71,7 @@ Checked 2026-10-31 by grepping every route's literal path against `tests/`
 | `user` | yes | yes | yes | history and watch-later page 2+ covered in `test_pagination.py`; account delete with playlists is `xfail` |
 | `settings` | yes | yes | yes | |
 | `admin` | yes | yes | yes | shell-outs recorded, never run; `mass_email` and uploads excluded |
-| `sitemap` | n/a | yes | yes | unknown channel feed is empty, not 404 (pinned on purpose) |
+| `sitemap` | n/a | yes | yes | unknown channel feed is a 404 |
 | `about`, `donate`, `newsletter`, `theme` | n/a | yes | n/a | static pages and the theme toggle |
 
 No route is left without a test except the OAuth `authorize` and `callback` pair.

@@ -24,7 +24,7 @@ There is no CI (`.github/` and pre-commit config are absent). Tests run by hand 
 - **Database guard.** `ALTC_TEST_DATABASE_URL` is required and the DB name must contain
   `test`, or `pytest_configure` raises `UsageError`. The suite drops and recreates every
   table, so the guard is the only thing between a typo and data loss. Use
-  `ytac_ac_test-www2` (database `ytac_ac_test` on www); never the production `ytac` or `altcen` databases or orcl.
+  `ytac_ac_test-www` (database `ytac_ac_test` on www); never the production `ytac` or `altcen` databases or orcl.
 - **Env is set before `alt2` is imported** (`config.py` reads it at import time), which is
   why the setup lives in `pytest_configure` and the app import is inside fixtures.
 - **Session-scoped `engine` seeds once** (`seed.setup`: wipe, create tables and views,

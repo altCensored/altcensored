@@ -58,32 +58,32 @@
 <img class="{{ css_class }}" src="{{ channel_thumb_url(channel) }}"{% if channel['thumbnail_ytdlp'] %} data-fallback="{{ config.CHANNEL_THUMB_ERROR_IMAGE }}"{% endif %}>
 {% endmacro %}
 
-{% macro info_row(icon, label, value, css_class='') %}
-<div class="{{ css_class }}"><dt><i class="ion-md-{{ icon }}"></i> {{ label }}</dt><dd>{{ value }}</dd></div>
+{% macro info_row(label, value, css_class='') %}
+<div class="{{ css_class }}"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
 {% endmacro %}
 
 {# Collapsible Stats and Status of an MvChannel row. full: exact view and subscriber counts. links: add the YouTube and SocialBlade links. #}
 {% macro channel_info(channel, full=false, links=false) %}
 <div class="channel-info">
   <details>
-    <summary><i class="ion-md-stats"></i>{{ gettext('Stats') }} <span class="channel-total{{ ' channel-removed' if channel['deleted'] }}" title="{{ gettext('Total') }}"><i class="ion-logo-youtube"></i> {{ channel['total']|commafy }}</span></summary>
+    <summary>{{ gettext('Stats') }} <span class="channel-total{{ ' channel-removed' if channel['deleted'] }}" title="{{ gettext('Total') }}"><i class="ion-logo-youtube"></i> {{ channel['total']|commafy }}</span></summary>
     <dl class="channel-stats">
       {% if not channel['deleted'] %}
-        {{ info_row('eye-off', gettext('Censored'), channel['limited']|commafy) }}
-        {{ info_row('archive', gettext('Archived'), channel['archived']|commafy) }}
+        {{ info_row(gettext('Censored'), channel['limited']|commafy) }}
+        {{ info_row(gettext('Archived'), channel['archived']|commafy) }}
       {% endif %}
-      {{ info_row('eye', gettext('Views'), channel['view_count']|commafy if full else channel['view_count']|viewdisplay, 'channel-views') }}
-      {{ info_row('people', gettext('Subscribers'), channel['channel_follower_count']|commafy if full else channel['channel_follower_count']|viewdisplay) }}
+      {{ info_row(gettext('Views'), channel['view_count']|commafy if full else channel['view_count']|viewdisplay, 'channel-views') }}
+      {{ info_row(gettext('Subscribers'), channel['channel_follower_count']|commafy if full else channel['channel_follower_count']|viewdisplay) }}
     </dl>
   </details>
   <details>
-    <summary><i class="ion-md-information-circle"></i>{{ gettext('Status') }}{% if channel['deleted'] and channel['deleted_date'] %} <span class="channel-removed" title="{{ gettext('Removed') }}"><i class="ion-md-trash"></i>{{ channel['deleted_date'].strftime('%b %e, %Y') }}</span>{% endif %}</summary>
+    <summary>{{ gettext('Status') }}{% if channel['deleted'] and channel['deleted_date'] %} <span class="channel-removed" title="{{ gettext('Removed') }}"><i class="ion-md-trash"></i>{{ channel['deleted_date'].strftime('%b %e, %Y') }}</span>{% endif %}</summary>
     <dl>
       {% if channel['published_at'] %}
-        {{ info_row('calendar', gettext('Created'), channel['published_at'].strftime('%b %e, %Y')) }}
+        {{ info_row(gettext('Created'), channel['published_at'].strftime('%b %e, %Y')) }}
       {% endif %}
       {% if channel['added_date'] %}
-        {{ info_row('add-circle', gettext('Added'), channel['added_date'].strftime('%b %e, %Y')) }}
+        {{ info_row(gettext('Added'), channel['added_date'].strftime('%b %e, %Y')) }}
       {% endif %}
     </dl>
     {% if channel['deleted'] %}
@@ -92,13 +92,13 @@
       {% endif %}
     {% else %}
     <dl>
-        {{ info_row('pulse', gettext('Monitor'), gettext('True') if channel['allow'] else gettext('False')) }}
+        {{ info_row(gettext('Monitor'), gettext('True') if channel['allow'] else gettext('False')) }}
         {% if channel['archive_full'] %}{% set mode = gettext('Full') %}
         {% elif channel['archive_part'] %}{% set mode = gettext('Part') %}
         {% elif channel['archive_latest'] %}{% set mode = gettext('Latest') %}
         {% else %}{% set mode = gettext('None') %}
         {% endif %}
-        {{ info_row('film', gettext('Archive'), mode) }}
+        {{ info_row(gettext('Archive'), mode) }}
     </dl>
     {% endif %}
   </details>

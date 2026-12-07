@@ -62,11 +62,12 @@
 <div class="{{ css_class }}"><dt><i class="ion-md-{{ icon }}"></i> {{ label }}</dt><dd>{{ value }}</dd></div>
 {% endmacro %}
 
-{# Collapsible Stats and Status of an MvChannel row. full: exact view and subscriber counts. links: add the YouTube and SocialBlade links. #}
+{# Collapsible Stats and Status of an MvChannel row. full: exact view and subscriber counts. links: the channel page; adds the YouTube and SocialBlade links,
+   and shows a deleted channel's few stats without a collapsible. #}
 {% macro channel_info(channel, full=false, links=false) %}
 <div class="channel-info">
-  <details>
-    <summary><i class="ion-md-stats"></i>{{ gettext('Stats') }} <span class="channel-total" title="{{ gettext('Total') }}"><i class="ion-logo-youtube"></i> {{ channel['total']|commafy }}</span></summary>
+  {% set fixed = links and channel['deleted'] %}
+  {% if fixed %}<div class="channel-fixed"><div class="channel-heading">{% else %}<details><summary>{% endif %}<i class="ion-md-stats"></i>{{ gettext('Stats') }} <span class="channel-total" title="{{ gettext('Total') }}"><i class="ion-logo-youtube"></i> {{ channel['total']|commafy }}</span>{% if fixed %}</div>{% else %}</summary>{% endif %}
     <dl class="channel-stats">
       {{ info_row('eye-off', gettext('Censored'), channel['limited']|commafy) }}
       {% if not channel['deleted'] %}
@@ -75,7 +76,7 @@
       {{ info_row('eye', gettext('Views'), channel['view_count']|commafy if full else channel['view_count']|viewdisplay, 'channel-views') }}
       {{ info_row('people', gettext('Subscribers'), channel['channel_follower_count']|commafy if full else channel['channel_follower_count']|viewdisplay) }}
     </dl>
-  </details>
+  {% if fixed %}</div>{% else %}</details>{% endif %}
   <details>
     <summary><i class="ion-md-information-circle"></i>{{ gettext('Status') }}{% if channel['deleted'] and channel['deleted_date'] %} <span class="channel-removed" title="{{ gettext('Removed') }}"><i class="ion-md-trash"></i>{{ channel['deleted_date'].strftime('%b %e, %Y') }}</span>{% endif %}</summary>
     <dl>

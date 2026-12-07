@@ -549,8 +549,19 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 /* tighter in the headings, so the removal date fits beside Status on a phone */
-.channel-info summary i {
+.channel-info summary i,
+.channel-info .channel-heading i {
   width: 1.1em;
+}
+
+/* a heading that does not open, its icon in line with the one under it */
+.channel-info .channel-fixed {
+  margin-top: 0.4em;
+}
+
+.channel-info .channel-heading {
+  padding-left: 1.05em;
+  font-weight: bold;
 }
 
 /* row icons as big as the heading icons, although their labels are smaller (0.8em x 1.25) */

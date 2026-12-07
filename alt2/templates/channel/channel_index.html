@@ -99,7 +99,7 @@
                         <div class="h-box channel-card">
                             <div class="channel-card-title">
                                 <a href="{{ url_for('channel.item', ytc_id=channel['extractor_data']) }}">
-                                    <b>{{ channel['title'] }}</b></a>
+                                    <b title="{{ channel['title'] }}">{{ channel['title'] | default('', true) | truncate(40, true, '…', 0) }}</b></a>
                                 {% if channel['deleted'] %}
                                     <img class="deleted-x title-x" src="{{ url_for('static', filename='x.gif') }}">
                                 {% endif %}

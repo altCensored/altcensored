@@ -8,10 +8,10 @@ Native `<details>`, no JavaScript. Macros `channel_info(channel, card=false)` an
 ## What shows
 | | List and search cards | Channel page |
 |---|---|---|
-| Stats heading | censored videos watchable here (`limited`), red crossed-out eye | same |
+| Stats heading | censored watchable here (`limited`, red crossed-out eye) / all recorded (`total`), on its own line | same, beside the heading |
 | Stats rows | Views, Subs (short numbers) | Archived*, Views, Subscribers (full) |
-| Status heading | removal date†, `Dec 2026` | removal date†, `Dec 5, 2026` |
-| Status rows | Archive* | Created, Added; Monitor*, Archive*; quoted red reason† |
+| Status heading | none | removal date†, `Dec 5, 2026` |
+| Status rows | removal date† (`Dec 2026`), Archive* | Created, Added; Monitor*, Archive*; quoted red reason† |
 | Starts open | Status | Status |
 
 \* live channels only. † deleted channels only.

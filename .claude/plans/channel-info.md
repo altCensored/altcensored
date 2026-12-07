@@ -12,7 +12,7 @@ Native `<details>`, no JavaScript. Macros `channel_info(channel, card=false)` an
 | Stats rows | Views, Subs (short numbers) | Censored*, Archived*, Views, Subscribers (full) |
 | Status heading | removal date†, `Dec 2026` | removal date†, `Dec 5, 2026` |
 | Status rows | Created, `02/2007`, `—` if unknown | Created, Added; Monitor*, Archive*; quoted red reason† |
-| Starts open | Stats | Status |
+| Starts open | nothing | Status |
 
 \* live channels only. † deleted channels only.
 

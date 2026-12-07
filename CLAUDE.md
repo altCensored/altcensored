@@ -9,6 +9,7 @@ After pushing to `origin` (GitHub), also push to `codeberg` and `bbucket_key` (B
 - Update: `ssh lc@100.64.0.2` (not needed when already on www, which is that node), then in the checkout `sudo git fetch origin master && sudo git merge --ff-only FETCH_HEAD`, then `sudo systemctl reload gunicorn` (graceful SIGHUP).
 - When ytac changes the schema, upgrade ytac in `/opt/altcen/altcensored/venv` in the same step (check `sudo venv/bin/pip show ytac`), or pages 500: the app's models come from that package. Command, in the checkout: `sudo venv/bin/pip install "ytac @ git+file:///home/lc/src/ytac-suite/ytac@<commit>"`.
 - Verify through the socket, since the public host answers curl with an Anubis 307: `curl --unix-socket /run/gunicorn.sock -H 'Host: altcensored.com' -H 'X-Forwarded-Proto: https' http://localhost/<path>`.
+- The reload is graceful, so a request sent right after it may still get the old code: check again before concluding a change failed.
 
 
 Push to `codeberg` and `bbucket_key` without `-u`: keep the branch's upstream on `origin`, or `gh pr create` fails with `could not resolve remote "bbucket_key"`.

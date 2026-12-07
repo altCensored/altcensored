@@ -702,14 +702,24 @@ img.deleted-x.title-x {
 }
 
 .channel-card-body {
-  display: grid;
-  grid-template-columns: 33% minmax(0, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   column-gap: 0.4em;
-  align-items: start;
+  align-items: flex-start;
+}
+
+/* the image keeps its size; on a card too narrow for both, Stats and Status go below it */
+.channel-card-body > a {
+  width: 45%;
 }
 
 .channel-card-body img.channel-thumb {
   width: 100%;
+}
+
+.channel-card-body .channel-info {
+  flex: 1 1 7em;
+  min-width: 0;
 }
 
 .channel-card .channel-info {

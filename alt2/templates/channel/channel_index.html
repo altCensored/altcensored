@@ -95,7 +95,7 @@
             <div class="pure-g">
                 {% from "_helpers.html" import channel_thumb, channel_info %}
                 {% for channel in channels %}
-                    <div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-3 pure-u-xl-1-4">
+                    <div class="pure-u-1 pure-u-md-1-4">
                         <div class="h-box channel-card">
                             <div class="channel-card-title">
                                 <a href="{{ url_for('channel.item', ytc_id=channel['extractor_data']) }}">

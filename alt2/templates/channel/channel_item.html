@@ -32,15 +32,11 @@ href="https://{{ config['MYSERVER_NAME'] }}/channel/{{ channel['extractor_data']
     <div class="pure-g">
         <div class="pure-u-1 pure-u-md-2-24"></div>
         <div class="pure-u-1 pure-u-md-20-24">
-          <div class="pure-g">
-            <div class="pure-u-1 pure-u-md-1-2">
-              <div class="h-box">
-                <div class="pure-g channel-head">
-                  <div class="pure-u-1 pure-u-md-2-5 channel-title">
-                    <a href="{{ url_for('channel.item', ytc_id=channel['extractor_data']) }}">
-                        <h3>{{ channel['title'] }}</h3></a>
-                  </div>
-                  <div class="pure-u-3-5 channel-share-cell">
+          <div class="h-box channel-top">
+            <div class="channel-title">
+              <a href="{{ url_for('channel.item', ytc_id=channel['extractor_data']) }}">
+                  <h3>{{ channel['title'] }}</h3></a>
+            </div>
                     <div class="channel-share">
             {% if channel['deleted'] %}
             <div class="shareon" data-url="https://{{ config['MYSERVER_NAME'] }}/channel/{{ channel['extractor_data'] }}"
@@ -63,20 +59,12 @@ href="https://{{ config['MYSERVER_NAME'] }}/channel/{{ channel['extractor_data']
               <a class="email"></a>
             </div>
                     </div>
-                  </div>
-                </div>
-                <div class="pure-g">
-                  <div class="pure-u-2-5">
-                    <div class="thumbnail">
-                        {% from "_helpers.html" import channel_thumb, channel_info %}
-                        {{ channel_thumb(channel) }}
-                    </div>
-                  </div>
-                  <div class="pure-u-3-5">
-                    {{ channel_info(channel, full=true, links=true) }}
-                  </div>
-                </div>
-              </div>
+            <div class="thumbnail channel-image">
+              {% from "_helpers.html" import channel_thumb, channel_info %}
+              {{ channel_thumb(channel) }}
+            </div>
+            <div class="channel-details">
+              {{ channel_info(channel, full=true, links=true) }}
             </div>
           </div>
         <div class="pure-u-1 pure-u-md-1-1">

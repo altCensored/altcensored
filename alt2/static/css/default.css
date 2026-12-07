@@ -722,10 +722,6 @@ img.deleted-x.title-x {
   min-width: 0;
 }
 
-.channel-card .channel-info {
-  font-size: 0.9em;
-}
-
 .channel-card .channel-info details:first-child {
   margin-top: 0;
 }

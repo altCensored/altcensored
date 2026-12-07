@@ -105,6 +105,24 @@ replacement, runs the suite with `-x` on the legacy stack and deletes the copy. 
 `MUTATIONS`), `UNKNOWN`. It uses `altcen_test` on www2, not the database `run.sh`
 uses. Add a mutation when you add a guard worth protecting.
 
+## Visual preview over Tailscale
+
+For layout work, serve the working tree on www's tailnet address with live data.
+`~/preview-channel.sh` (not in the repo) does this on `http://100.64.0.2:8770`; the user
+starts it, because it runs until stopped. What makes it safe:
+
+- database `ytac` read-only (`service=ytac-www`, `claude_ro`);
+- cache re-initialised as `SimpleCache`, limiter in memory, `CACHE_REDIS_HOST=127.0.0.2`,
+  so production Redis is never touched;
+- of `/opt/altcen/altcensored.env`, only `VIDEOSERVER_URL` and the `*PROXY*` lines, so
+  thumbnails load;
+- `app.debug = True` only to stop the https redirect, with `use_debugger=False`.
+
+Templates and CSS reload on refresh; translations need a restart. To screenshot it, use
+`google-chrome --headless=new --window-size=W,H --screenshot=...`. Headless Chrome will
+not go narrower than 500px, so for phone width save the page with a `<base href>` and put
+it in a 375px `<iframe>` of a local file (icon fonts do not load that way).
+
 ## Strengths
 
 - Tests hit the real SQL and the real materialized views, so schema drift fails here.

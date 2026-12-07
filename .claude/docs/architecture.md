@@ -140,6 +140,10 @@ For logged-in users, `watch()` also appends the video to the user's `watched` li
 
 Thumbnails and channel images are never hotlinked from YouTube. They go through proxy prefixes (`IPROXY`, `IPROXYBIG`, `IPROXYHUGE`, `ACIPROXY`, ...) set by environment variables. `video_thumb_url()` in `__init__.py` picks the thumbnail source and still reads legacy key names in stored featured-video dicts.
 
+## Channel display
+
+`templates/_helpers.html` holds the channel markup. `channel_card()` is the grid card used by the channel lists and the search results; `channel_info()` is the Stats and Status block, used by that card (`card=true`) and by the channel page. A change to either shows up in more than one place. What each shows is in `.claude/plans/channel-info.md`. The video watch page has its own small channel header.
+
 ## Users, auth and email
 
 - Accounts live in `altcen_user` (the `User` model). Passwords are hashed with Werkzeug. Reset and confirmation tokens are signed JWTs (`models.py`) or itsdangerous tokens (`services/email.py`).

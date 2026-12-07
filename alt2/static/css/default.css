@@ -624,6 +624,12 @@ input[type="search"]::-webkit-search-cancel-button {
   margin: 0;
 }
 
+img.deleted-x.title-x {
+  width: 1.2em;
+  margin-left: 0.3em;
+  vertical-align: middle;
+}
+
 .channel-share {
   grid-area: share;
   margin-top: 0.4em;

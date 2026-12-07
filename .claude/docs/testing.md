@@ -55,7 +55,8 @@ There is no CI (`.github/` and pre-commit config are absent). Tests run by hand 
 
 Helpers: `login(client, name)` posts the real form (GET first, because login needs
 `session['navtabs']`); `user_client` / `admin_client`; `sql(query, **params)` returns row
-tuples; `flashes(client)` reads queued flashes (only after a redirect).
+tuples; `flashes(client)` reads queued flashes (only after a redirect). `sql` never
+commits, so write test setup rows inside `engine.begin()`.
 
 ## What each group of tests is for
 
@@ -101,8 +102,8 @@ An xfail that starts passing fails as XPASS, the cue to delete the marker.
 `mutation_check.py` copies the tree to `~/mut/m<N>` on www2, applies one exact-text
 replacement, runs the suite with `-x` on the legacy stack and deletes the copy. Results:
 `CAUGHT`, `MISSED` (a missing test), `SKIPPED` (the text no longer occurs once; update
-`MUTATIONS`), `UNKNOWN`. It uses the same www2 test DB as `run.sh`, so never run
-both at once. Add a mutation when you add a guard worth protecting.
+`MUTATIONS`), `UNKNOWN`. It uses `altcen_test` on www2, not the database `run.sh`
+uses. Add a mutation when you add a guard worth protecting.
 
 ## Strengths
 
@@ -115,8 +116,8 @@ both at once. Add a mutation when you add a guard worth protecting.
 
 - **No CI or pre-commit.** Nothing runs the suite on push; `run.sh` tests the working tree
   of this clone, so nothing needs pushing first.
-- **Single shared test DB.** `run.sh`, the mutation check and any other session on
-  `ytac_ac_test` collide. Runs must be serial.
+- **Single shared test DB.** `run.sh` and any other session on `ytac_ac_test`
+  collide. Runs must be serial.
 - **Re-seed per write test** costs about a second each (~66 s of seeding per run).
 - **Only the legacy stack is mutated;** ytac is checked by running the suite on it.
 - **Not covered:** OAuth `authorize`/`callback`, `mass_email` / bounce / email-list
@@ -129,7 +130,7 @@ both at once. Add a mutation when you add a guard worth protecting.
 
 ## Never do
 
-- Point `ALTC_TEST_DATABASE_URL` at www or orcl, or at the `ytac` / `altcen` DBs on www2.
+- Point `ALTC_TEST_DATABASE_URL` at orcl, or at any database whose name does not end in
+  `_test`.
 - Run the ytac or ytac-archive `tests/integration/` suites against a real DB; use the
   empty `ytac_test_migration` on www2 (`ytac-test-www2-rw`).
-- Run tests on a prod node.

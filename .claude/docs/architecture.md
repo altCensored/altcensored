@@ -40,7 +40,7 @@ The app only reads the shared data, apart from user data (accounts, playlists, h
 - Production is node `www`, database `ytac`. The code runs from `/opt/altcen/altcensored` (branch `master`, own venv), with settings from `/opt/altcen/altcensored.env`.
 - gunicorn runs under systemd. nginx proxies to it and serves `alt2/static` and the static error pages straight from the same checkout.
 - No Docker in production. `docker-compose.yml` and `web.Dockerfile` are for a separate dev machine.
-- Tests run on `www2` only, against a scratch database (see `tests/README.md`).
+- Tests run on `www`, against the scratch database `ytac_ac_test` (see `tests/README.md`).
 
 ## Repository layout
 
@@ -175,7 +175,7 @@ Thumbnails and channel images are never hotlinked from YouTube. They go through 
 
 ## Testing and checks
 
-- `tests/` is a pytest suite that runs a real app against a seeded PostgreSQL database. It drops every table in that database, so it runs only on `www2` (`tests/run_www2.sh`). It covers public pages, auth and decorators, playlists, history, settings, admin (shell-outs recorded), sitemaps, feeds, the player, the IA lookup, cache and rate limits, error pages and translations.
+- `tests/` is a pytest suite that runs a real app against a seeded PostgreSQL database. It drops every table in that database, so it runs only against `ytac_ac_test` on `www` (`tests/run.sh`). It covers public pages, auth and decorators, playlists, history, settings, admin (shell-outs recorded), sitemaps, feeds, the player, the IA lookup, cache and rate limits, error pages and translations.
 - `scripts/check_ytac.sh` is the offline check. It uses a read-only database account, an in-memory cache and an unreachable Redis host. It compiles the code, scans for old-schema leftovers, loads about 20 pages through the Flask test client and checks every `Model.attribute` against the ytac models. Its baselines are in `scripts/ytac_check/`.
 
 ## Known rough edges

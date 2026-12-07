@@ -90,7 +90,7 @@ test is missing. Nothing in this clone or the www2 checkouts is changed.
     scripts/mutation_check.py --baseline   # the unchanged tree must pass first
     scripts/mutation_check.py [N ...]      # all, or by number; 30-100 s each
 
-Do not run it at the same time as `run.sh` (both use the www2 test database). Run
+It uses `altcen_test` on www2, not the database `run.sh` uses. Run
 it after a large change to one of those areas, and add a break to `MUTATIONS` when you
 add a guard worth protecting. The first run on 2026-10-31 found two gaps (`safe_next`
 with `////host`, the cookie path skip on an HTML response); both now have tests.

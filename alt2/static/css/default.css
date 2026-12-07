@@ -599,7 +599,7 @@ input[type="search"]::-webkit-search-cancel-button {
   white-space: nowrap;
 }
 
-/* channel page: title above the graphic, share buttons on its line above Stats */
+/* channel page: share buttons above Stats; the title shares their line, or has its own on phones */
 .channel-head {
   align-items: center;
   margin-bottom: 0.5em;
@@ -609,6 +609,17 @@ input[type="search"]::-webkit-search-cancel-button {
   margin: 0;
   padding-right: 0.5em;
   overflow-wrap: anywhere;
+}
+
+/* below Pure's md breakpoint: keep the buttons over the right-hand column */
+@media screen and (max-width: 47.999em) {
+  .channel-share-cell {
+    margin-left: 40%;
+  }
+
+  .channel-title {
+    margin-bottom: 0.5em;
+  }
 }
 
 .channel-share .shareon {

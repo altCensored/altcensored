@@ -36,11 +36,11 @@ href="https://{{ config['MYSERVER_NAME'] }}/channel/{{ channel['extractor_data']
             <div class="pure-u-1 pure-u-md-1-2">
               <div class="h-box">
                 <div class="pure-g channel-head">
-                  <div class="pure-u-2-5 channel-title">
+                  <div class="pure-u-1 pure-u-md-2-5 channel-title">
                     <a href="{{ url_for('channel.item', ytc_id=channel['extractor_data']) }}">
                         <h3>{{ channel['title'] }}</h3></a>
                   </div>
-                  <div class="pure-u-3-5">
+                  <div class="pure-u-3-5 channel-share-cell">
                     <div class="channel-share">
             {% if channel['deleted'] %}
             <div class="shareon" data-url="https://{{ config['MYSERVER_NAME'] }}/channel/{{ channel['extractor_data'] }}"

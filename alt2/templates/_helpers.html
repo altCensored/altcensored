@@ -62,10 +62,10 @@
 <div class="{{ css_class }}"><dt><i class="ion-md-{{ icon }}"></i> {{ label }}</dt><dd>{{ value }}</dd></div>
 {% endmacro %}
 
-{# Collapsible Stats and Status of an MvChannel row. full: exact view and subscriber counts. #}
-{% macro channel_info(channel, full=false, expanded=false) %}
+{# Collapsible Stats and Status of an MvChannel row. full: exact view and subscriber counts. links: add Links. #}
+{% macro channel_info(channel, full=false, links=false) %}
 <div class="channel-info">
-  <details{% if expanded %} open{% endif %}>
+  <details>
     <summary><i class="ion-md-stats"></i> {{ gettext('Stats') }}</summary>
     <dl>
       {{ info_row('eye-off', gettext('Censored'), channel['limited']|commafy) }}
@@ -77,7 +77,7 @@
       {{ info_row('people', gettext('Subscribers'), channel['channel_follower_count']|commafy if full else channel['channel_follower_count']|viewdisplay) }}
     </dl>
   </details>
-  <details{% if expanded %} open{% endif %}>
+  <details>
     <summary><i class="ion-md-information-circle"></i> {{ gettext('Status') }}</summary>
     <dl>
       {% if channel['published_at'] %}
@@ -104,6 +104,15 @@
       {% endif %}
     </dl>
   </details>
+  {% if links %}
+  <details>
+    <summary><i class="ion-md-link"></i> {{ gettext('Links') }}</summary>
+    <dl>
+      <div><dt><i class="ion-logo-youtube"></i> <a href="https://youtube.com/channel/{{ channel['extractor_data'] }}" target="_blank">YouTube {{ gettext('Channel') }}</a></dt></div>
+      <div><dt><i class="ion-md-trending-up"></i> <a href="https://socialblade.com/youtube/channel/{{ channel['extractor_data'] }}" target="_blank">SocialBlade {{ gettext('Stats') }}</a></dt></div>
+    </dl>
+  </details>
+  {% endif %}
 </div>
 {% endmacro %}
 

@@ -86,7 +86,7 @@
     {% endif %}
     <dl>
       {% if channel['published_at'] %}
-        {{ info_row(gettext('Created'), channel['published_at'].strftime('%b %Y' if card else '%b %e, %Y')) }}
+        {{ info_row(gettext('Created'), channel['published_at'].strftime('%m/%Y' if card else '%b %e, %Y')) }}
       {% endif %}
       {% if card %}
         {% if not channel['deleted'] %}{{ info_row(gettext('Archive'), mode) }}{% endif %}

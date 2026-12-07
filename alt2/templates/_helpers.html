@@ -62,27 +62,35 @@
 <div class="{{ css_class }}"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
 {% endmacro %}
 
-{# Collapsible Stats and Status of an MvChannel row. full: exact view and subscriber counts. links: add the YouTube and SocialBlade links. #}
-{% macro channel_info(channel, full=false, links=false) %}
+{# Collapsible Stats and Status of an MvChannel row. card: the short version for the channel
+   lists; without it, the channel page's version with the YouTube and SocialBlade links. #}
+{% macro channel_info(channel, card=false) %}
 <div class="channel-info">
   <details>
     <summary>{{ gettext('Stats') }} <span class="channel-total{{ ' channel-removed' if channel['deleted'] }}" title="{{ gettext('Total') }}"><i class="ion-logo-youtube"></i> {{ channel['total']|commafy }}</span></summary>
     <dl class="channel-stats">
       {% if not channel['deleted'] %}
         {{ info_row(gettext('Censored'), channel['limited']|commafy) }}
-        {{ info_row(gettext('Archived'), channel['archived']|commafy) }}
+        {% if not card %}{{ info_row(gettext('Archived'), channel['archived']|commafy) }}{% endif %}
       {% endif %}
-      {{ info_row(gettext('Views'), channel['view_count']|commafy if full else channel['view_count']|viewdisplay, 'channel-views') }}
-      {{ info_row(gettext('Subscribers'), channel['channel_follower_count']|commafy if full else channel['channel_follower_count']|viewdisplay) }}
+      {{ info_row(gettext('Views'), channel['view_count']|viewdisplay if card else channel['view_count']|commafy, 'channel-views') }}
+      {{ info_row(gettext('Subs') if card else gettext('Subscribers'), channel['channel_follower_count']|viewdisplay if card else channel['channel_follower_count']|commafy) }}
     </dl>
   </details>
   <details>
-    <summary>{{ gettext('Status') }}{% if channel['deleted'] and channel['deleted_date'] %} <span class="channel-removed" title="{{ gettext('Removed') }}"><i class="ion-md-trash"></i>{{ channel['deleted_date'].strftime('%b %e, %Y') }}</span>{% endif %}</summary>
+    <summary>{{ gettext('Status') }}{% if channel['deleted'] and channel['deleted_date'] %} <span class="channel-removed" title="{{ gettext('Removed') }}"><i class="ion-md-trash"></i>{{ channel['deleted_date'].strftime('%b %Y' if card else '%b %e, %Y') }}</span>{% endif %}</summary>
+    {% if channel['archive_full'] %}{% set mode = gettext('Full') %}
+    {% elif channel['archive_part'] %}{% set mode = gettext('Part') %}
+    {% elif channel['archive_latest'] %}{% set mode = gettext('Latest') %}
+    {% else %}{% set mode = gettext('None') %}
+    {% endif %}
     <dl>
       {% if channel['published_at'] %}
-        {{ info_row(gettext('Created'), channel['published_at'].strftime('%b %e, %Y')) }}
+        {{ info_row(gettext('Created'), channel['published_at'].strftime('%b %Y' if card else '%b %e, %Y')) }}
       {% endif %}
-      {% if channel['added_date'] %}
+      {% if card %}
+        {% if not channel['deleted'] %}{{ info_row(gettext('Archive'), mode) }}{% endif %}
+      {% elif channel['added_date'] %}
         {{ info_row(gettext('Added'), channel['added_date'].strftime('%b %e, %Y')) }}
       {% endif %}
     </dl>
@@ -90,19 +98,14 @@
       {% if channel['deleted_reason'] %}
         <p class="channel-reason">&ldquo;{{ channel['deleted_reason'] }}&rdquo;</p>
       {% endif %}
-    {% else %}
+    {% elif not card %}
     <dl>
         {{ info_row(gettext('Monitor'), gettext('True') if channel['allow'] else gettext('False')) }}
-        {% if channel['archive_full'] %}{% set mode = gettext('Full') %}
-        {% elif channel['archive_part'] %}{% set mode = gettext('Part') %}
-        {% elif channel['archive_latest'] %}{% set mode = gettext('Latest') %}
-        {% else %}{% set mode = gettext('None') %}
-        {% endif %}
         {{ info_row(gettext('Archive'), mode) }}
     </dl>
     {% endif %}
   </details>
-  {% if links %}
+  {% if not card %}
     <dl class="channel-links">
       <div><dt><a href="https://youtube.com/channel/{{ channel['extractor_data'] }}" target="_blank"><i class="ion-logo-youtube"></i> YouTube</a></dt></div>
       <div><dt><a href="https://socialblade.com/youtube/channel/{{ channel['extractor_data'] }}" target="_blank">SocialBlade</a></dt></div>

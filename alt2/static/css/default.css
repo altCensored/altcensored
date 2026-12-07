@@ -691,6 +691,44 @@ img.deleted-x.title-x {
   }
 }
 
+/* channel list cards: title, then the image with Stats and Status beside it */
+.channel-card {
+  margin-bottom: 1.5em;
+}
+
+.channel-card-title {
+  margin-bottom: 0.3em;
+  overflow-wrap: anywhere;
+}
+
+.channel-card-body {
+  display: grid;
+  grid-template-columns: 33% minmax(0, 1fr);
+  column-gap: 0.4em;
+  align-items: start;
+}
+
+.channel-card-body img.channel-thumb {
+  width: 100%;
+}
+
+.channel-card .channel-info {
+  font-size: 0.9em;
+}
+
+.channel-card .channel-info details:first-child {
+  margin-top: 0;
+}
+
+.channel-card .channel-info .channel-total {
+  margin-left: 0.5em;
+}
+
+/* no extra gap, so the removal date stays on the Status line */
+.channel-card .channel-info .channel-removed:not(.channel-total) {
+  margin-left: 0;
+}
+
 .about-content details,
 .donate-crypto details {
   margin-bottom: 0.4em;

@@ -93,27 +93,9 @@
         <div class="pure-u-1 pure-u-md-2-24"></div>
         <div class="pure-u-1 pure-u-md-20-24">
             <div class="pure-g">
-                {% from "_helpers.html" import channel_thumb, channel_info %}
+                {% from "_helpers.html" import channel_card %}
                 {% for channel in channels %}
-                    <div class="pure-u-1 pure-u-md-1-4">
-                        <div class="h-box channel-card">
-                            <div class="channel-card-title">
-                                <a href="{{ url_for('channel.item', ytc_id=channel['extractor_data']) }}">
-                                    <b title="{{ channel['title'] }}">{{ channel['title'] | default('', true) | truncate(40, true, '…', 0) }}</b></a>
-                                {% if channel['deleted'] %}
-                                    <img class="deleted-x title-x" src="{{ url_for('static', filename='x.gif') }}">
-                                {% endif %}
-                            </div>
-                            <div class="channel-card-body">
-                                <a href="{{ url_for('channel.item', ytc_id=channel['extractor_data']) }}">
-                                    <div class="thumbnail">
-                                        {{ channel_thumb(channel) }}
-                                    </div>
-                                </a>
-                                {{ channel_info(channel, card=true) }}
-                            </div>
-                        </div>
-                    </div>
+                    {{ channel_card(channel) }}
                 {% endfor %}
 
                 {% from "_helpers.html" import render_pagination %}

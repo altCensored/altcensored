@@ -114,6 +114,29 @@
 </div>
 {% endmacro %}
 
+{# One channel in a grid: the channel lists and the search results. #}
+{% macro channel_card(channel) %}
+<div class="pure-u-1 pure-u-md-1-4">
+    <div class="h-box channel-card">
+        <div class="channel-card-title">
+            <a href="{{ url_for('channel.item', ytc_id=channel['extractor_data']) }}">
+                <b title="{{ channel['title'] }}">{{ channel['title'] | default('', true) | truncate(40, true, '…', 0) }}</b></a>
+            {% if channel['deleted'] %}
+                <img class="deleted-x title-x" src="{{ url_for('static', filename='x.gif') }}">
+            {% endif %}
+        </div>
+        <div class="channel-card-body">
+            <a href="{{ url_for('channel.item', ytc_id=channel['extractor_data']) }}">
+                <div class="thumbnail">
+                    {{ channel_thumb(channel) }}
+                </div>
+            </a>
+            {{ channel_info(channel, card=true) }}
+        </div>
+    </div>
+</div>
+{% endmacro %}
+
 {% macro video_thumb(video, ac_proxy='ACIPROXY', ia_proxy='IPROXYHUGE', lazy=false, ia_guess=true) %}
 {% set url = video_thumb_url(video, ac_proxy, ia_proxy, ia_guess) %}
 <img class="thumbnail"{% if lazy %} loading="lazy"{% endif %} src="{{ url }}"{% if url != config.VIDEO_THUMB_ERROR_IMAGE %} data-fallback="{{ config.VIDEO_THUMB_ERROR_IMAGE }}"{% endif %}>

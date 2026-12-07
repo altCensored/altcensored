@@ -32,40 +32,29 @@ href="https://{{ config['MYSERVER_NAME'] }}/channel/{{ channel['extractor_data']
     <div class="pure-g">
         <div class="pure-u-1 pure-u-md-2-24"></div>
         <div class="pure-u-1 pure-u-md-20-24">
-          <div class="pure-u-1 pure-u-md-1-2">
-            <div class="h-box">
-              <div class="pure-g">
-                <div class="pure-u-1-2">
-                  <div class="thumbnail">
-                      {% from "_helpers.html" import channel_thumb %}
-                      {{ channel_thumb(channel) }}
+          <div class="pure-g">
+            <div class="pure-u-1 pure-u-md-1-2">
+              <div class="h-box">
+                <div class="pure-g">
+                  <div class="pure-u-1-2">
+                    <div class="thumbnail">
+                        {% from "_helpers.html" import channel_thumb, channel_info %}
+                        {{ channel_thumb(channel) }}
+                    </div>
                   </div>
-                </div>
-                <div class="pure-u-1-2">
-                  <div class=header_left>
-                    <b>
-                    &nbsp;{{ gettext('Censored') }}: {{ channel['limited']|commafy }}</b><br>
-                     {% if not channel['deleted'] %}
-                      &nbsp;{{ gettext('Archived') }}: {{ channel['archived']|commafy }}<br>
-                     {% endif %}
-                      &nbsp;{{ gettext('Total') }}: {{ channel['total']|commafy }}<br>
-                    &nbsp;{{ gettext('Views') }}: {{ channel['view_count']|commafy }}<br>
-                    &nbsp;{{ gettext('Subscribers') }}: {{ channel['channel_follower_count']|commafy }}<br>
+                  <div class="pure-u-1-2">
+                    <b><a href="https://youtube.com/channel/{{ channel['extractor_data'] }}" target="_blank">YouTube {{ gettext('Channel') }}</a></b><br>
+                    <b><a href="https://socialblade.com/youtube/channel/{{ channel['extractor_data'] }}" target="_blank">SocialBlade {{ gettext('Stats') }}</a></b>
                     {% if channel['deleted'] %}
-                    {% else %}
-
+                      <p style="color: red;"><b>{{ gettext('Removed') }} {{ channel['deleted_date'].strftime('%b %e, %Y') if channel['deleted_date'] else '' }}</b></p>
                     {% endif %}
-                    &nbsp;<b><a style="width:100%;" href="https://youtube.com/channel/{{ channel['extractor_data'] }}" target="_blank">YouTube {{ gettext('Channel') }}</a></b><br>
-                    &nbsp;<b><a style="width:100%;" href="https://socialblade.com/youtube/channel/{{ channel['extractor_data'] }}" target="_blank">SocialBlade {{ gettext('Stats') }}</a></b>
-                  <p></p>
-                      <b>&nbsp;{{ gettext('Created:') }} {{ channel['published_at'].strftime('%b %e, %G') if channel['published_at'] else '' }}</b><br>
-                      &nbsp;{{ gettext('Added') }}: {{ channel['added_date'].strftime('%b %e, %G') if channel['added_date'] else '' }}<br>
-                       {% if channel['deleted'] %}
-                         <span style="color: red; ">
-                             <b>&nbsp;{{ gettext('Deleted:') }} {{ channel['deleted_date'].strftime('%b %e, %G') if channel['deleted_date'] else '' }}</span></b>
-                       {% endif %}
                   </div>
                 </div>
+              </div>
+            </div>
+            <div class="pure-u-1 pure-u-md-1-2">
+              <div class="h-box">
+                {{ channel_info(channel, full=true, expanded=true) }}
               </div>
             </div>
           </div>

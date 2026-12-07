@@ -520,6 +520,49 @@ input[type="search"]::-webkit-search-cancel-button {
   margin-bottom: 0.48em;
 }
 
+/* Channel Stats and Status collapsibles */
+.channel-info details {
+  margin-top: 0.4em;
+  padding: 0.3em 0.6em;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 4px;
+}
+
+.channel-info summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.channel-info dl {
+  margin: 0.4em 0 0;
+}
+
+.channel-info dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 0.8em;
+}
+
+.channel-info i {
+  display: inline-block;
+  width: 1.3em;
+  text-align: center;
+}
+
+.channel-info dd {
+  margin: 0 0 0 auto;
+}
+
+.channel-info .channel-removed {
+  color: red;
+}
+
+.channel-info .channel-reason dd {
+  width: 100%;
+  padding-left: 1.6em;
+}
+
 .about-content details,
 .donate-crypto details {
   margin-bottom: 0.4em;

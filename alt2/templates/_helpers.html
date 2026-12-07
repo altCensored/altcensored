@@ -58,6 +58,55 @@
 <img class="{{ css_class }}" src="{{ channel_thumb_url(channel) }}"{% if channel['thumbnail_ytdlp'] %} data-fallback="{{ config.CHANNEL_THUMB_ERROR_IMAGE }}"{% endif %}>
 {% endmacro %}
 
+{% macro info_row(icon, label, value, css_class='') %}
+<div class="{{ css_class }}"><dt><i class="ion-md-{{ icon }}"></i> {{ label }}</dt><dd>{{ value }}</dd></div>
+{% endmacro %}
+
+{# Collapsible Stats and Status of an MvChannel row. full: exact view and subscriber counts. #}
+{% macro channel_info(channel, full=false, expanded=false) %}
+<div class="channel-info">
+  <details{% if expanded %} open{% endif %}>
+    <summary><i class="ion-md-stats"></i> {{ gettext('Stats') }}</summary>
+    <dl>
+      {{ info_row('eye-off', gettext('Censored'), channel['limited']|commafy) }}
+      {% if not channel['deleted'] %}
+        {{ info_row('archive', gettext('Archived'), channel['archived']|commafy) }}
+      {% endif %}
+      {{ info_row('videocam', gettext('Total'), channel['total']|commafy) }}
+      {{ info_row('eye', gettext('Views'), channel['view_count']|commafy if full else channel['view_count']|viewdisplay) }}
+      {{ info_row('people', gettext('Subscribers'), channel['channel_follower_count']|commafy if full else channel['channel_follower_count']|viewdisplay) }}
+    </dl>
+  </details>
+  <details{% if expanded %} open{% endif %}>
+    <summary><i class="ion-md-information-circle"></i> {{ gettext('Status') }}</summary>
+    <dl>
+      {% if channel['published_at'] %}
+        {{ info_row('calendar', gettext('Created'), channel['published_at'].strftime('%b %e, %Y')) }}
+      {% endif %}
+      {% if channel['added_date'] %}
+        {{ info_row('add-circle', gettext('Added'), channel['added_date'].strftime('%b %e, %Y')) }}
+      {% endif %}
+      {% if channel['deleted'] %}
+        {% if channel['deleted_date'] %}
+          {{ info_row('trash', gettext('Removed'), channel['deleted_date'].strftime('%b %e, %Y'), 'channel-removed') }}
+        {% endif %}
+        {% if channel['deleted_reason'] %}
+          {{ info_row('alert', gettext('Reason'), channel['deleted_reason'], 'channel-reason') }}
+        {% endif %}
+      {% else %}
+        {{ info_row('pulse', gettext('Monitor'), gettext('True') if channel['allow'] else gettext('False')) }}
+        {% if channel['archive_full'] %}{% set mode = gettext('Full') %}
+        {% elif channel['archive_part'] %}{% set mode = gettext('Part') %}
+        {% elif channel['archive_latest'] %}{% set mode = gettext('Latest') %}
+        {% else %}{% set mode = gettext('None') %}
+        {% endif %}
+        {{ info_row('film', gettext('Archive'), mode) }}
+      {% endif %}
+    </dl>
+  </details>
+</div>
+{% endmacro %}
+
 {% macro video_thumb(video, ac_proxy='ACIPROXY', ia_proxy='IPROXYHUGE', lazy=false, ia_guess=true) %}
 {% set url = video_thumb_url(video, ac_proxy, ia_proxy, ia_guess) %}
 <img class="thumbnail"{% if lazy %} loading="lazy"{% endif %} src="{{ url }}"{% if url != config.VIDEO_THUMB_ERROR_IMAGE %} data-fallback="{{ config.VIDEO_THUMB_ERROR_IMAGE }}"{% endif %}>

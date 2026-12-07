@@ -114,8 +114,6 @@
                                     {% if channel['deleted'] %}
                                         <br>
                                         <img class="deleted-x" src="{{ url_for('static', filename='x.gif') }}">
-                                        <br>
-                                        <span style="color: red;">{{ gettext('Removed') }} {{ channel['deleted_date'].strftime('%b %e, %Y') if channel['deleted_date'] else '' }}</span>
                                     {% endif %}
                                 </div>
                             </div>

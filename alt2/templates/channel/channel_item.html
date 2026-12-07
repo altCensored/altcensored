@@ -46,9 +46,6 @@ href="https://{{ config['MYSERVER_NAME'] }}/channel/{{ channel['extractor_data']
                         {{ channel_thumb(channel) }}
                     </div>
                     <div class="channel-share">
-                {% if channel['deleted'] %}
-                  <p style="color: red; margin: 0.4em 0 0;"><b>{{ gettext('Removed') }} {{ channel['deleted_date'].strftime('%b %e, %Y') if channel['deleted_date'] else '' }}</b></p>
-                {% endif %}
             {% if channel['deleted'] %}
             <div class="shareon" data-url="https://{{ config['MYSERVER_NAME'] }}/channel/{{ channel['extractor_data'] }}"
                  data-title="YouTube Channel {{channel['title']|truncate(60,False,'')|pprint}} TERMINATED {{channel['deleted_date'].strftime('%m/%d/%y') if channel['deleted_date'] else ''}}; {{channel['limited']}} Censored Videos #RemovedFromYouTube #FreeSpeech

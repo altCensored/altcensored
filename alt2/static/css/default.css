@@ -558,10 +558,14 @@ input[type="search"]::-webkit-search-cancel-button {
   font-weight: bold;
 }
 
-/* video total, beside the Stats heading */
+/* censored videos watchable here, beside the Stats heading */
 .channel-info .channel-total {
   margin-left: 1.1em;
   font-weight: normal;
+}
+
+.channel-info .channel-total i {
+  color: red;
 }
 
 /* one grid, so Subscribers lines up under Archived */
@@ -582,18 +586,18 @@ input[type="search"]::-webkit-search-cancel-button {
   color: red;
 }
 
-.channel-info .channel-removed:not(.channel-total) {
+.channel-info .channel-removed {
   margin-left: 0.5em;
 }
 
 /* no extra gap where it would push the date onto a second line */
 @media screen and (max-width: 374px) {
-  .channel-info .channel-removed:not(.channel-total) {
+  .channel-info .channel-removed {
     margin-left: 0;
   }
 }
 
-/* a deleted channel's video count and removal date, beside the headings */
+/* a deleted channel's removal date, beside the Status heading */
 .channel-info .channel-removed {
   color: red;
   font-weight: normal;
@@ -731,7 +735,7 @@ img.deleted-x.title-x {
 }
 
 /* no extra gap, so the removal date stays on the Status line */
-.channel-card .channel-info .channel-removed:not(.channel-total) {
+.channel-card .channel-info .channel-removed {
   margin-left: 0;
 }
 

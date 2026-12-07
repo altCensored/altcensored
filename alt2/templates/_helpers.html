@@ -67,28 +67,30 @@
 <div class="channel-info">
   <details>
     <summary><i class="ion-md-stats"></i> {{ gettext('Stats') }}</summary>
-    <dl class="channel-counts">
+    <dl class="channel-side">
       {{ info_row('eye-off', gettext('Censored'), channel['limited']|commafy) }}
       {% if not channel['deleted'] %}
         {{ info_row('archive', gettext('Archived'), channel['archived']|commafy) }}
       {% endif %}
       {{ info_row('videocam', gettext('Total'), channel['total']|commafy) }}
     </dl>
-    <dl>
+    <dl class="channel-side">
       {{ info_row('eye', gettext('Views'), channel['view_count']|commafy if full else channel['view_count']|viewdisplay) }}
       {{ info_row('people', gettext('Subscribers'), channel['channel_follower_count']|commafy if full else channel['channel_follower_count']|viewdisplay) }}
     </dl>
   </details>
   <details>
     <summary><i class="ion-md-information-circle"></i> {{ gettext('Status') }}</summary>
-    <dl>
+    <dl class="channel-side">
       {% if channel['published_at'] %}
         {{ info_row('calendar', gettext('Created'), channel['published_at'].strftime('%b %e, %Y')) }}
       {% endif %}
       {% if channel['added_date'] %}
         {{ info_row('add-circle', gettext('Added'), channel['added_date'].strftime('%b %e, %Y')) }}
       {% endif %}
+    </dl>
       {% if channel['deleted'] %}
+    <dl>
         {% if channel['deleted_date'] %}
           {{ info_row('trash', gettext('Removed'), channel['deleted_date'].strftime('%b %e, %Y'), 'channel-removed') }}
         {% endif %}
@@ -96,6 +98,7 @@
           {{ info_row('alert', gettext('Reason'), channel['deleted_reason'], 'channel-reason') }}
         {% endif %}
       {% else %}
+    <dl class="channel-side">
         {{ info_row('pulse', gettext('Monitor'), gettext('True') if channel['allow'] else gettext('False')) }}
         {% if channel['archive_full'] %}{% set mode = gettext('Full') %}
         {% elif channel['archive_part'] %}{% set mode = gettext('Part') %}

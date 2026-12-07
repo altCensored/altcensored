@@ -551,29 +551,29 @@ input[type="search"]::-webkit-search-cancel-button {
   margin: 0 0 0 auto;
 }
 
-/* video counts side by side, number above label */
-.channel-info dl.channel-counts {
+/* related values side by side in equal columns, value above label */
+.channel-info dl.channel-side {
   display: flex;
-  justify-content: space-between;
   column-gap: 0.4em;
 }
 
-.channel-info dl.channel-counts div {
+.channel-info dl.channel-side div {
+  flex: 1;
   flex-direction: column-reverse;
   align-items: center;
 }
 
-.channel-info .channel-counts dt {
+.channel-info .channel-side dt {
   font-size: 0.8em;
 }
 
-.channel-info .channel-counts dd {
+.channel-info .channel-side dd {
   margin: 0;
   font-weight: bold;
 }
 
 .channel-info dl + dl {
-  margin-top: 0.2em;
+  margin-top: 0.4em;
 }
 
 .channel-info .channel-removed {

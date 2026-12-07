@@ -560,6 +560,17 @@ input[type="search"]::-webkit-search-cancel-button {
   padding-left: 1.6em;
 }
 
+/* under the channel graphic: removal date and share buttons, three to a row */
+.channel-share {
+  width: 90%;
+  text-align: center;
+}
+
+.channel-share .shareon {
+  max-width: 126px;
+  margin: 0.4em auto 0;
+}
+
 .about-content details,
 .donate-crypto details {
   margin-bottom: 0.4em;

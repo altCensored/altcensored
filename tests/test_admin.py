@@ -4,6 +4,7 @@ send mail, so only their access gate is covered here."""
 import json
 
 import pytest
+from sqlalchemy import text
 
 from tests import schema
 from tests.conftest import flashes
@@ -115,6 +116,25 @@ def test_update_channel_undelete_clears_flag(admin_client, sql):
         channel_id=schema.BETA, delta="", archive_type="",
         deleted="False", viewcount="", subscribercount="", deleteddate=""))
     assert flags(sql, schema.BETA)[3] is False
+
+
+@pytest.mark.writes
+@pytest.mark.ytac
+@pytest.mark.parametrize("deleted,expected", [
+    ("True", (False, False, False, True)),   # only emptied_date is cleared
+    ("False", (True, True, True, False)),    # emptied_date is kept
+    ("", (False, False, False, False))])
+def test_update_channel_clears_stale_values(admin_client, engine, sql, deleted, expected):
+    with engine.begin() as c:    # the sql fixture never commits
+        c.execute(text("update source set deleted_date = now(), deleted_reason = 'gone',"
+                       " alive_last = now(), emptied_date = now()"
+                       f" where {schema.CHANNEL_WHERE}"), {"c": schema.BETA})
+    admin_client.post("/admin/update_channel", data=dict(
+        channel_id=schema.BETA, delta="", archive_type="",
+        deleted=deleted, viewcount="", subscribercount="", deleteddate=""))
+    assert sql("select deleted_date is null, deleted_reason is null, alive_last is null,"
+               f" emptied_date is null from source where {schema.CHANNEL_WHERE}",
+               c=schema.BETA)[0] == expected
 
 
 @pytest.mark.writes

@@ -523,9 +523,6 @@ input[type="search"]::-webkit-search-cancel-button {
 /* Channel Stats and Status collapsibles */
 .channel-info details {
   margin-top: 0.4em;
-  padding: 0.3em 0.6em;
-  border: 1px solid rgba(128, 128, 128, 0.35);
-  border-radius: 4px;
 }
 
 .channel-info summary {

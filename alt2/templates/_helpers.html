@@ -66,7 +66,7 @@
 {% macro channel_info(channel, full=false, links=false) %}
 <div class="channel-info">
   <details>
-    <summary><i class="ion-md-stats"></i> {{ gettext('Stats') }} <span class="channel-total">{{ gettext('Total') }}: {{ channel['total']|commafy }}</span></summary>
+    <summary><i class="ion-md-stats"></i> {{ gettext('Stats') }} <span class="channel-total" title="{{ gettext('Total') }}"><i class="ion-logo-youtube"></i> {{ channel['total']|commafy }}</span></summary>
     <dl class="channel-stats">
       {{ info_row('eye-off', gettext('Censored'), channel['limited']|commafy) }}
       {% if not channel['deleted'] %}

@@ -548,6 +548,11 @@ input[type="search"]::-webkit-search-cancel-button {
   width: 1.3em;
 }
 
+/* tighter in the headings, so the removal date fits beside Status on a phone */
+.channel-info summary i {
+  width: 1.1em;
+}
+
 .channel-info dt {
   font-size: 0.8em;
 }
@@ -581,9 +586,7 @@ input[type="search"]::-webkit-search-cancel-button {
 
 /* removal date, beside the Status heading */
 .channel-info .channel-removed {
-  margin-left: 0.2em;
   color: red;
-  font-size: 0.85em;
   font-weight: normal;
   white-space: nowrap;
 }
@@ -613,7 +616,7 @@ input[type="search"]::-webkit-search-cancel-button {
     "title title"
     "image details"
     "share details";
-  column-gap: 0.9em;
+  column-gap: 0.6em;
   align-items: start;
 }
 

@@ -557,20 +557,22 @@ input[type="search"]::-webkit-search-cancel-button {
   font-weight: bold;
 }
 
-/* one grid, so Views and Subscribers line up under the video counts */
+/* video total, beside the Stats heading */
+.channel-info .channel-total {
+  margin-left: 0.6em;
+  font-weight: normal;
+}
+
+/* one grid, so Subscribers lines up under Archived */
 .channel-info dl.channel-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(max-content, 1fr));
+  grid-template-columns: repeat(2, minmax(max-content, 1fr));
   row-gap: 0.4em;
 }
 
-.channel-info dl.channel-stats-two {
-  grid-template-columns: repeat(2, minmax(max-content, 1fr));
-}
-
-/* "Subscribers" may run into the empty third column, so three columns fit a phone */
-.channel-info dl.channel-stats:not(.channel-stats-two) div:last-child {
-  grid-column: span 2;
+/* deleted channels have no Archived: Views still starts the second row */
+.channel-info .channel-views {
+  grid-column: 1;
 }
 
 /* removal date and reason, one under the other */

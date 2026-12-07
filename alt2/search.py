@@ -22,6 +22,32 @@ PLAYLIST_FIELDS = [("mv_playlist.title", 1), ("mv_playlist.description", 1)]
 PLAYLIST_IDS = ["mv_playlist.hashid"]
 USER_FIELDS = [("mv_altcen_user.username", 1), ("mv_altcen_user.description", 1)]
 
+# Related words the English stemmer keeps apart ("demography" -> demographi, "demographics" ->
+# demograph). Each line is one family; commas join words that already share a stem. Typing a word
+# also searches the first word of each other stem in its family.
+_RELATED = (
+    "demography demographics,demographic",
+    "economy economic,economics",
+    "history historic",
+    "academy academic",
+    "strategy strategic",
+    "europe european,europeans",
+    "jews,jew jewish",
+    "censorship censored",
+    "racism racist,racists",
+    "nationalism nationalist,nationalists",
+    "feminism feminist,feminists",
+    "terrorism terrorist,terrorists",
+    "zionism zionist,zionists",
+    "communism communist,communists",
+    "socialism socialist,socialists",
+    "fascism fascist,fascists",
+    "journalism journalist,journalists",
+)
+RELATED = {word: [other.split(",")[0] for other in family if other != stem]
+           for family in (line.split() for line in _RELATED)
+           for stem in family for word in stem.split(",")}
+
 _TOKEN = re.compile(r'(-?)"([^"]*)"?|(\S+)')
 _EDGE_PUNCT = re.compile(r"^[\W_]+|[\W_]+$")
 
@@ -198,6 +224,12 @@ def _any_field(fields, term, fuzzy, params, boosts=True):
                              for col, b in fields) + ")"
 
 
+def _with_related(term):
+    """term and, unless it was quoted, its related words."""
+    others = [] if term.exact else RELATED.get(term.text.lower(), [])
+    return [term] + [replace(term, text=w) for w in others]
+
+
 def where(q, fields, ids=(), fuzzy=False):
     """The WHERE clause for q on one view, as a bound text() clause. Matches nothing when q has no
     words left."""
@@ -206,7 +238,7 @@ def where(q, fields, ids=(), fuzzy=False):
         return text("false")
     parts = []
     for group in q.groups:
-        alts = [_any_field(fields, t, fuzzy, params) for t in group]
+        alts = [_any_field(fields, f, fuzzy, params) for t in group for f in _with_related(t)]
         parts.append(alts[0] if len(alts) == 1 else "(" + " OR ".join(alts) + ")")
     for t in q.excluded:
         parts.append("NOT " + _any_field(fields, t, False, params, boosts=False))

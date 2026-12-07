@@ -53,6 +53,17 @@ def test_ids_only_for_a_single_token():
     assert "===" not in clause
 
 
+@pytest.mark.parametrize("raw, searched", [
+    ("Demographics", {"Demographics", "demography"}),
+    ("demography", {"demography", "demographics"}),
+    ('"demographics"', {"demographics"}),               # quoted: as typed
+    ("war -demographics", {"war", "demographics"}),     # excluded: as typed
+])
+def test_related_words(raw, searched):
+    clause = bm25.where(bm25.parse(raw), bm25.CHANNEL_FIELDS)
+    assert {p.value for p in clause._bindparams.values()} == searched
+
+
 def test_no_words_matches_nothing():
     assert str(bm25.where(bm25.parse("-only"), bm25.VIDEO_FIELDS)) == "false"
 
@@ -136,6 +147,11 @@ def test_excluded_word(search):
 
 def test_or_makes_either_word_enough(search):
     assert sorted(search("storage or ia")["ids"]) == ["vid_ac_00003", "vid_ia_00002"]
+
+
+def test_a_related_word_finds_the_video(search, monkeypatch):
+    monkeypatch.setitem(bm25.RELATED, "warehouse", ["storage"])
+    assert search("warehouse")["ids"] == ["vid_ac_00003"]
 
 
 def test_stopwords_are_not_required(search):

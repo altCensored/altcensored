@@ -567,8 +567,22 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 .channel-share .shareon {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
   max-width: 126px;
   margin: 0.4em auto 0;
+}
+
+.channel-share .shareon > * {
+  min-width: 0;
+  margin: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.channel-share .shareon > *:before {
+  left: calc(50% - 10px);
 }
 
 .about-content details,

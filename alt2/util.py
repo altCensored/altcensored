@@ -459,9 +459,13 @@ def channel_update(channel_id, delta=None, archive_type=None, deleted=None, view
 
         if deleted is True or deleted is False:
             channel.deleted = deleted
+        if deleted is True:
+            channel.emptied_date = None
         if deleted is False:
             # same as yt-syncac toggle_source(): an undeleted channel has no deleted date
             channel.deleted_date = None
+            channel.deleted_reason = None
+            channel.alive_last = None
         if viewcount:
             channel.view_count = viewcount
         if subscribercount:

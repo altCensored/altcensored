@@ -520,9 +520,10 @@ input[type="search"]::-webkit-search-cancel-button {
   margin-bottom: 0.48em;
 }
 
-/* Channel Stats and Status collapsibles */
+/* Channel Stats, Status and Links collapsibles: everything centred */
 .channel-info details {
   margin-top: 0.4em;
+  text-align: center;
 }
 
 .channel-info summary {
@@ -530,50 +531,37 @@ input[type="search"]::-webkit-search-cancel-button {
   font-weight: bold;
 }
 
+/* related values side by side in equal columns, value above label */
 .channel-info dl {
+  display: flex;
+  column-gap: 0.4em;
   margin: 0.4em 0 0;
 }
 
 .channel-info dl div {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  column-gap: 0.8em;
+  flex: 1;
+  flex-direction: column-reverse;
 }
 
 .channel-info i {
   display: inline-block;
   width: 1.3em;
-  text-align: center;
 }
 
-.channel-info dd {
-  margin: 0 0 0 auto;
-}
-
-/* related values side by side in equal columns, value above label */
-.channel-info dl.channel-side {
-  display: flex;
-  column-gap: 0.4em;
-}
-
-.channel-info dl.channel-side div {
-  flex: 1;
-  flex-direction: column-reverse;
-  align-items: center;
-}
-
-.channel-info .channel-side dt {
+.channel-info dt {
   font-size: 0.8em;
 }
 
-.channel-info .channel-side dd {
+.channel-info dd {
   margin: 0;
   font-weight: bold;
 }
 
-.channel-info dl + dl {
-  margin-top: 0.4em;
+/* removal date and reason, one under the other */
+.channel-info dl.channel-gone {
+  flex-direction: column;
+  row-gap: 0.4em;
 }
 
 .channel-info .channel-removed {
@@ -581,8 +569,12 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 .channel-info .channel-reason dd {
-  width: 100%;
-  padding-left: 1.6em;
+  font-weight: normal;
+}
+
+/* link names at normal text size */
+.channel-info details:nth-of-type(3) dt {
+  font-size: 1em;
 }
 
 /* under the channel graphic: removal date and share buttons, three to a row */

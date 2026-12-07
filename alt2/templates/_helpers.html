@@ -67,21 +67,21 @@
 <div class="channel-info">
   <details>
     <summary><i class="ion-md-stats"></i> {{ gettext('Stats') }}</summary>
-    <dl class="channel-side">
+    <dl>
       {{ info_row('eye-off', gettext('Censored'), channel['limited']|commafy) }}
       {% if not channel['deleted'] %}
         {{ info_row('archive', gettext('Archived'), channel['archived']|commafy) }}
       {% endif %}
       {{ info_row('videocam', gettext('Total'), channel['total']|commafy) }}
     </dl>
-    <dl class="channel-side">
+    <dl>
       {{ info_row('eye', gettext('Views'), channel['view_count']|commafy if full else channel['view_count']|viewdisplay) }}
       {{ info_row('people', gettext('Subscribers'), channel['channel_follower_count']|commafy if full else channel['channel_follower_count']|viewdisplay) }}
     </dl>
   </details>
   <details>
     <summary><i class="ion-md-information-circle"></i> {{ gettext('Status') }}</summary>
-    <dl class="channel-side">
+    <dl>
       {% if channel['published_at'] %}
         {{ info_row('calendar', gettext('Created'), channel['published_at'].strftime('%b %e, %Y')) }}
       {% endif %}
@@ -90,7 +90,7 @@
       {% endif %}
     </dl>
       {% if channel['deleted'] %}
-    <dl>
+    <dl class="channel-gone">
         {% if channel['deleted_date'] %}
           {{ info_row('trash', gettext('Removed'), channel['deleted_date'].strftime('%b %e, %Y'), 'channel-removed') }}
         {% endif %}
@@ -98,7 +98,7 @@
           {{ info_row('alert', gettext('Reason'), channel['deleted_reason'], 'channel-reason') }}
         {% endif %}
       {% else %}
-    <dl class="channel-side">
+    <dl>
         {{ info_row('pulse', gettext('Monitor'), gettext('True') if channel['allow'] else gettext('False')) }}
         {% if channel['archive_full'] %}{% set mode = gettext('Full') %}
         {% elif channel['archive_part'] %}{% set mode = gettext('Part') %}
@@ -113,8 +113,8 @@
   <details>
     <summary><i class="ion-md-link"></i> {{ gettext('Links') }}</summary>
     <dl>
-      <div><dt><i class="ion-logo-youtube"></i> <a href="https://youtube.com/channel/{{ channel['extractor_data'] }}" target="_blank">YouTube {{ gettext('Channel') }}</a></dt></div>
-      <div><dt><i class="ion-md-trending-up"></i> <a href="https://socialblade.com/youtube/channel/{{ channel['extractor_data'] }}" target="_blank">SocialBlade {{ gettext('Stats') }}</a></dt></div>
+      <div><dt><a href="https://youtube.com/channel/{{ channel['extractor_data'] }}" target="_blank"><i class="ion-logo-youtube"></i> YouTube</a></dt></div>
+      <div><dt><a href="https://socialblade.com/youtube/channel/{{ channel['extractor_data'] }}" target="_blank"><i class="ion-md-trending-up"></i> SocialBlade</a></dt></div>
     </dl>
   </details>
   {% endif %}

@@ -62,7 +62,7 @@
 <div class="{{ css_class }}"><dt><i class="ion-md-{{ icon }}"></i> {{ label }}</dt><dd>{{ value }}</dd></div>
 {% endmacro %}
 
-{# Collapsible Stats and Status of an MvChannel row. full: exact view and subscriber counts. links: add Links. #}
+{# Collapsible Stats and Status of an MvChannel row. full: exact view and subscriber counts. links: add the YouTube and SocialBlade links. #}
 {% macro channel_info(channel, full=false, links=false) %}
 <div class="channel-info">
   <details>
@@ -107,13 +107,10 @@
     </dl>
   </details>
   {% if links %}
-  <details>
-    <summary><i class="ion-md-link"></i> {{ gettext('Links') }}</summary>
-    <dl>
+    <dl class="channel-links">
       <div><dt><a href="https://youtube.com/channel/{{ channel['extractor_data'] }}" target="_blank"><i class="ion-logo-youtube"></i> YouTube</a></dt></div>
       <div><dt><a href="https://socialblade.com/youtube/channel/{{ channel['extractor_data'] }}" target="_blank">SocialBlade</a></dt></div>
     </dl>
-  </details>
   {% endif %}
 </div>
 {% endmacro %}

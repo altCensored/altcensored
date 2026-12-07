@@ -520,7 +520,7 @@ input[type="search"]::-webkit-search-cancel-button {
   margin-bottom: 0.48em;
 }
 
-/* Channel Stats, Status and Links collapsibles */
+/* Channel Stats and Status collapsibles, and links */
 .channel-info details {
   margin-top: 0.4em;
 }
@@ -590,11 +590,11 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 /* link names at normal text size, each on one line */
-.channel-info details:nth-of-type(3) dl div {
+.channel-info .channel-links div {
   min-width: 0;
 }
 
-.channel-info details:nth-of-type(3) dt {
+.channel-info .channel-links dt {
   font-size: 1em;
   white-space: nowrap;
 }

@@ -77,7 +77,7 @@
       {{ info_row(gettext('Subs') if card else gettext('Subscribers'), channel['channel_follower_count']|viewdisplay if card else channel['channel_follower_count']|commafy) }}
     </dl>
   </details>
-  <details>
+  <details{% if card %} open{% endif %}>
     <summary>{{ gettext('Status') }}{% if channel['deleted'] and channel['deleted_date'] %} <span class="channel-removed" title="{{ gettext('Removed') }}"><i class="ion-md-trash"></i>{{ channel['deleted_date'].strftime('%b %Y' if card else '%b %e, %Y') }}</span>{% endif %}</summary>
     {% if channel['archive_full'] %}{% set mode = gettext('Full') %}
     {% elif channel['archive_part'] %}{% set mode = gettext('Part') %}
@@ -88,14 +88,12 @@
       {% if channel['published_at'] %}
         {{ info_row(gettext('Created'), channel['published_at'].strftime('%m/%Y' if card else '%b %e, %Y')) }}
       {% endif %}
-      {% if card %}
-        {% if not channel['deleted'] %}{{ info_row(gettext('Archive'), mode) }}{% endif %}
-      {% elif channel['added_date'] %}
+      {% if not card and channel['added_date'] %}
         {{ info_row(gettext('Added'), channel['added_date'].strftime('%b %e, %Y')) }}
       {% endif %}
     </dl>
     {% if channel['deleted'] %}
-      {% if channel['deleted_reason'] %}
+      {% if channel['deleted_reason'] and not card %}
         <p class="channel-reason">&ldquo;{{ channel['deleted_reason'] }}&rdquo;</p>
       {% endif %}
     {% elif not card %}

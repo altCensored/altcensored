@@ -11,8 +11,8 @@ Native `<details>`, no JavaScript. Macros `channel_info(channel, card=false)` an
 | Stats heading | video count (red if deleted) | same |
 | Stats rows | Views, Subs (short numbers) | Censored*, Archived*, Views, Subscribers (full) |
 | Status heading | removal date†, `Dec 2026` | removal date†, `Dec 5, 2026` |
-| Status rows | Created, `02/2007`, `—` if unknown | Created, Added; Monitor*, Archive*; quoted red reason† |
-| Starts open | nothing | Status |
+| Status rows | Archive* | Created, Added; Monitor*, Archive*; quoted red reason† |
+| Starts open | Status | Status |
 
 \* live channels only. † deleted channels only.
 

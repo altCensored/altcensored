@@ -95,7 +95,7 @@
       {% endif %}
     </dl>
     {% if channel['deleted'] %}
-      {% if channel['deleted_reason'] and not card %}
+      {% if channel['deleted_reason'] %}
         <p class="channel-reason">&ldquo;{{ channel['deleted_reason'] }}&rdquo;</p>
       {% endif %}
     {% elif not card %}

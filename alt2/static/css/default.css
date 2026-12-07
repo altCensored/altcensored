@@ -599,18 +599,17 @@ input[type="search"]::-webkit-search-cancel-button {
   white-space: nowrap;
 }
 
-/* under the channel graphic: share buttons, three to a row */
+/* under the channel graphic: share buttons, three to a row, flush with its edges */
 .channel-share {
   width: 90%;
-  text-align: center;
 }
 
 .channel-share .shareon {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  max-width: 126px;
-  margin: 0.4em auto 0;
+  grid-template-columns: repeat(3, 36px);
+  justify-content: space-between;
+  row-gap: 6px;
+  margin-top: 0.4em;
 }
 
 .channel-share .shareon > * {

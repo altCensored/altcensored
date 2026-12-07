@@ -553,6 +553,13 @@ input[type="search"]::-webkit-search-cancel-button {
   width: 1.1em;
 }
 
+/* row icons as big as the heading icons, although their labels are smaller (0.8em x 1.25) */
+.channel-info dl:not(.channel-links) dt i {
+  width: 1.1em;
+  font-size: 1.25em;
+  vertical-align: middle;
+}
+
 .channel-info dt {
   font-size: 0.8em;
 }

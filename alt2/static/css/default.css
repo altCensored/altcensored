@@ -110,6 +110,18 @@ img.deleted-x {
   width: 29px;
 }
 
+/* the X of a deleted channel, on the corner of its image */
+.thumbnail img.deleted-x {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+}
+
+/* list cards draw the image at 90% of its box */
+.channel-card-image img.deleted-x {
+  right: calc(10% + 4px);
+}
+
 img.channel-thumb {
   width: 90%;
   aspect-ratio: 1 / 1;

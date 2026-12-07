@@ -100,8 +100,9 @@
                             <div class="pure-g">
                                 <div class="pure-u-1-2">
                                     <a href="{{ url_for('channel.item', ytc_id=channel['extractor_data']) }}">
-                                        <div class="thumbnail">
+                                        <div class="thumbnail channel-card-image">
                                             {{ channel_thumb(channel) }}
+                                            {% if channel['deleted'] %}<img class="deleted-x" src="{{ url_for('static', filename='x.gif') }}">{% endif %}
                                         </div>
                                     </a>
                                 </div>
@@ -111,10 +112,6 @@
                                         <br>
                                         {{ gettext('Censored') }}: {{ channel['limited']|commafy }}
                                     </a>
-                                    {% if channel['deleted'] %}
-                                        <br>
-                                        <img class="deleted-x" src="{{ url_for('static', filename='x.gif') }}">
-                                    {% endif %}
                                 </div>
                             </div>
                             {{ channel_info(channel) }}

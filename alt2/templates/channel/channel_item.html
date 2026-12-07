@@ -62,6 +62,7 @@ href="https://{{ config['MYSERVER_NAME'] }}/channel/{{ channel['extractor_data']
             <div class="thumbnail channel-image">
               {% from "_helpers.html" import channel_thumb, channel_info %}
               {{ channel_thumb(channel) }}
+              {% if channel['deleted'] %}<img class="deleted-x" src="{{ url_for('static', filename='x.gif') }}">{% endif %}
             </div>
             <div class="channel-details">
               {{ channel_info(channel, full=true, links=true) }}

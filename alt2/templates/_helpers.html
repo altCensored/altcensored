@@ -66,7 +66,7 @@
    lists; without it, the channel page's version with the YouTube and SocialBlade links. #}
 {% macro channel_info(channel, card=false) %}
 <div class="channel-info">
-  <details{% if card %} open{% endif %}>
+  <details>
     <summary>{{ gettext('Stats') }} <span class="channel-total{{ ' channel-removed' if channel['deleted'] }}" title="{{ gettext('Total') }}"><i class="ion-logo-youtube"></i> {{ channel['total']|commafy }}</span></summary>
     <dl class="channel-stats">
       {% if not card and not channel['deleted'] %}

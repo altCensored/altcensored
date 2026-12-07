@@ -1404,3 +1404,11 @@ msgstr "Ergebnisse für"
 #: alt2/templates/video/video_search.html
 msgid "Search instead for"
 msgstr "Stattdessen suchen nach"
+
+#: alt2/templates/_helpers.html
+msgid "Status"
+msgstr "Status"
+
+#: alt2/templates/_helpers.html
+msgid "Removed"
+msgstr "Entfernt"

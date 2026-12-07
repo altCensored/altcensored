@@ -727,7 +727,7 @@ msgstr "No"
 #: alt2/templates/channel/channel_index.html:134
 #: alt2/templates/video/video_search.html:70
 msgid "Archive"
-msgstr "Archivar"
+msgstr "Archivo"
 
 #: alt2/templates/channel/channel_index.html:135
 #: alt2/templates/video/video_search.html:71
@@ -1434,3 +1434,11 @@ msgstr "Mostrando resultados de"
 #: alt2/templates/video/video_search.html
 msgid "Search instead for"
 msgstr "Buscar en su lugar"
+
+#: alt2/templates/_helpers.html
+msgid "Status"
+msgstr "Estado"
+
+#: alt2/templates/_helpers.html
+msgid "Removed"
+msgstr "Eliminado"

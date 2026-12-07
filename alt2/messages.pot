@@ -1043,3 +1043,10 @@ msgstr ""
 msgid "No"
 msgstr ""
 
+#: alt2/templates/_helpers.html
+msgid "Status"
+msgstr ""
+
+#: alt2/templates/_helpers.html
+msgid "Removed"
+msgstr ""

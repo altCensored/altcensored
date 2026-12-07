@@ -557,6 +557,22 @@ input[type="search"]::-webkit-search-cancel-button {
   font-weight: bold;
 }
 
+/* one grid, so Views and Subscribers line up under the video counts */
+.channel-info dl.channel-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(max-content, 1fr));
+  row-gap: 0.4em;
+}
+
+.channel-info dl.channel-stats-two {
+  grid-template-columns: repeat(2, minmax(max-content, 1fr));
+}
+
+/* "Subscribers" may run into the empty third column, so three columns fit a phone */
+.channel-info dl.channel-stats:not(.channel-stats-two) div:last-child {
+  grid-column: span 2;
+}
+
 /* removal date and reason, one under the other */
 .channel-info dl.channel-gone {
   flex-direction: column;
@@ -571,9 +587,14 @@ input[type="search"]::-webkit-search-cancel-button {
   font-weight: normal;
 }
 
-/* link names at normal text size */
+/* link names at normal text size, each on one line */
+.channel-info details:nth-of-type(3) dl div {
+  flex: 0 1 auto;
+}
+
 .channel-info details:nth-of-type(3) dt {
   font-size: 1em;
+  white-space: nowrap;
 }
 
 /* under the channel graphic: removal date and share buttons, three to a row */

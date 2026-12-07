@@ -520,6 +520,221 @@ input[type="search"]::-webkit-search-cancel-button {
   margin-bottom: 0.48em;
 }
 
+/* Channel Stats and Status collapsibles, and links */
+.channel-info details {
+  margin-top: 0.4em;
+}
+
+.channel-info summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* related values side by side in equal columns, value above label */
+.channel-info dl {
+  display: flex;
+  column-gap: 0.4em;
+  margin: 0.4em 0 0;
+}
+
+.channel-info dl div {
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse;
+}
+
+.channel-info i {
+  display: inline-block;
+  width: 1.3em;
+}
+
+/* tighter in the headings, so the removal date fits beside Status on a phone */
+.channel-info summary i {
+  width: 1.1em;
+}
+
+.channel-info dd {
+  margin: 0;
+  font-weight: bold;
+}
+
+/* video total, beside the Stats heading */
+.channel-info .channel-total {
+  margin-left: 1.1em;
+  font-weight: normal;
+}
+
+/* one grid, so Subscribers lines up under Archived */
+.channel-info dl.channel-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(max-content, 1fr));
+  row-gap: 0.4em;
+}
+
+/* deleted channels have no Archived: Views still starts the second row */
+.channel-info .channel-views {
+  grid-column: 1;
+}
+
+/* why YouTube removed the channel, in its words */
+.channel-info .channel-reason {
+  margin: 0.4em 0 0;
+  color: red;
+}
+
+.channel-info .channel-removed:not(.channel-total) {
+  margin-left: 0.5em;
+}
+
+/* no extra gap where it would push the date onto a second line */
+@media screen and (max-width: 374px) {
+  .channel-info .channel-removed:not(.channel-total) {
+    margin-left: 0;
+  }
+}
+
+/* a deleted channel's video count and removal date, beside the headings */
+.channel-info .channel-removed {
+  color: red;
+  font-weight: normal;
+  white-space: nowrap;
+}
+
+/* link names, each on one line */
+.channel-info .channel-links div {
+  min-width: 0;
+}
+
+.channel-info .channel-links dt {
+  white-space: nowrap;
+}
+
+/* channel page: image on the left, share buttons under it, details beside both. The last
+   row takes the height of open sections, so they never push the buttons down.
+   Phones: buttons three to a row. */
+.channel-top {
+  display: grid;
+  grid-template-columns: 36% minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    "title title"
+    "image details"
+    "share details";
+  column-gap: 0.6em;
+  align-items: start;
+}
+
+.channel-title {
+  grid-area: title;
+  margin-bottom: 0.5em;
+  overflow-wrap: anywhere;
+}
+
+.channel-title h3 {
+  margin: 0;
+}
+
+img.deleted-x.title-x {
+  width: 1.2em;
+  margin-left: 0.3em;
+  vertical-align: middle;
+}
+
+.channel-share {
+  grid-area: share;
+  margin-top: 0.4em;
+}
+
+.channel-image {
+  grid-area: image;
+}
+
+.channel-top img.channel-thumb {
+  width: 100%;
+}
+
+.channel-details {
+  grid-area: details;
+}
+
+.channel-share .shareon {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  max-width: 126px;
+  margin: 0 auto;
+}
+
+.channel-share .shareon > * {
+  min-width: 0;
+  margin: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.channel-share .shareon > *:before {
+  left: calc(50% - 10px);
+}
+
+/* from Pure's md breakpoint: buttons in one line. The image column is as wide as that
+   line (6 x 32px + 5 x 2px). */
+@media screen and (min-width: 48em) {
+  .channel-top {
+    grid-template-columns: 202px minmax(0, 20em);
+    column-gap: 1.25em;
+  }
+
+  .channel-share .shareon {
+    grid-template-columns: repeat(6, 32px);
+    gap: 2px;
+    max-width: none;
+  }
+}
+
+/* channel list cards: title, then the image with Stats and Status beside it */
+.channel-card {
+  margin-bottom: 1.5em;
+}
+
+.channel-card-title {
+  margin-bottom: 0.3em;
+  overflow-wrap: anywhere;
+}
+
+.channel-card-body {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.4em;
+  align-items: flex-start;
+}
+
+/* the image keeps its size; on a card too narrow for both, Stats and Status go below it */
+.channel-card-body > a {
+  width: 45%;
+}
+
+.channel-card-body img.channel-thumb {
+  width: 100%;
+}
+
+.channel-card-body .channel-info {
+  flex: 1 1 7em;
+  min-width: 0;
+}
+
+.channel-card .channel-info details:first-child {
+  margin-top: 0;
+}
+
+.channel-card .channel-info .channel-total {
+  margin-left: 0.5em;
+}
+
+/* no extra gap, so the removal date stays on the Status line */
+.channel-card .channel-info .channel-removed:not(.channel-total) {
+  margin-left: 0;
+}
+
 .about-content details,
 .donate-crypto details {
   margin-bottom: 0.4em;

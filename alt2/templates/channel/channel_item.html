@@ -32,47 +32,12 @@ href="https://{{ config['MYSERVER_NAME'] }}/channel/{{ channel['extractor_data']
     <div class="pure-g">
         <div class="pure-u-1 pure-u-md-2-24"></div>
         <div class="pure-u-1 pure-u-md-20-24">
-          <div class="pure-u-1 pure-u-md-1-2">
-            <div class="h-box">
-              <div class="pure-g">
-                <div class="pure-u-1-2">
-                  <div class="thumbnail">
-                      {% from "_helpers.html" import channel_thumb %}
-                      {{ channel_thumb(channel) }}
-                  </div>
-                </div>
-                <div class="pure-u-1-2">
-                  <div class=header_left>
-                    <b>
-                    &nbsp;{{ gettext('Censored') }}: {{ channel['limited']|commafy }}</b><br>
-                     {% if not channel['deleted'] %}
-                      &nbsp;{{ gettext('Archived') }}: {{ channel['archived']|commafy }}<br>
-                     {% endif %}
-                      &nbsp;{{ gettext('Total') }}: {{ channel['total']|commafy }}<br>
-                    &nbsp;{{ gettext('Views') }}: {{ channel['view_count']|commafy }}<br>
-                    &nbsp;{{ gettext('Subscribers') }}: {{ channel['channel_follower_count']|commafy }}<br>
-                    {% if channel['deleted'] %}
-                    {% else %}
-
-                    {% endif %}
-                    &nbsp;<b><a style="width:100%;" href="https://youtube.com/channel/{{ channel['extractor_data'] }}" target="_blank">YouTube {{ gettext('Channel') }}</a></b><br>
-                    &nbsp;<b><a style="width:100%;" href="https://socialblade.com/youtube/channel/{{ channel['extractor_data'] }}" target="_blank">SocialBlade {{ gettext('Stats') }}</a></b>
-                  <p></p>
-                      <b>&nbsp;{{ gettext('Created:') }} {{ channel['published_at'].strftime('%b %e, %G') if channel['published_at'] else '' }}</b><br>
-                      &nbsp;{{ gettext('Added') }}: {{ channel['added_date'].strftime('%b %e, %G') if channel['added_date'] else '' }}<br>
-                       {% if channel['deleted'] %}
-                         <span style="color: red; ">
-                             <b>&nbsp;{{ gettext('Deleted:') }} {{ channel['deleted_date'].strftime('%b %e, %G') if channel['deleted_date'] else '' }}</span></b>
-                       {% endif %}
-                  </div>
-                </div>
-              </div>
+          <div class="h-box channel-top">
+            <div class="channel-title">
+              <a href="{{ url_for('channel.item', ytc_id=channel['extractor_data']) }}">
+                  <h3>{{ channel['title'] }}{% if channel['deleted'] %} <img class="deleted-x title-x" src="{{ url_for('static', filename='x.gif') }}">{% endif %}</h3></a>
             </div>
-          </div>
-        <div class="pure-u-1 pure-u-md-1-1">
-            <div class="h-box">
-            <a href="{{ url_for('channel.item', ytc_id=channel['extractor_data']) }}">
-                <h3>{{ channel['title'] }}</h3></a>
+                    <div class="channel-share">
             {% if channel['deleted'] %}
             <div class="shareon" data-url="https://{{ config['MYSERVER_NAME'] }}/channel/{{ channel['extractor_data'] }}"
                  data-title="YouTube Channel {{channel['title']|truncate(60,False,'')|pprint}} TERMINATED {{channel['deleted_date'].strftime('%m/%d/%y') if channel['deleted_date'] else ''}}; {{channel['limited']}} Censored Videos #RemovedFromYouTube #FreeSpeech
@@ -88,12 +53,22 @@ href="https://{{ config['MYSERVER_NAME'] }}/channel/{{ channel['extractor_data']
             {% endif %}
               <a class="facebook" data-fb-app-id="225377455209362" data-hashtags="RemovedFromYouTube"></a>
               <a class="twitter" ></a>
-              <a class="telegram"</a>
+              <a class="telegram"></a>
               <a class="copy-url"></a>
               <a class="whatsapp"></a>
               <a class="email"></a>
             </div>
-
+                    </div>
+            <div class="thumbnail channel-image">
+              {% from "_helpers.html" import channel_thumb, channel_info %}
+              {{ channel_thumb(channel) }}
+            </div>
+            <div class="channel-details">
+              {{ channel_info(channel) }}
+            </div>
+          </div>
+        <div class="pure-u-1 pure-u-md-1-1">
+            <div class="h-box">
                   {% if channel['description']  is not none %}
                       {{ channel['description'] | truncate(1000) | linkify | safe | nl2br }}
                   {% endif %}

@@ -765,7 +765,7 @@ msgstr "Abonnenten"
 
 #: alt2/templates/channel/channel_item.html:59
 msgid "Stats"
-msgstr "Statistik"
+msgstr "Stats"
 
 #: alt2/templates/channel/channel_item.html:61
 msgid "Created:"
@@ -1404,3 +1404,11 @@ msgstr "Ergebnisse für"
 #: alt2/templates/video/video_search.html
 msgid "Search instead for"
 msgstr "Stattdessen suchen nach"
+
+#: alt2/templates/_helpers.html
+msgid "Status"
+msgstr "Status"
+
+#: alt2/templates/_helpers.html
+msgid "Removed"
+msgstr "Entfernt"

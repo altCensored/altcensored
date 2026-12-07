@@ -58,6 +58,85 @@
 <img class="{{ css_class }}" src="{{ channel_thumb_url(channel) }}"{% if channel['thumbnail_ytdlp'] %} data-fallback="{{ config.CHANNEL_THUMB_ERROR_IMAGE }}"{% endif %}>
 {% endmacro %}
 
+{% macro info_row(label, value, css_class='') %}
+<div class="{{ css_class }}"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
+{% endmacro %}
+
+{# Collapsible Stats and Status of an MvChannel row. card: the short version for the channel
+   lists; without it, the channel page's version with the YouTube and SocialBlade links. #}
+{% macro channel_info(channel, card=false) %}
+<div class="channel-info">
+  <details{% if card %} open{% endif %}>
+    <summary>{{ gettext('Stats') }} <span class="channel-total{{ ' channel-removed' if channel['deleted'] }}" title="{{ gettext('Total') }}"><i class="ion-logo-youtube"></i> {{ channel['total']|commafy }}</span></summary>
+    <dl class="channel-stats">
+      {% if not card and not channel['deleted'] %}
+        {{ info_row(gettext('Censored'), channel['limited']|commafy) }}
+        {{ info_row(gettext('Archived'), channel['archived']|commafy) }}
+      {% endif %}
+      {{ info_row(gettext('Views'), channel['view_count']|viewdisplay if card else channel['view_count']|commafy, 'channel-views') }}
+      {{ info_row(gettext('Subs') if card else gettext('Subscribers'), channel['channel_follower_count']|viewdisplay if card else channel['channel_follower_count']|commafy) }}
+    </dl>
+  </details>
+  <details>
+    <summary>{{ gettext('Status') }}{% if channel['deleted'] and channel['deleted_date'] %} <span class="channel-removed" title="{{ gettext('Removed') }}"><i class="ion-md-trash"></i>{{ channel['deleted_date'].strftime('%b %Y' if card else '%b %e, %Y') }}</span>{% endif %}</summary>
+    {% if channel['archive_full'] %}{% set mode = gettext('Full') %}
+    {% elif channel['archive_part'] %}{% set mode = gettext('Part') %}
+    {% elif channel['archive_latest'] %}{% set mode = gettext('Latest') %}
+    {% else %}{% set mode = gettext('None') %}
+    {% endif %}
+    <dl>
+      {% if card %}
+        {{ info_row(gettext('Created'), channel['published_at'].strftime('%m/%Y') if channel['published_at'] else '—') }}
+      {% elif channel['published_at'] %}
+        {{ info_row(gettext('Created'), channel['published_at'].strftime('%b %e, %Y')) }}
+      {% endif %}
+      {% if not card and channel['added_date'] %}
+        {{ info_row(gettext('Added'), channel['added_date'].strftime('%b %e, %Y')) }}
+      {% endif %}
+    </dl>
+    {% if channel['deleted'] %}
+      {% if channel['deleted_reason'] and not card %}
+        <p class="channel-reason">&ldquo;{{ channel['deleted_reason'] }}&rdquo;</p>
+      {% endif %}
+    {% elif not card %}
+    <dl>
+        {{ info_row(gettext('Monitor'), gettext('True') if channel['allow'] else gettext('False')) }}
+        {{ info_row(gettext('Archive'), mode) }}
+    </dl>
+    {% endif %}
+  </details>
+  {% if not card %}
+    <dl class="channel-links">
+      <div><dt><a href="https://youtube.com/channel/{{ channel['extractor_data'] }}" target="_blank"><i class="ion-logo-youtube"></i> YouTube</a></dt></div>
+      <div><dt><a href="https://socialblade.com/youtube/channel/{{ channel['extractor_data'] }}" target="_blank">SocialBlade</a></dt></div>
+    </dl>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{# One channel in a grid: the channel lists and the search results. #}
+{% macro channel_card(channel) %}
+<div class="pure-u-1 pure-u-md-1-4">
+    <div class="h-box channel-card">
+        <div class="channel-card-title">
+            <a href="{{ url_for('channel.item', ytc_id=channel['extractor_data']) }}">
+                <b title="{{ channel['title'] }}">{{ channel['title'] | default('', true) | truncate(40, true, '…', 0) }}</b></a>
+            {% if channel['deleted'] %}
+                <img class="deleted-x title-x" src="{{ url_for('static', filename='x.gif') }}">
+            {% endif %}
+        </div>
+        <div class="channel-card-body">
+            <a href="{{ url_for('channel.item', ytc_id=channel['extractor_data']) }}">
+                <div class="thumbnail">
+                    {{ channel_thumb(channel) }}
+                </div>
+            </a>
+            {{ channel_info(channel, card=true) }}
+        </div>
+    </div>
+</div>
+{% endmacro %}
+
 {% macro video_thumb(video, ac_proxy='ACIPROXY', ia_proxy='IPROXYHUGE', lazy=false, ia_guess=true) %}
 {% set url = video_thumb_url(video, ac_proxy, ia_proxy, ia_guess) %}
 <img class="thumbnail"{% if lazy %} loading="lazy"{% endif %} src="{{ url }}"{% if url != config.VIDEO_THUMB_ERROR_IMAGE %} data-fallback="{{ config.VIDEO_THUMB_ERROR_IMAGE }}"{% endif %}>

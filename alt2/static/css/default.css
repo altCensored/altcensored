@@ -587,8 +587,10 @@ input[type="search"]::-webkit-search-cancel-button {
   grid-column: 1;
 }
 
-.channel-info dl.channel-gone {
-  flex-direction: column;
+/* why YouTube removed the channel, in its words */
+.channel-info .channel-reason {
+  margin: 0.4em 0 0;
+  color: red;
 }
 
 .channel-info .channel-removed:not(.channel-total) {
@@ -607,10 +609,6 @@ input[type="search"]::-webkit-search-cancel-button {
   color: red;
   font-weight: normal;
   white-space: nowrap;
-}
-
-.channel-info .channel-reason dd {
-  font-weight: normal;
 }
 
 /* link names at normal text size, each on one line */

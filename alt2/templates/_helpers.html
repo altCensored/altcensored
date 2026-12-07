@@ -86,12 +86,11 @@
         {{ info_row('add-circle', gettext('Added'), channel['added_date'].strftime('%b %e, %Y')) }}
       {% endif %}
     </dl>
-      {% if channel['deleted'] %}
-    <dl class="channel-gone">
-        {% if channel['deleted_reason'] %}
-          {{ info_row('alert', gettext('Reason'), channel['deleted_reason'], 'channel-reason') }}
-        {% endif %}
-      {% else %}
+    {% if channel['deleted'] %}
+      {% if channel['deleted_reason'] %}
+        <p class="channel-reason">&ldquo;{{ channel['deleted_reason'] }}&rdquo;</p>
+      {% endif %}
+    {% else %}
     <dl>
         {{ info_row('pulse', gettext('Monitor'), gettext('True') if channel['allow'] else gettext('False')) }}
         {% if channel['archive_full'] %}{% set mode = gettext('Full') %}
@@ -100,8 +99,8 @@
         {% else %}{% set mode = gettext('None') %}
         {% endif %}
         {{ info_row('film', gettext('Archive'), mode) }}
-      {% endif %}
     </dl>
+    {% endif %}
   </details>
   {% if links %}
     <dl class="channel-links">

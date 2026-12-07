@@ -67,12 +67,14 @@
 <div class="channel-info">
   <details>
     <summary><i class="ion-md-stats"></i> {{ gettext('Stats') }}</summary>
-    <dl>
+    <dl class="channel-counts">
       {{ info_row('eye-off', gettext('Censored'), channel['limited']|commafy) }}
       {% if not channel['deleted'] %}
         {{ info_row('archive', gettext('Archived'), channel['archived']|commafy) }}
       {% endif %}
       {{ info_row('videocam', gettext('Total'), channel['total']|commafy) }}
+    </dl>
+    <dl>
       {{ info_row('eye', gettext('Views'), channel['view_count']|commafy if full else channel['view_count']|viewdisplay) }}
       {{ info_row('people', gettext('Subscribers'), channel['channel_follower_count']|commafy if full else channel['channel_follower_count']|viewdisplay) }}
     </dl>

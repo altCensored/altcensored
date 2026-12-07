@@ -77,7 +77,7 @@
     </dl>
   </details>
   <details>
-    <summary><i class="ion-md-information-circle"></i> {{ gettext('Status') }}</summary>
+    <summary><i class="ion-md-information-circle"></i> {{ gettext('Status') }}{% if channel['deleted'] and channel['deleted_date'] %} <span class="channel-removed" title="{{ gettext('Removed') }}"><i class="ion-md-trash"></i> {{ channel['deleted_date'].strftime('%b %e, %Y') }}</span>{% endif %}</summary>
     <dl>
       {% if channel['published_at'] %}
         {{ info_row('calendar', gettext('Created'), channel['published_at'].strftime('%b %e, %Y')) }}
@@ -88,9 +88,6 @@
     </dl>
       {% if channel['deleted'] %}
     <dl class="channel-gone">
-        {% if channel['deleted_date'] %}
-          {{ info_row('trash', gettext('Removed'), channel['deleted_date'].strftime('%b %e, %Y'), 'channel-removed') }}
-        {% endif %}
         {% if channel['deleted_reason'] %}
           {{ info_row('alert', gettext('Reason'), channel['deleted_reason'], 'channel-reason') }}
         {% endif %}

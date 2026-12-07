@@ -575,14 +575,17 @@ input[type="search"]::-webkit-search-cancel-button {
   grid-column: 1;
 }
 
-/* removal date and reason, one under the other */
 .channel-info dl.channel-gone {
   flex-direction: column;
-  row-gap: 0.4em;
 }
 
+/* removal date, beside the Status heading */
 .channel-info .channel-removed {
+  margin-left: 0.2em;
   color: red;
+  font-size: 0.85em;
+  font-weight: normal;
+  white-space: nowrap;
 }
 
 .channel-info .channel-reason dd {

@@ -599,14 +599,17 @@ input[type="search"]::-webkit-search-cancel-button {
   white-space: nowrap;
 }
 
-/* channel page. Phones: title, then share buttons above Stats, image on the left */
+/* channel page: image on the left, share buttons under it, details beside both. The last
+   row takes the height of open sections, so they never push the buttons down.
+   Phones: buttons three to a row. */
 .channel-top {
   display: grid;
   grid-template-columns: 36% minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
   grid-template-areas:
     "title title"
-    ".     share"
-    "image details";
+    "image details"
+    "share details";
   column-gap: 0.9em;
   align-items: start;
 }
@@ -623,7 +626,7 @@ input[type="search"]::-webkit-search-cancel-button {
 
 .channel-share {
   grid-area: share;
-  margin-bottom: 0.5em;
+  margin-top: 0.4em;
 }
 
 .channel-image {
@@ -638,32 +641,15 @@ input[type="search"]::-webkit-search-cancel-button {
   grid-area: details;
 }
 
-/* from Pure's md breakpoint: share buttons in one line under the image, details beside both.
-   The image column is as wide as that line (6 x 32px + 5 x 2px); the last row takes the
-   height of open sections, so they never push the buttons down. */
-@media screen and (min-width: 48em) {
-  .channel-top {
-    grid-template-columns: 202px minmax(0, 20em);
-    grid-template-rows: auto auto 1fr;
-    grid-template-areas:
-      "title title"
-      "image details"
-      "share details";
-    column-gap: 1.25em;
-  }
-
-  .channel-share {
-    margin-top: 0.4em;
-  }
-}
-
 .channel-share .shareon {
-  display: flex;
-  gap: 2px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  max-width: 126px;
+  margin: 0 auto;
 }
 
 .channel-share .shareon > * {
-  flex: 0 1 32px;
   min-width: 0;
   margin: 0;
   padding-left: 0;
@@ -672,6 +658,21 @@ input[type="search"]::-webkit-search-cancel-button {
 
 .channel-share .shareon > *:before {
   left: calc(50% - 10px);
+}
+
+/* from Pure's md breakpoint: buttons in one line. The image column is as wide as that
+   line (6 x 32px + 5 x 2px). */
+@media screen and (min-width: 48em) {
+  .channel-top {
+    grid-template-columns: 202px minmax(0, 20em);
+    column-gap: 1.25em;
+  }
+
+  .channel-share .shareon {
+    grid-template-columns: repeat(6, 32px);
+    gap: 2px;
+    max-width: none;
+  }
 }
 
 .about-content details,

@@ -21,6 +21,10 @@ CHANNEL_IDS = ["mv_channel.extractor_data"]
 PLAYLIST_FIELDS = [("mv_playlist.title", 1), ("mv_playlist.description", 1)]
 PLAYLIST_IDS = ["mv_playlist.hashid"]
 USER_FIELDS = [("mv_altcen_user.username", 1), ("mv_altcen_user.description", 1)]
+# Channel names are often written as one word ("ThuleanPerspective"), so in these a word also
+# matches the start of a word. Shorter words would pull in too much ("war" -> "warning").
+NAME_FIELDS = {"mv_video.source_title", "mv_channel.title", "mv_channel.uploader_id"}
+PREFIX_MIN_LEN = 5
 
 # Related words the English stemmer keeps apart ("demography" -> demographi, "demographics" ->
 # demograph). Each line is one family; commas join words that already share a stem. Typing a word
@@ -210,13 +214,16 @@ def _match(col, term, boost, fuzzy, params):
     p = params.add(term.text)
     if term.phrase:
         return f"{col} ### {p}"
+    prefix = ""
+    if col in NAME_FIELDS and not term.exact and len(term.text) >= PREFIX_MIN_LEN and term.text.isalnum():
+        prefix = f" OR {col} @@@ pdb.phrase_prefix(ARRAY[lower({p})])"    # not tokenized: lowercase here
     n = typo_distance(term.text) if fuzzy and not term.exact else 0
     if n:
         # a transposition ("teh") counts as one edit
         p = f"CAST({p} AS pdb.fuzzy({n}, f, t))"
     if boost != 1:
         p = f"CAST({p} AS pdb.boost({boost}))"
-    return f"{col} &&& {p}"
+    return f"{col} &&& {p}{prefix}"
 
 
 def _any_field(fields, term, fuzzy, params, boosts=True):
@@ -241,7 +248,8 @@ def where(q, fields, ids=(), fuzzy=False):
         alts = [_any_field(fields, f, fuzzy, params) for t in group for f in _with_related(t)]
         parts.append(alts[0] if len(alts) == 1 else "(" + " OR ".join(alts) + ")")
     for t in q.excluded:
-        parts.append("NOT " + _any_field(fields, t, False, params, boosts=False))
+        # exact: -word excludes that word only, not names that start with it
+        parts.append("NOT " + _any_field(fields, replace(t, exact=True), False, params, boosts=False))
     sql = " AND ".join(parts)
     if ids and q.single_token:
         p = params.add(q.raw)

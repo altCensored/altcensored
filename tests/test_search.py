@@ -64,6 +64,16 @@ def test_related_words(raw, searched):
     assert {p.value for p in clause._bindparams.values()} == searched
 
 
+@pytest.mark.parametrize("raw, prefixed", [
+    ("Alpha", True),
+    ("beta", False),                  # too short
+    ('"alpha"', False),               # quoted: as typed
+    ("beta -alpha", False),           # excluded: as typed
+])
+def test_start_of_a_channel_name(raw, prefixed):
+    assert ("phrase_prefix" in str(bm25.where(bm25.parse(raw), bm25.CHANNEL_FIELDS))) is prefixed
+
+
 def test_no_words_matches_nothing():
     assert str(bm25.where(bm25.parse("-only"), bm25.VIDEO_FIELDS)) == "false"
 
@@ -163,6 +173,13 @@ def test_channel_by_name_and_by_id(search):
     ctx = search("https://www.youtube.com/channel/UCaaaaaaaaaaaaaaaaaaaaaa/videos")
     assert [c.extractor_data for c in ctx["channels"]] == ["UCaaaaaaaaaaaaaaaaaaaaaa"]
     assert sorted(ctx["ids"]) == ["vid_ac_00003", "vid_ia_00002"]   # source_extractor_data
+
+
+def test_start_of_a_word_finds_the_channel_and_its_videos(search, monkeypatch):
+    monkeypatch.setattr(bm25, "PREFIX_MIN_LEN", 3)    # the seed's channel names are short
+    ctx = search("Alph")
+    assert [c.extractor_data for c in ctx["channels"]] == ["UCaaaaaaaaaaaaaaaaaaaaaa"]
+    assert sorted(ctx["ids"]) == ["vid_ac_00003", "vid_ia_00002"]
 
 
 # --- spelling correction (mv_search_words) ----------------------------------------------

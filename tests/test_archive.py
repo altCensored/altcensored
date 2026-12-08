@@ -110,3 +110,16 @@ def test_get_ia_item_for_a_video_we_do_not_have_is_unavailable(client, fake_get_
     # the file name is only stored (and the URL only returned) for a known row
     fake_get_item(ia_item([f("zz.mp4")], identifier="youtube-zz"))
     assert run_get_ia_item(client, "zz").endswith("unavailable/unavailable")
+
+
+def test_ac_object_exist_lists_only_the_video_folder():
+    # objects are <id>/<id>.<ext>; without the '/' S3 reads the whole bucket top level
+    from alt2.services.archive import ac_object_exist
+    prefixes = []
+
+    def list_objects(bucket, prefix):
+        prefixes.append(prefix)
+        return iter([object()])
+
+    assert ac_object_exist(SimpleNamespace(list_objects=list_objects), "videos", VID)
+    assert prefixes == [f"{VID}/"]

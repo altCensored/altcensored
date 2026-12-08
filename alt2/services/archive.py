@@ -72,7 +72,7 @@ def get_image_file(ia_item):
 
 
 def ac_object_exist(client, s3_bucket, itemname: str) -> bool:
-    objects = client.list_objects(s3_bucket, prefix=itemname)
+    objects = client.list_objects(s3_bucket, prefix=itemname + "/")
     return any(True for _ in objects)
 
 

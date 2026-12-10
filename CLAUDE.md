@@ -10,6 +10,8 @@ After pushing to `origin` (GitHub), also push to `codeberg` and `bbucket_key` (B
 - When ytac changes the schema, upgrade ytac in `/opt/altcen/altcensored/venv` in the same step (check `sudo venv/bin/pip show ytac`), or pages 500: the app's models come from that package. Command, in the checkout: `sudo venv/bin/pip install "ytac @ git+file:///home/lc/src/ytac-suite/ytac@<commit>"`.
 - Verify through the socket, since the public host answers curl with an Anubis 307: `curl --unix-socket /run/gunicorn.sock -H 'Host: altcensored.com' -H 'X-Forwarded-Proto: https' http://localhost/<path>`.
 - The reload is graceful, so a request sent right after it may still get the old code: check again before concluding a change failed.
+- To check playback, call `/api/video-sources/<id>` through the socket (the `/watch` HTML has no video file URL), then range-request `<video_url>.mp4` or `.webm`.
+- `RuntimeError: greenlet is being finalized` tracebacks right after a reload come from old workers exiting, not from the new code.
 
 
 Push to `codeberg` and `bbucket_key` without `-u`: keep the branch's upstream on `origin`, or `gh pr create` fails with `could not resolve remote "bbucket_key"`.

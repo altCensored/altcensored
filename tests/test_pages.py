@@ -68,3 +68,15 @@ def test_sort_nav_order_and_urls(client):
     html = client.get("/").get_data(as_text=True)
     nav = html[html.index("sort-nav-item"):]
     assert nav.index('href="/"') < nav.index('href="/newest"') < nav.index('href="/popular"')
+
+
+def test_counts_in_an_old_session_are_refreshed(client):
+    keys = ("videocount", "channelcount", "delchannelcount", "playlistcount",
+            "usercount", "archivechannelcount")
+    with client.session_transaction() as s:
+        s.update({key: 999999 for key in keys})
+    assert client.get("/").status_code == 200
+    assert client.get("/playlist/").status_code == 200
+    assert client.get("/about/").status_code == 200
+    with client.session_transaction() as s:
+        assert [key for key in keys if s[key] == 999999] == []

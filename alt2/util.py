@@ -123,50 +123,32 @@ def get_navtabs_index():
 
 
 def get_videocount():
-    if 'videocount' in session:
-        return session['videocount']
-    else:
-        session['videocount'] = videocount_cache()
+    session['videocount'] = videocount_cache()
     return session['videocount']
 
 
 def get_channelcount():
-    if 'channelcount' in session:
-        return session['channelcount']
-    else:
-        session['channelcount'] = channelcount_cache()
+    session['channelcount'] = channelcount_cache()
     return session['channelcount']
 
 
 def get_delchannelcount():
-    if 'delchannelcount' in session:
-        return session['delchannelcount']
-    else:
-        session['delchannelcount'] = delchannelcount_cache()
+    session['delchannelcount'] = delchannelcount_cache()
     return session['delchannelcount']
 
 
 def get_archivechannelcount():
-    if 'archivechannelcount' in session:
-        return session['archivechannelcount']
-    else:
-        session['archivechannelcount'] = archivechannelcount_cache()
+    session['archivechannelcount'] = archivechannelcount_cache()
     return session['archivechannelcount']
 
 
 def get_playlistcount():
-    if 'playlistcount' in session:
-        return session['playlistcount']
-    else:
-        session['playlistcount'] = playlistcount_cache()
+    session['playlistcount'] = playlistcount_cache()
     return session['playlistcount']
 
 
 def get_usercount():
-    if 'usercount' in session:
-        return session['usercount']
-    else:
-        session['usercount'] = usercount_cache()
+    session['usercount'] = usercount_cache()
     return session['usercount']
 
 

@@ -67,7 +67,7 @@
 {% macro channel_info(channel, card=false) %}
 <div class="channel-info">
   <details>
-    <summary>{{ gettext('Stats') }} <span class="channel-total"><span title="{{ gettext('Censored') }}"><i class="ion-md-eye-off"></i> {{ channel['limited']|commafy }}</span> / <span title="{{ gettext('Total') }}">{{ channel['total']|commafy }}</span></span></summary>
+    <summary>{{ gettext('Stats') }} <span class="channel-total"><span title="{{ gettext('Censored') }}"><i class="ion-md-eye-off"></i> {{ channel['limited']|commafy }}</span> / <span title="{{ gettext('Archived') }}"><i class="ion-md-archive"></i> {{ channel['archived']|commafy }}</span> / <span title="{{ gettext('Total') }}">{{ channel['total']|commafy }}</span></span></summary>
     <dl class="channel-stats">
       {% if not card and not channel['deleted'] %}
         {{ info_row(gettext('Archived'), channel['archived']|commafy) }}

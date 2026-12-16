@@ -67,11 +67,8 @@
 {% macro channel_info(channel, card=false) %}
 <div class="channel-info">
   <details>
-    <summary>{{ gettext('Stats') }} <span class="channel-total"><span title="{{ gettext('Censored') }}"><i class="ion-md-eye-off"></i> {{ channel['limited']|commafy }}</span> / <span title="{{ gettext('Archived') }}"><i class="ion-md-archive"></i> {{ channel['archived']|commafy }}</span> / <span title="{{ gettext('Total') }}">{{ channel['total']|commafy }}</span></span></summary>
+    <summary>{{ gettext('Stats') }} <span class="channel-total"><span title="{{ gettext('Censored') }}"><i class="ion-md-eye-off"></i> {{ channel['limited']|commafy }}</span> / <span title="{{ gettext('Archived') }}"><i class="ion-md-cloud-done"></i> {{ channel['archived']|commafy }}</span> / <span title="{{ gettext('Total') }}">{{ channel['total']|commafy }}</span></span></summary>
     <dl class="channel-stats">
-      {% if not card and not channel['deleted'] %}
-        {{ info_row(gettext('Archived'), channel['archived']|commafy) }}
-      {% endif %}
       {{ info_row(gettext('Views'), channel['view_count']|viewdisplay if card else channel['view_count']|commafy, 'channel-views') }}
       {{ info_row(gettext('Subs') if card else gettext('Subscribers'), channel['channel_follower_count']|viewdisplay if card else channel['channel_follower_count']|commafy) }}
     </dl>

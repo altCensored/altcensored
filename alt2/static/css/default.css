@@ -656,6 +656,11 @@ img.deleted-x.title-x {
   margin-top: 0.4em;
 }
 
+/* a little more room under the playlist title */
+.playlist-share {
+  margin-top: 0.8em;
+}
+
 .channel-image {
   grid-area: image;
 }

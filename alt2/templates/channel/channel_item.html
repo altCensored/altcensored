@@ -38,21 +38,21 @@ href="https://{{ config['MYSERVER_NAME'] }}/channel/{{ channel['extractor_data']
                   <h3>{{ channel['title'] }}{% if channel['deleted'] %} <img class="deleted-x title-x" src="{{ url_for('static', filename='x.gif') }}">{% endif %}</h3></a>
             </div>
                     <div class="channel-share">
+            {% set share_url = 'https://' ~ config['MYSERVER_NAME'] ~ '/channel/' ~ channel['extractor_data'] %}
             {% if channel['deleted'] %}
-            <div class="shareon" data-url="https://{{ config['MYSERVER_NAME'] }}/channel/{{ channel['extractor_data'] }}"
-                 data-title="YouTube Channel {{channel['title']|truncate(60,False,'')|pprint}} TERMINATED {{channel['deleted_date'].strftime('%m/%d/%y') if channel['deleted_date'] else ''}}; {{channel['limited']}} Censored Videos #RemovedFromYouTube #FreeSpeech
-(Watch/Share #Censored videos: together we show what they hide)">
+            {% set share_title %}YouTube Channel {{channel['title']|truncate(60,False,'')|pprint}} TERMINATED {{channel['deleted_date'].strftime('%m/%d/%y') if channel['deleted_date'] else ''}}; {{channel['limited']}} Censored Videos #RemovedFromYouTube #FreeSpeech
+(Watch/Share #Censored videos: together we show what they hide){% endset %}
             {% elif channel['limited'] %}
-            <div class="shareon" data-url="https://{{ config['MYSERVER_NAME'] }}/channel/{{ channel['extractor_data'] }}"
-                 data-title="YouTube Channel {{channel['title']|truncate(60,False,'')|pprint}} being Archived in case of Removal; {{channel['limited']}} #Censored Videos
-(Videos Appear if #RemovedFromYouTube: we show what they hide) #FreeSpeech">
+            {% set share_title %}YouTube Channel {{channel['title']|truncate(60,False,'')|pprint}} being Archived in case of Removal; {{channel['limited']}} #Censored Videos
+(Videos Appear if #RemovedFromYouTube: we show what they hide) #FreeSpeech{% endset %}
             {% else %}
-            <div class="shareon" data-url="https://{{ config['MYSERVER_NAME'] }}/channel/{{ channel['extractor_data'] }}"
-                 data-title="YouTube Channel {{channel['title']|truncate(60,False,'')|pprint}} being Archived in case of Removal
-(Videos Appear if #RemovedFromYouTube: we show what they hide) #FreeSpeech">
+            {% set share_title %}YouTube Channel {{channel['title']|truncate(60,False,'')|pprint}} being Archived in case of Removal
+(Videos Appear if #RemovedFromYouTube: we show what they hide) #FreeSpeech{% endset %}
             {% endif %}
+            <div class="shareon" data-url="{{ share_url }}"
+                 data-title="{{ share_title }}">
               <a class="facebook" data-fb-app-id="225377455209362" data-hashtags="RemovedFromYouTube"></a>
-              <a class="twitter" ></a>
+              <a class="twitter" data-title="👉 {{ share_url }}&#10;{{ share_title }}"></a>
               <a class="telegram"></a>
               <a class="copy-url"></a>
               <a class="whatsapp"></a>

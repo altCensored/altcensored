@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 from flask import (
     session, request, redirect, url_for, current_app, flash, g
 )
-from sqlalchemy import any_, func, literal, not_, nullslast, select, text, update
+from sqlalchemy import any_, exists, func, literal, not_, nullslast, select, text, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm.attributes import flag_modified
 from .database import db_session
@@ -145,6 +145,25 @@ def get_archivechannelcount():
 def get_playlistcount():
     session['playlistcount'] = playlistcount_cache()
     return session['playlistcount']
+
+
+def has_shown_video(model):
+    """Filter: the playlist (Playlist or MvPlaylist) has a video the site can show. A stored
+    video drops out of mv_video when, for example, it is no longer censored."""
+    return exists().where(MvVideo.extractor_data == any_(model.videos))
+
+
+def shown_videos(playlists):
+    """{playlist.id: (count, thumbnail video or None)} over the videos the site can show.
+    The thumbnail is the featured video, or the first shown one. Nothing is stored."""
+    ids = {v for p in playlists for v in p.videos or []}
+    found = {v.extractor_data: v for v in MvVideo.query.filter(MvVideo.extractor_data.in_(ids))} if ids else {}
+    shown = {}
+    for p in playlists:
+        live = [v for v in p.videos or [] if v in found]
+        thumb = p.featured_video_id if p.featured_video_id in live else next(iter(live), None)
+        shown[p.id] = (len(live), found.get(thumb))
+    return shown
 
 
 def get_usercount():
@@ -653,7 +672,7 @@ def archivechannelcount_cache():
 @cache.cached(key_prefix="cache:playlistcount", timeout=3600)
 def playlistcount_cache():
     return db_session.scalar(
-        select(func.count(Playlist.id)).filter(Playlist.public, Playlist.featured_video_id.isnot(None))
+        select(func.count(Playlist.id)).filter(Playlist.public, has_shown_video(Playlist))
     )
 
 

@@ -16,7 +16,7 @@ from .models import User, Playlist, MvVideo, Counter
 from .pagination import Pagination
 from . import (util,config)
 from .util import (
-    login_required, str_to_bool, title_exists, get_playlistcount
+    login_required, str_to_bool, title_exists, get_playlistcount, has_shown_video, shown_videos
     )
 bp = Blueprint('playlist', __name__, url_prefix='/playlist')
 
@@ -34,7 +34,7 @@ url_orig = 'original_url'
 def index(page):
     offset = ((int(page)-1) * PER_PAGE)
     order = 'newest'
-    playlists = Playlist.query.filter(Playlist.public).filter(Playlist.featured_video_id.isnot(None)) \
+    playlists = Playlist.query.filter(Playlist.public).filter(has_shown_video(Playlist)) \
         .order_by(Playlist.updated.desc(), Playlist.id.desc()).limit(PER_PAGE).offset(offset).all()
     if not playlists and page != 1:
         abort(404)
@@ -42,22 +42,18 @@ def index(page):
     pagination = Pagination(page, PER_PAGE, playlistcount)
     if FLASH_MSG is not None:
         flash(Markup(FLASH_MSG), 'error')
-    fv_ids = [p.featured_video_id for p in playlists if p.featured_video_id]
-    featured_videos = {}
-    if fv_ids:
-        fvs = MvVideo.query.filter(MvVideo.extractor_data.in_(fv_ids)).all()
-        featured_videos = {fv.extractor_data: fv for fv in fvs}
+    shown = shown_videos(playlists)
 
     return render_template('playlist/playlist_index.html',
                            pagination=pagination, playlists=playlists, playlistcount=playlistcount,
-                           order=order, featured_videos=featured_videos)
+                           order=order, shown=shown)
 
 @bp.route('/popular', defaults={'page': 1})
 @bp.route('/popular/page/<int:page>')
 def popular(page):
     offset = ((int(page)-1) * PER_PAGE)
     order = 'popular'
-    playlists = Playlist.query.filter(Playlist.public).filter(Playlist.featured_video_id.isnot(None)) \
+    playlists = Playlist.query.filter(Playlist.public).filter(has_shown_video(Playlist)) \
         .order_by(Playlist.view_counter.desc(), Playlist.id.desc()).limit(PER_PAGE).offset(offset).all()
     if not playlists and page != 1:
         abort(404)
@@ -65,15 +61,11 @@ def popular(page):
     pagination = Pagination(page, PER_PAGE, playlistcount)
     if FLASH_MSG is not None:
         flash(Markup(FLASH_MSG), 'error')
-    fv_ids = [p.featured_video_id for p in playlists if p.featured_video_id]
-    featured_videos = {}
-    if fv_ids:
-        fvs = MvVideo.query.filter(MvVideo.extractor_data.in_(fv_ids)).all()
-        featured_videos = {fv.extractor_data: fv for fv in fvs}
+    shown = shown_videos(playlists)
 
     return render_template('playlist/playlist_index.html',
                            pagination=pagination, playlists=playlists, playlistcount=playlistcount,
-                           order=order, featured_videos=featured_videos)
+                           order=order, shown=shown)
 
 @bp.route('/<playlist>', defaults={'page': 1})
 @bp.route('/<playlist>/page/<int:page>')
@@ -110,7 +102,7 @@ def item(playlist,page):
     now = datetime.datetime.now(timezone.utc) + datetime.timedelta(seconds = 60 * 3.4)
     timediff = timeago.format(updated, now)
 
-    videocount = len(playlist.videos) if playlist.videos else 0
+    videocount, featured_video = shown_videos([playlist])[playlist.id]
     if playlist.videos:
         ordering = case(
             {extractor_data: index for index, extractor_data in reversed(list(enumerate(reversed(playlist.videos))))},
@@ -121,26 +113,6 @@ def item(playlist,page):
     else:
         videos = []
         pagination = 0
-
-    featured_video = None
-    if playlist.featured_video_id:
-        from sqlalchemy import select as sa_select
-        featured_video = db_session.execute(
-            sa_select(MvVideo).filter(MvVideo.extractor_data == playlist.featured_video_id)
-        ).scalar_one_or_none()
-        if featured_video is None and playlist.videos:
-            existing = {r[0] for r in db_session.query(MvVideo.extractor_data)
-                        .filter(MvVideo.extractor_data.in_(playlist.videos))}
-            new_fv_id = next((v for v in playlist.videos if v in existing), None)
-            if new_fv_id:
-                playlist.featured_video_id = new_fv_id
-                try:
-                    db_session.commit()
-                except Exception:
-                    db_session.rollback()
-                featured_video = db_session.execute(
-                    sa_select(MvVideo).filter(MvVideo.extractor_data == new_fv_id)
-                ).scalar_one_or_none()
 
     return render_template('playlist/playlist_item.html', playlist=playlist, timediff=timediff, \
                            videos=videos, videocount=videocount, pagination=pagination, watchlater=watchlater,

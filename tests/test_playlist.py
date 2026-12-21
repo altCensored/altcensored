@@ -1,5 +1,6 @@
 """Playlist pages and the write routes behind the watch-page buttons."""
 import pytest
+from sqlalchemy import text
 
 from tests.conftest import flashes
 from tests.seed import PLAYLIST
@@ -37,17 +38,38 @@ def test_item_counts_one_view_per_day(client, sql):
     assert sql("select view_counter from playlist where hashid=:h", h=HASH) == [(1,)]
 
 
-@pytest.mark.writes
-def test_item_repairs_dead_featured_video(client, sql):
-    sql_text = "update playlist set featured_video_id='gone_missing' where hashid=:h"
-    from sqlalchemy import text
+def set_playlist(client, assignment):
     with client.application.app_context():
         from alt2.database import db_session
-        db_session.execute(text(sql_text), {"h": HASH})
+        db_session.execute(text(f"update playlist set {assignment} where hashid=:h"), {"h": HASH})
         db_session.commit()
-    assert client.get(f"/playlist/{HASH}").status_code == 200
+
+
+@pytest.mark.writes
+def test_item_keeps_a_featured_video_that_is_not_shown(client, sql):
+    set_playlist(client, "featured_video_id='vid_gone_0004'")
+    body = client.get(f"/playlist/{HASH}").get_data(as_text=True)
+    assert "youtube-vid_ia_00002" in body.split("</head>")[0]  # thumbnail: first shown video
     assert sql("select featured_video_id from playlist where hashid=:h",
-               h=HASH) == [("vid_ia_00002",)]
+               h=HASH) == [("vid_gone_0004",)]
+
+
+@pytest.mark.writes
+def test_counts_only_videos_the_site_shows(client):
+    set_playlist(client, "videos=array['vid_gone_0004','vid_ia_00002'], video_count=2, "
+                         "featured_video_id='vid_gone_0004'")
+    assert "1 Video #FreeSpeech" in client.get(f"/playlist/{HASH}").get_data(as_text=True)
+    for url in ("/playlist/", "/user/alice"):
+        body = client.get(url).get_data(as_text=True)
+        assert "<b>1</b>" in body and "vid_ia_00002" in body, url
+
+
+@pytest.mark.writes
+def test_playlist_with_nothing_to_show_is_not_listed(client):
+    set_playlist(client, "videos=array['vid_gone_0004'], featured_video_id='vid_gone_0004'")
+    for url in ("/playlist/", "/playlist/popular", "/user/alice"):
+        assert HASH not in client.get(url).get_data(as_text=True), url
+    assert client.get(f"/playlist/{HASH}").status_code == 200
 
 
 # --- create / edit / delete -------------------------------------------------

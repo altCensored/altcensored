@@ -10,7 +10,7 @@ from .database import db_session
 from .models import User, MvVideo, Playlist, Counter
 from .pagination import Pagination
 from . import util
-from .util import login_required, get_usercount, users_newest, users_popular
+from .util import login_required, get_usercount, users_newest, users_popular, has_shown_video, shown_videos
 import datetime
 
 bp = Blueprint('user', __name__, url_prefix='/user' )
@@ -61,7 +61,7 @@ def item(username):
 
     else:
         playlists = Playlist.query.filter((Playlist.public),(Playlist.user_id == user.id), \
-                                          (Playlist.featured_video_id.isnot(None))) \
+                                          has_shown_video(Playlist)) \
             .join(User, Playlist.user_id == User.id) \
             .filter(Playlist.user_id == user.id) \
             .order_by(Playlist.id.desc())
@@ -94,14 +94,10 @@ def item(username):
     if not username and page != 1:
         abort(404)
     playlists = list(playlists)
-    fv_ids = [p.featured_video_id for p in playlists if p.featured_video_id]
-    featured_videos = {}
-    if fv_ids:
-        fvs = MvVideo.query.filter(MvVideo.extractor_data.in_(fv_ids)).all()
-        featured_videos = {fv.extractor_data: fv for fv in fvs}
+    shown = shown_videos(playlists)
     return render_template('user/user_item.html', user=user, playlistcount=playlistcount, \
                            historycount=historycount, watchlatercount=watchlatercount, playlists=playlists,
-                           featured_videos=featured_videos)
+                           shown=shown)
 
 
 @bp.route('/history', defaults={'page': 1})
@@ -319,11 +315,7 @@ def playlist(page):
     pagination = Pagination(page, PER_PAGE, playlistcount)
 
     playlists = list(playlists)
-    fv_ids = [p.featured_video_id for p in playlists if p.featured_video_id]
-    featured_videos = {}
-    if fv_ids:
-        fvs = MvVideo.query.filter(MvVideo.extractor_data.in_(fv_ids)).all()
-        featured_videos = {fv.extractor_data: fv for fv in fvs}
+    shown = shown_videos(playlists)
     return render_template('user/user_playlist_index.html',
                            pagination=pagination, playlistcount=playlistcount, playlists=playlists,
-                           order=order, featured_videos=featured_videos)
+                           order=order, shown=shown)

@@ -10,7 +10,7 @@ from flask import (
 from flask_babelplus import lazy_gettext
 from .database import db_session
 from .models import Translation, User, Playlist, MvVideo
-from . import util
+from . import api, util
 from .util import (
     email_exists, validate_user_email, username_exists,
     send_confirm_email
@@ -67,6 +67,7 @@ def update_site():
             now = datetime.datetime.now(timezone.utc)
             user.updated = now
             user.settings = {
+                **(user.settings or {}),
                 "theme": session['theme'],
                 "locale": session['locale'],
                 "autoplay": session['autoplay'],
@@ -212,4 +213,29 @@ def update_user():
         except Exception:
             pass
 
-    return render_template('settings/settings_user_update.html', playlist_titles=playlist_titles, featured_playlist=featured_playlist)
+    api_key_version = (user.settings or {}).get('api_key_version')
+    return render_template('settings/settings_user_update.html', playlist_titles=playlist_titles,
+                           featured_playlist=featured_playlist, api_key_new=session.pop('api_key_new', None),
+                           api_has_key=api_key_version is not None,
+                           api_used=api.credits_used(user.id) if api_key_version is not None else None,
+                           api_limit=current_app.config['API_MONTHLY_CREDITS'])
+
+
+@bp.route('/api_key', methods=['POST'])
+@util.login_required
+def api_key():
+    """Create or regenerate the API key. The new key is shown once, on the next page load."""
+    user = db_session.get(User, session['user']['id'])
+    if not user.email_verified:
+        flash(lazy_gettext('Verify your email to get an API key'), 'error')
+        return redirect(url_for('settings.update_user'))
+    version = ((user.settings or {}).get('api_key_version') or 0) + 1
+    user.settings = {**(user.settings or {}), 'api_key_version': version}
+    try:
+        db_session.commit()
+    except Exception:
+        db_session.rollback()
+        flash(lazy_gettext('Error saving user settings'), 'error')
+        return redirect(url_for('settings.update_user'))
+    session['api_key_new'] = api.make_key(user.id, version)
+    return redirect(url_for('settings.update_user'))

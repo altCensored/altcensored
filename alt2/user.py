@@ -95,7 +95,11 @@ def item(username):
         abort(404)
     playlists = list(playlists)
     shown = shown_videos(playlists)
-    return render_template('user/user_item.html', user=user, playlistcount=playlistcount, \
+    # link-preview graphic: the featured playlist's thumbnail, else the first one on the page
+    featured_id = (user.featured_playlist or {}).get('pl_id')
+    og_video = next((shown[p.id][1] for p in sorted(playlists, key=lambda p: p.id != featured_id)
+                     if shown[p.id][1]), None)
+    return render_template('user/user_item.html', og_video=og_video, user=user, playlistcount=playlistcount, \
                            historycount=historycount, watchlatercount=watchlatercount, playlists=playlists,
                            shown=shown)
 

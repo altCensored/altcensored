@@ -107,7 +107,7 @@ Flask-Login is not used. Authentication is a plain `session['user']` check.
 - **Models come from ytac.** `alt2/models.py` re-exports `Video`, `Source`, `content_table`, `Category`, `Translation`, `Counter`, `AltcenUser as User`, `Playlist`, `EmailList` and `Crypto`, plus the read-only materialized-view models `MvVideo`, `MvChannel`, `MvCategory`, `MvPlaylist` and `MvAltcenUser`.
 - **Two registries.** `Base` holds tables and `MvBase` holds materialized views. `database.py` gives both a `.query` property bound to the same session. ytac guards the `Mv*` models against writes.
 - **Engine and session.** `database.py` builds a plain SQLAlchemy engine (pool 3 + 9 overflow, pre-ping, 1800 s recycle) and a `scoped_session` keyed by the current gevent greenlet. There is no Flask-SQLAlchemy. psycopg is made gevent-friendly with `psycogreen`. Database URLs must use the explicit `postgresql+psycopg2://` form.
-- **Reads vs writes.** Listing, search and watch pages read the materialized views. These are refreshed by ytac on a timer, so new or changed rows show up only after the next refresh. Writes go to base tables: users, playlists, watch history and watch-later lists (stored on the user row), email lists, view counters, and the per-video fields filled by `get_ia_item()`.
+- **Reads vs writes.** Listing, search and watch pages read the materialized views. These are refreshed by ytac on a timer, so new or changed rows show up only after the next refresh. Writes go to base tables: users, playlists, watch history and watch-later lists (stored on the user row), email lists and view counters.
 - **Search** is built in `alt2/search.py` as pg_search BM25 queries on `mv_video`, `mv_channel`, `mv_playlist` and `mv_altcen_user` (the indexes are ytac's). Exact search runs first; with fewer than 500 videos, misspelt words are corrected from `mv_search_words` (read with plain SQL, not a ytac model); with no match and no correction, a typo-tolerant fallback runs. IDs never get typo tolerance. In channel names (channel title, handle, and a video's channel name), an unquoted word of 5 or more characters also matches the start of a word, so `thulean` finds `ThuleanPerspective`. Words the English stemmer keeps apart (demography/demographics) are listed in `_RELATED`; typing one also searches its relatives, unless quoted or excluded.
 - **Schema changes** are made in ytac, not in this repo.
 
@@ -133,8 +133,7 @@ Playback is the site's core feature. `video.watch()` loads the `MvVideo` row, it
 1. **altCensored S3** when `ac_exists` is truthy and `check_ac_object_exists()` confirms the object. The URL is `VIDEOSERVER_URL/<id>/<id>`.
 2. **"Unavailable" placeholder** when the row has an IA flag saying the item is dark, restricted, login-gated or without video (`ia_dark`, `ia_restricted`, `ia_loggedin`, `ia_novideo`).
 3. **IA file already known** from the `videofile` column, or derived from `thumbnail_ytdlp`. The URL is `IARCHIVEURL/<id>/<file>`.
-4. **Unavailable** when `ia_exists is False`. A `None` value means unknown and falls through.
-5. **Live IA lookup** with `services/archive.get_ia_item()`. It fetches `archive.org` metadata, picks the video and thumbnail files, and saves `videofile`, `thumbnail_ytdlp` or `ia_novideo` on the `Video` row. The result is cached in Redis with separate TTLs for hit, miss and failure (30 days on a hit).
+4. **Unavailable** otherwise. The page never asks archive.org: ytac's IA pass stores the filename (`videofile`) and the IA image name, and a video with neither is shown as unavailable.
 
 For logged-in users, `watch()` also appends the video to the user's `watched` list. `/api/ping-view/<id>` counts views, and `/api/video-sources/<id>` serves the sources to the player (video.js). `/embed/<id>` is the embeddable player.
 
@@ -177,9 +176,13 @@ Thumbnails and channel images are never hotlinked from YouTube. They go through 
 - WhatsApp builds previews on the sender's phone (UA `WhatsApp/2.23.20.0`, the phone's own IP), so its requests look like ordinary clients.
 - Don't add `og:image:width/height` to video pages: with them, WhatsApp showed no preview for WebP thumbnails (~42% of videos). Without them it shows a small thumbnail, as on user and playlist pages (tested on a phone, PR #27). Why WhatsApp behaves this way is inferred, not documented.
 
+## Playlists
+
+A playlist can store videos that are not in `mv_video` (for example, no longer censored or with no playable copy). Counts, thumbnails and public lists use only the shown ones, through `shown_videos()` and `has_shown_video()` in `alt2/util.py`, not the stored `video_count`. Viewing a page never rewrites the stored list or `featured_video_id`.
+
 ## Testing and checks
 
-- `tests/` is a pytest suite that runs a real app against a seeded PostgreSQL database. It drops every table in that database, so it runs only against `ytac_ac_test` on `www` (`tests/run.sh`). It covers public pages, auth and decorators, playlists, history, settings, admin (shell-outs recorded), sitemaps, feeds, the player, the IA lookup, cache and rate limits, error pages and translations.
+- `tests/` is a pytest suite that runs a real app against a seeded PostgreSQL database. It drops every table in that database, so it runs only against `ytac_ac_test` on `www` (`tests/run.sh`). It covers public pages, auth and decorators, playlists, history, settings, admin (shell-outs recorded), sitemaps, feeds, the player, cache and rate limits, error pages and translations.
 - `scripts/check_ytac.sh` is the offline check. It uses a read-only database account, an in-memory cache and an unreachable Redis host. It compiles the code, scans for old-schema leftovers, loads about 20 pages through the Flask test client and checks every `Model.attribute` against the ytac models. Its baselines are in `scripts/ytac_check/`.
 
 ## Known rough edges

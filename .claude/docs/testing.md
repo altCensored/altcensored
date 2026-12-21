@@ -48,7 +48,7 @@ There is no CI (`.github/` and pre-commit config are absent). Tests run by hand 
 
 | Fixture | Effect |
 |---|---|
-| `no_network` | `check_ac_object_exists` and `get_ia_item` raise; stub them again to get an answer |
+| `no_network` | `check_ac_object_exists` raises; stub it again to get an answer |
 | `outbox` | `send_email` appends `(args, kwargs)` to a list |
 | `shell` | `local_command` and `ssh_command` in `alt2.admin` and `alt2.util` are recorded, never run |
 | `_reseed_after_writes` | re-seeds after `writes` tests |
@@ -108,7 +108,7 @@ uses. Add a mutation when you add a guard worth protecting.
 ## Visual preview over Tailscale
 
 For layout work, serve the working tree on www's tailnet address with live data.
-`~/preview-channel.sh` (not in the repo) does this on `http://100.64.0.2:8770`; the user
+`~/preview-channel.sh` (not in the repo, and missing from `www` on 2026-12-21) did this on `http://100.64.0.2:8770`; the user
 starts it, because it runs until stopped. What makes it safe:
 
 - database `ytac` read-only (`service=ytac-www`, `claude_ro`);

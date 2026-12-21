@@ -18,7 +18,7 @@
                     {% set share_url = 'https://' ~ config['MYSERVER_NAME'] ~ '/playlist/' ~ playlist.hashid %}
                     {% set share_title %}Playlist {{ playlist.title|truncate(60,False,'')|pprint }}{% if videocount %}. {{ videocount }} Video{{ '' if videocount == 1 else 's' }}{% endif %} #FreeSpeech
 (Watch/Share #Censored videos: Together we show what they Hide){% endset %}
-                    <div class="channel-share playlist-share">
+                    <div class="channel-share">
                         <div class="shareon" data-url="{{ share_url }}"
                              data-title="{{ share_title }}">
                             <a class="facebook" data-fb-app-id="225377455209362" data-hashtags="RemovedFromYouTube"></a>

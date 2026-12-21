@@ -84,6 +84,7 @@ csp = {
 }
 
 mail = Mail()
+talisman = Talisman()
 def client_ip():
     """Rate-limit key: the visitor's address, not the proxy's. gunicorn listens on a
     unix socket behind nginx, so remote_addr is the same for everyone and a plain
@@ -130,7 +131,7 @@ def create_app(test_config=None):
     babel = Babel(app)
     QRcode(app)
     cache.init_app(app)
-    Talisman(app, content_security_policy=csp, content_security_policy_nonce_in=['script-src'])
+    talisman.init_app(app, content_security_policy=csp, content_security_policy_nonce_in=['script-src'])
     mail.init_app(app)
     csrf.init_app(app)  # ← add this line
     limiter.init_app(app)

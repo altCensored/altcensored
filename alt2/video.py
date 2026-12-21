@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 from .util import (videos_newest, videos_popular, videos_latest, get_videocount, get_playnext,
                    videos_trending, get_ia_item, increment_video_counter, check_ac_object_exists,
                    get_current_user)
+from alt2 import csp, talisman
 from . import config
 from . import search as bm25
 
@@ -328,6 +329,8 @@ def _get_next_video(video, playlist=None, userlist=None):
 
 
 @bp.route('/embed/<video_id>')
+# the player other sites frame (Twitter/X player card): any site may embed this one page
+@talisman(frame_options=None, content_security_policy={**csp, 'frame-ancestors': '*'})
 def embed(video_id):
     if video_id is None:
         abort(404)

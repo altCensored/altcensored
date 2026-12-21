@@ -103,3 +103,19 @@ def test_the_check_would_have_caught_the_turnstile_regression(client):
            "frame-src 'self' altcensored.com *.altcensored.com archive.org *.archive.org")
     html = client.get("/auth/register").get_data(as_text=True)
     assert ("frame-src", "https://challenges.cloudflare.com") in violations(html, old)
+
+
+def test_only_the_embed_player_can_be_framed_by_other_sites(client, monkeypatch):
+    """Twitter/X plays our videos by framing /embed/<id> (the player card)."""
+    import alt2.video
+    monkeypatch.setattr(alt2.video, "get_ia_item", lambda vid: "https://ia.test/x")
+
+    embed = client.get("/embed/vid_ia_00002")
+    assert embed.status_code == 200
+    assert parse_csp(embed.headers["Content-Security-Policy"])["frame-ancestors"] == ["*"]
+    assert "X-Frame-Options" not in embed.headers
+    assert "'nonce-" in embed.headers["Content-Security-Policy"]
+
+    watch = client.get("/watch?v=vid_ia_00002")
+    assert "*" not in parse_csp(watch.headers["Content-Security-Policy"])["frame-ancestors"]
+    assert watch.headers["X-Frame-Options"] == "SAMEORIGIN"

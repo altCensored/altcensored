@@ -128,7 +128,7 @@
                 {% else %}
                     <p>{{ gettext('Free API access: %(limit)s credits each month.', limit=api_limit) }}</p>
                 {% endif %}
-                <form class="pure-form" method="post" action="{{ url_for('settings.api_key') }}">
+                <form class="pure-form" method="post" action="{{ url_for('settings.api_key') }}" style="display:flex; align-items:center; flex-wrap:wrap; gap:0.75em;">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <button class="pure-button pure-button-primary" type="submit">
                         {% if api_has_key %}{{ gettext('Regenerate key') }}{% else %}{{ gettext('Create key') }}{% endif %}

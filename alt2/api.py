@@ -14,7 +14,7 @@ from functools import wraps
 
 import redis
 from flask import Blueprint, current_app, g, jsonify, request
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from . import config, util
 from .database import db_session
@@ -194,11 +194,12 @@ def _video_json(v, columns=()):
     return out
 
 
-def _channel_json(c, columns=()):
+def _channel_json(c, held, columns=()):
     out = {
         'id': c.extractor_data, 'name': c.title, 'handle': c.uploader_id,
         'joindate': _date(c.published_at), 'subcount': c.channel_follower_count,
-        'totalviewcount': c.view_count, 'videocount': c.video_count,
+        'totalviewcount': c.view_count, 'videocount': held,
+        'youtubevideocount': c.video_count,
         'lastvideodate': _date(c.newest_video), 'deleted': bool(c.deleted),
         'deleteddate': _date(c.deleted_date), 'deletedreason': c.deleted_reason,
         'limited': bool(c.limited),
@@ -258,7 +259,11 @@ def channels():
         return err
     rows = {c.extractor_data: c for c in db_session.execute(
         select(MvChannel).filter(MvChannel.extractor_data.in_(ids))).scalars()}
-    return jsonify([_channel_json(rows[i], cols) for i in ids if i in rows])
+    # videocount is what /channels/<id>/videos serves; mv_channel.video_count is YouTube's own count
+    held = dict(db_session.execute(
+        select(MvVideo.source_extractor_data, func.count()).filter(MvVideo.source_extractor_data.in_(list(rows)))
+        .group_by(MvVideo.source_extractor_data)).all())
+    return jsonify([_channel_json(rows[i], held.get(i, 0), cols) for i in ids if i in rows])
 
 
 @bp.route('/channels/<channel_id>/videos')

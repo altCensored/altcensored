@@ -370,7 +370,7 @@ def create_app(test_config=None):
             db_session.rollback()
         db_session.remove()
 
-    from . import video, channel, about, category, settings, admin, playlist, theme, user, newsletter, donate, sitemap
+    from . import video, channel, about, category, settings, admin, playlist, theme, user, newsletter, donate, sitemap, api
 
     from alt2.auth import bp as auth_bp
     app.register_blueprint(auth_bp, url_prefix='/auth')
@@ -387,6 +387,7 @@ def create_app(test_config=None):
     app.register_blueprint(newsletter.bp)
     app.register_blueprint(donate.bp)
     app.register_blueprint(sitemap.bp)
+    app.register_blueprint(api.bp)
 
     def url_for_other_page(page):
         args = request.view_args.copy()

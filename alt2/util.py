@@ -788,6 +788,7 @@ def logout_user_altcen():
         return
     user.updated = now
     user.settings = {
+        **(user.settings or {}),
         "theme": session['theme'],
         "locale": session['locale'],
         "autoplay": session['autoplay'],

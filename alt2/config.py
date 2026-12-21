@@ -70,6 +70,9 @@ PERMANENT_SESSION_LIFETIME = timedelta(days=7)
 
 RATELIMIT_STORAGE_URI = 'redis://' + (os.getenv('CACHE_REDIS_HOST') or 'localhost') + '/1'
 
+# API v1: free credits per key per calendar month
+API_MONTHLY_CREDITS = int(os.getenv('API_MONTHLY_CREDITS', 1000))
+
 REV_ID = os.getenv('REV_ID')
 
 SENTRY_DSN = os.getenv('SENTRY_DSN')

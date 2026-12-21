@@ -1,0 +1,289 @@
+"""Public JSON API v1.
+
+Keys are stateless: ac_<user id>_<version>_<hmac>. The HMAC (SECRET_KEY) proves the key was
+issued by us without a database read; the version, kept in altcen_user.settings, lets a user
+regenerate (a new version kills every older key). Credits are a monthly Redis counter per user.
+A response never carries a file name or download URL, only availability booleans.
+"""
+import hashlib
+import hmac
+import logging
+import re
+from datetime import datetime, timezone
+from functools import wraps
+
+import redis
+from flask import Blueprint, current_app, g, jsonify, request
+from sqlalchemy import select
+
+from . import config, util
+from .database import db_session
+from .models import MvChannel, MvVideo, User
+
+logger = logging.getLogger(__name__)
+
+bp = Blueprint('api', __name__, url_prefix='/api/v1')
+
+MAX_VIDEO_IDS = 50
+MAX_CHANNEL_IDS = 20
+CHANNEL_VIDEOS_PER_PAGE = 50
+KEY_RE = re.compile(r'ac_(\d+)_(\d+)_([0-9a-f]{32})')
+VIDEO_COLUMNS = {'description', 'category', 'viewcount', 'tags'}
+CHANNEL_COLUMNS = {'description'}
+
+
+# --- keys ---------------------------------------------------------------------
+
+def _sig(user_id, version):
+    secret = current_app.config['SECRET_KEY'].encode()
+    return hmac.new(secret, f'api:{user_id}:{version}'.encode(), hashlib.sha256).hexdigest()[:32]
+
+
+def make_key(user_id, version):
+    return f'ac_{user_id}_{version}_{_sig(user_id, version)}'
+
+
+def parse_key(key):
+    """(user id, version) for a key we issued, else None. No database access."""
+    m = KEY_RE.fullmatch(key or '')
+    if m is None:
+        return None
+    user_id, version = int(m.group(1)), int(m.group(2))
+    if not hmac.compare_digest(m.group(3), _sig(user_id, version)):
+        return None
+    return user_id, version
+
+
+# --- credits ------------------------------------------------------------------
+
+_redis_client = None
+
+
+def _redis():
+    global _redis_client
+    if _redis_client is None:
+        _redis_client = redis.Redis(host=config.CACHE_REDIS_HOST or 'localhost',
+                                    db=config.CACHE_REDIS_DB, decode_responses=True)
+    return _redis_client
+
+
+def _month_start(now):
+    return now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+
+
+def _next_month_start(now):
+    start = _month_start(now)
+    return start.replace(year=start.year + 1, month=1) if start.month == 12 else start.replace(month=start.month + 1)
+
+
+def _counter_key(user_id, now):
+    return f'apicred:{user_id}:{now:%Y%m}'
+
+
+def credits_used(user_id):
+    """Credits used this month, or None if the counter cannot be read."""
+    try:
+        return int(_redis().get(_counter_key(user_id, datetime.now(timezone.utc))) or 0)
+    except Exception:
+        logger.exception('api credit counter unreadable')
+        return None
+
+
+def _error(status, message, **extra):
+    return jsonify(message=message, **extra), status
+
+
+def _charge(cost):
+    """Take `cost` credits from this month's allowance. Returns an error response or None."""
+    now = datetime.now(timezone.utc)
+    reset = _next_month_start(now)
+    limit = current_app.config['API_MONTHLY_CREDITS']
+    key = _counter_key(g.api_user_id, now)
+    try:
+        r = _redis()
+        used = r.incrby(key, cost)
+        if used == cost:  # first call this month: the counter outlives the month by a few days
+            r.expireat(key, int(reset.timestamp()) + 3 * 86400)
+        if used > limit:
+            r.decrby(key, cost)
+            return _error(429, 'Monthly credit allowance used up', cost=cost, used=used - cost,
+                          limit=limit, remaining=max(limit - (used - cost), 0),
+                          reset_at=reset.strftime('%Y-%m-%dT%H:%M:%SZ'))
+    except Exception:
+        logger.exception('api credit counter failed')
+        return _error(503, 'Temporarily unavailable')
+    g.api_credits = (cost, max(limit - used, 0), reset.strftime('%Y-%m-%dT%H:%M:%SZ'))
+    return None
+
+
+@bp.after_request
+def _credit_headers(response):
+    credits = g.pop('api_credits', None)
+    if credits:
+        response.headers['X-API-Credit-Cost'] = str(credits[0])
+        response.headers['X-API-Credits-Remaining'] = str(credits[1])
+        response.headers['X-API-Credits-Reset'] = credits[2]
+    return response
+
+
+def api_key_required(view):
+    @wraps(view)
+    def wrapped(*args, **kwargs):
+        parsed = parse_key(request.headers.get('X-API-Key'))
+        if parsed is None:
+            return _error(401, 'Missing or invalid API key')
+        user_id, version = parsed
+        user = db_session.get(User, user_id)
+        if user is None or not user.email_verified or (user.settings or {}).get('api_key_version') != version:
+            return _error(401, 'Missing or invalid API key')
+        g.api_user_id = user_id
+        return view(*args, **kwargs)
+    return wrapped
+
+
+# --- availability -------------------------------------------------------------
+
+def _has_ia_file(video):
+    """Same rule as the player (video._resolve_video_url): a filename on record."""
+    if video.videofile:
+        return True
+    thumb = video.thumbnail_ytdlp
+    return bool(thumb and 'maxresdefault' not in thumb and not thumb.startswith(('http://', 'https://')))
+
+
+def availability(video):
+    """{'ac': ..., 'ia': ...} from the flags the player uses. Booleans and a reason only."""
+    ac = {'available': bool(video.ac_exists)}
+    for flag, reason in (('ia_dark', 'dark'), ('ia_restricted', 'restricted'),
+                         ('ia_loggedin', 'loggedin'), ('ia_novideo', 'novideo')):
+        if getattr(video, flag):
+            return {'ac': ac, 'ia': {'available': False, 'reason': reason}}
+    if _has_ia_file(video):
+        return {'ac': ac, 'ia': {'available': True}}
+    return {'ac': ac, 'ia': {'available': False, 'reason': 'unknown'}}
+
+
+def _watch_url(video_id):
+    host = current_app.config.get('MYSERVER_NAME') or request.host
+    return f'https://{host}/watch?v={video_id}'
+
+
+# --- serialisation ------------------------------------------------------------
+
+def _date(value):
+    return value.isoformat() if value else None
+
+
+def _video_json(v, columns=()):
+    out = {
+        'id': v.extractor_data, 'title': v.title, 'uploaddate': _date(v.published),
+        'duration': v.duration, 'channelid': v.source_extractor_data,
+        'channelname': v.source_title, 'deleted': bool(v.deleted),
+        'deleteddate': _date(v.deleted_date), 'limited': bool(v.limited),
+    }
+    out.update(availability(v))
+    out['watch'] = _watch_url(v.extractor_data)
+    if 'description' in columns:
+        out['description'] = v.description
+    if 'category' in columns:
+        out['category'] = v.category
+    if 'viewcount' in columns:
+        out['viewcount'] = v.view_count
+    if 'tags' in columns:
+        out['tags'] = list(v.tags) if v.tags else []
+    return out
+
+
+def _channel_json(c, columns=()):
+    out = {
+        'id': c.extractor_data, 'name': c.title, 'handle': c.uploader_id,
+        'joindate': _date(c.published_at), 'subcount': c.channel_follower_count,
+        'totalviewcount': c.view_count, 'videocount': c.video_count,
+        'lastvideodate': _date(c.newest_video), 'deleted': bool(c.deleted),
+        'deleteddate': _date(c.deleted_date), 'deletedreason': c.deleted_reason,
+        'limited': bool(c.limited),
+    }
+    if 'description' in columns:
+        out['description'] = c.description
+    return out
+
+
+# --- request parsing ----------------------------------------------------------
+
+def _ids(limit):
+    """Unique ids from ?id=a,b,c in request order, or an error response."""
+    ids = list(dict.fromkeys(i.strip() for i in request.args.get('id', '').split(',') if i.strip()))
+    if not ids:
+        return None, _error(400, 'id is required')
+    if len(ids) > limit:
+        return None, _error(400, f'At most {limit} ids per request')
+    return ids, None
+
+
+def _columns(allowed):
+    cols = {c.strip() for c in request.args.get('columns', '').split(',') if c.strip()}
+    if cols - allowed:
+        return None, _error(400, 'Unknown columns: ' + ','.join(sorted(cols - allowed)))
+    return cols, None
+
+
+# --- endpoints ----------------------------------------------------------------
+
+@bp.route('/videos')
+@api_key_required
+def videos():
+    ids, err = _ids(MAX_VIDEO_IDS)
+    if err:
+        return err
+    cols, err = _columns(VIDEO_COLUMNS)
+    if err:
+        return err
+    if err := _charge(1):
+        return err
+    rows = {v.extractor_data: v for v in db_session.execute(
+        select(MvVideo).filter(MvVideo.extractor_data.in_(ids))).scalars()}
+    return jsonify([_video_json(rows[i], cols) for i in ids if i in rows])
+
+
+@bp.route('/channels')
+@api_key_required
+def channels():
+    ids, err = _ids(MAX_CHANNEL_IDS)
+    if err:
+        return err
+    cols, err = _columns(CHANNEL_COLUMNS)
+    if err:
+        return err
+    if err := _charge(1):
+        return err
+    rows = {c.extractor_data: c for c in db_session.execute(
+        select(MvChannel).filter(MvChannel.extractor_data.in_(ids))).scalars()}
+    return jsonify([_channel_json(rows[i], cols) for i in ids if i in rows])
+
+
+@bp.route('/channels/<channel_id>/videos')
+@api_key_required
+def channel_videos(channel_id):
+    try:
+        page = int(request.args.get('page', '1'))
+    except ValueError:
+        return _error(400, 'page must be a whole number')
+    if page < 1:
+        return _error(400, 'page starts at 1')
+    channel = util.channeli(channel_id)
+    if channel is None:
+        return _error(404, 'Unknown channel')
+    if err := _charge(1):
+        return err
+    videos = util.channeli_videos_newest(channel.extractor_data, CHANNEL_VIDEOS_PER_PAGE,
+                                         (page - 1) * CHANNEL_VIDEOS_PER_PAGE)
+    return jsonify([_video_json(v) for v in videos])
+
+
+@bp.route('/availability/<video_id>')
+def video_availability(video_id):
+    """No key and no credits: lets finder tools ask whether we hold a video."""
+    video = db_session.execute(select(MvVideo).filter(MvVideo.extractor_data == video_id)).scalar()
+    if video is None:
+        return _error(404, 'Unknown video')
+    return jsonify(id=video.extractor_data, watch=_watch_url(video.extractor_data), **availability(video))

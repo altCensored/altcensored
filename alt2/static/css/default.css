@@ -687,7 +687,7 @@ img.deleted-x.title-x {
   left: calc(50% - 10px);
 }
 
-/* playlist page: one line at the left at every width, a little below the title */
+/* playlist and user pages: one line at the left at every width, a little below the title */
 .playlist-share {
   margin-top: 0.8em;
 }

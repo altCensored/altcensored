@@ -194,3 +194,10 @@ def test_delete_account_removes_the_user_and_its_playlists(user_client, sql):
     assert r.status_code == 302
     assert sql("select count(*) from altcen_user where username='alice'") == [(0,)]
     assert sql("select count(*) from playlist") == [(0,)]
+
+
+def test_profile_card_takes_its_graphic_from_the_first_playlist(client):
+    head = client.get("/user/alice").get_data(as_text=True).split("</head>")[0]
+    assert 'content="summary_large_image"' in head
+    og_image = head.split('property="og:image" content="')[1].split('"')[0]
+    assert "vid_ia_00002" in og_image

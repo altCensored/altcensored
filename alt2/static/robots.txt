@@ -109,6 +109,12 @@ Disallow: /user
 Disallow: /theme/toggle
 Crawl-delay: 8
 
+# link-preview bots may read every page, so shared user pages get a card
+User-agent: Twitterbot
+User-agent: facebookexternalhit
+Disallow:
+Crawl-delay: 6
+
 User-agent: *
 Disallow: /embed
 Disallow: /category

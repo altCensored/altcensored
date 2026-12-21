@@ -2,7 +2,7 @@
 
 {% block head %}
 
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@altcensored">
 <meta name="twitter:creator" content="@altcensored">
 
@@ -12,9 +12,8 @@
 <meta property="og:title" content="User '{{ user.username }}' ({{ playlistcount}} Playlists)">
 <meta property="og:description" content="{{ user.description }}">
 
-{% if user.featured_playlist and user.featured_playlist.pl_title %}
-    {% set fp = user.featured_playlist %}
-    {% set og_img = video_thumb_url(fp) %}
+{% if og_video %}
+    {% set og_img = video_thumb_url(og_video) %}
     {% if og_img == config.VIDEO_THUMB_ERROR_IMAGE %}
         {% set og_img = 'https://' ~ config['MYSERVER_NAME'] ~ '/logo_clip.png' %}
     {% endif %}

@@ -12,7 +12,7 @@ if BACKEND == "legacy":
     VIDEO_TABLE = "entity"
     VIDEO_DELETED = "yt_deleted"
     AC_VIEWS = "ac_views"          # views counted on our own player
-    IA_THUMB = "thumbnail"         # get_ia_item stores the IA image filename here
+    IA_THUMB = "thumbnail"         # the IA image filename
     IA_NOVIDEO = "novideo_ia"
 else:
     CHANNEL_WHERE = "extractor_data = :c"

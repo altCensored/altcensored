@@ -1,4 +1,4 @@
-"""Which source _resolve_video_url picks for a video. S3 and archive.org are stubbed."""
+"""Which source _resolve_video_url picks for a video. S3 is stubbed."""
 from types import SimpleNamespace
 
 import pytest
@@ -28,13 +28,12 @@ def video(**kw):
 def resolve(app, monkeypatch):
     import alt2.video
 
-    def run(v, s3=False, ia="IA-LOOKUP"):
+    def run(v, s3=False):
         def s3_check(_):
             if isinstance(s3, Exception):
                 raise s3
             return s3
         monkeypatch.setattr(alt2.video, "check_ac_object_exists", s3_check)
-        monkeypatch.setattr(alt2.video, "get_ia_item", lambda _: ia)
         with app.app_context():
             return alt2.video._resolve_video_url(v, "abc")
     return run
@@ -66,6 +65,15 @@ def test_exists_ia_false_is_unavailable(resolve):
 
 
 @pytest.mark.parametrize("exists_ia", [None, True])
-def test_unknown_or_true_asks_internet_archive(resolve, exists_ia):
-    # None means "unknown", so only an explicit False skips the lookup
-    assert resolve(video(exists_ia=exists_ia)) == "IA-LOOKUP"
+def test_no_filename_and_no_usable_image_is_unavailable(resolve, exists_ia):
+    # archive.org is never asked: the IA pass of ytac stores the filename
+    assert resolve(video(exists_ia=exists_ia)) == UNAVAILABLE
+
+
+@pytest.mark.parametrize("thumbnail", ["https://i.ytimg.com/vi/abc/hq.jpg", "maxresdefault.jpg"])
+def test_youtube_thumbnail_is_not_a_filename(resolve, thumbnail):
+    assert resolve(video(exists_ia=True, thumbnail=thumbnail)) == UNAVAILABLE
+
+
+def test_image_name_gives_the_ia_file_when_there_is_no_videofile(resolve):
+    assert resolve(video(exists_ia=True, thumbnail="abc.webp")) == IAURL + "abc/abc"

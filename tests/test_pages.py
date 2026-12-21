@@ -35,8 +35,6 @@ def test_search_finds_by_title(client):
 
 
 def test_watch_page_renders_for_archived_video(client, monkeypatch):
-    import alt2.video
-    monkeypatch.setattr(alt2.video, "get_ia_item", lambda vid: "https://ia.test/x")
     r = client.get("/watch?v=vid_ia_00002")
     assert r.status_code == 200
     assert "Deleted, on IA" in r.get_data(as_text=True)

@@ -156,6 +156,7 @@ def _load_legacy(engine):
                 yt_deleted=deleted, category=VIDEO_CATEGORY.get(vid),
                 yt_deleted_date=NOW if deleted else None,
                 exists_ia=ia, exists_ac=ac, duration=120 + n,
+                videofile=VIDEOFILE.get(vid),
                 yt_views=100 * (n + 1),
             )
             v.sources.append(sources[ch])
@@ -188,6 +189,7 @@ def _load_ytac(engine):
                 deleted=deleted, deleted_date=NOW.date() if deleted else None,
                 category=VIDEO_CATEGORY.get(vid),
                 ia_exists=bool(ia), ac_exists=bool(ac), duration=120 + n,
+                videofile=VIDEOFILE.get(vid),
                 view_count=100 * (n + 1),
             )
             v.sources.append(sources[ch])
@@ -204,6 +206,8 @@ USERS = [
 ]
 # mv_category only lists categories that have archived videos
 VIDEO_CATEGORY = {"vid_ia_00002": "Music"}
+# the IA filename ytac stores for a video on IA; the player builds its URL from it
+VIDEOFILE = {"vid_ia_00002": "vid_ia_00002.mp4"}
 CATEGORIES = ["Music", "News"]
 PLAYLIST = dict(hashid="plAliceOne01", title="Alice list",
                 videos=["vid_ia_00002", "vid_ac_00003"])

@@ -26,8 +26,8 @@ from .services.email import (
     send_sgrid_email, send_all_mass_email,
 )
 from .services.archive import (
-    get_video_files, get_video_files_2, get_image_file, check_video_files,
-    ac_object_exist, check_ac_object_exists, site_is_online, get_ia_item,
+    get_video_files, check_video_files,
+    ac_object_exist, check_ac_object_exists, site_is_online,
 )
 
 url_orig = 'original_url'

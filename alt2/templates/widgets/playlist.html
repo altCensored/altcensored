@@ -14,6 +14,22 @@
                         <b>{{ playlist.title }}</b>
                     {% endif %}
                     <br>
+                    {% if playlist.public %}
+                    {% set share_url = 'https://' ~ config['MYSERVER_NAME'] ~ '/playlist/' ~ playlist.hashid %}
+                    {% set share_title %}Playlist {{ playlist.title|truncate(60,False,'')|pprint }}{% if videocount %}. {{ videocount }} Video{{ '' if videocount == 1 else 's' }}{% endif %} #FreeSpeech
+(Watch/Share #Censored videos: Together we show what they Hide){% endset %}
+                    <div class="channel-share">
+                        <div class="shareon" data-url="{{ share_url }}"
+                             data-title="{{ share_title }}">
+                            <a class="facebook" data-fb-app-id="225377455209362" data-hashtags="RemovedFromYouTube"></a>
+                            <a class="twitter" data-title="👉 {{ share_url }}&#10;{{ share_title }}"></a>
+                            <a class="telegram"></a>
+                            <a class="copy-url"></a>
+                            <a class="whatsapp"></a>
+                            <a class="email"></a>
+                        </div>
+                    </div>
+                    {% endif %}
                     <br>
                 </div>
             </div>

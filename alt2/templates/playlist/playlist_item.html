@@ -7,7 +7,7 @@
 <meta name="twitter:creator" content="@altcensored">
 
 <meta property="og:site_name" content="{{ config['MYSERVER_NAME'] }}">
-<meta property="og:url" content="http://{{ config['MYSERVER_NAME'] }} + '/playlist/' + {{ playlist.hashid }} ">
+<meta property="og:url" content="https://{{ config['MYSERVER_NAME'] }}/playlist/{{ playlist.hashid }}">
 
 <meta property="og:title" content="Playlist '{{ playlist.title }}' ({{ videocount}} Videos)">
 <meta property="og:description" content="{{ playlist.description }} (User '{{ playlist.user.username }}')">
@@ -30,6 +30,7 @@
 {% endblock %}
 
 {% block content %}
+<script src="{{ url_for('static', filename='js/shareon.iife.js') }}" defer init></script>
 
     {% if session.user and session.user.id == playlist.user_id %}
     {% with active_nav='settings' %}

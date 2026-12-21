@@ -676,6 +676,11 @@ img.deleted-x.title-x {
   margin: 0 auto;
 }
 
+/* the playlist column is wider than the buttons: keep them under the title, not centred */
+.playlist-share .shareon {
+  margin: 0;
+}
+
 .channel-share .shareon > * {
   min-width: 0;
   margin: 0;

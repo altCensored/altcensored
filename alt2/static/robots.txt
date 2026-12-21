@@ -1,3 +1,6 @@
+# Machine-readable access: JSON API at https://altcensored.com/api/v1/ (free key, 1000 credits a month,
+# create it in Settings > User after login). GET /api/v1/availability/<video id> needs no key.
+
 User-agent: BLEXBot
 Disallow:/
 

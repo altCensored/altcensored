@@ -94,9 +94,10 @@ Flask-Login is not used. Authentication is a plain `session['user']` check.
 | playlist | `/playlist` | `playlist.py` | Public and user playlists, create/edit/delete, add/remove video |
 | user | `/user` | `user.py` | Public profile, history, watch later, user playlists |
 | auth | `/auth` | `auth/` | Login, register, email confirmation, password reset, delete account, OAuth |
-| settings | `/settings` | `settings.py` | Site settings (language, theme, playback) and account update |
+| settings | `/settings` | `settings.py` | Site settings (language, theme, playback), account update, and the API key section (`/settings/api_key`) |
 | admin | `/admin` | `admin.py` | Channel and video management, mass email, bounce handling, system commands |
 | sitemap | `/` | `sitemap.py` | `sitemap.xml` and its video, channel and static parts |
+| api | `/api/v1` | `api.py` | Public JSON API: videos, channels, a channel's videos, and a keyless availability lookup (see [Public API](#public-api)) |
 | theme | `/theme` | `theme.py` | Light/dark toggle |
 | about, donate, newsletter | `/about`, `/donate`, `/newsletter` | one file each | Static-style pages |
 
@@ -150,6 +151,23 @@ Thumbnails and channel images are never hotlinked from YouTube. They go through 
 - Bot protection uses Cloudflare Turnstile on the forms. Anubis at nginx guards the public list and search pages.
 - Outbound mail goes through `services/email.py` (SendGrid, SES, Mailjet, and SMTP via Flask-Mail, depending on the message). The admin pages manage mass mailing, bounce and complaint webhooks (`aws_bounce`, `aws_complaint`) and email-list uploads.
 
+## Public API
+
+`alt2/api.py`, blueprint `api` under `/api/v1`, JSON only. It reads the materialized views, so it shows what the site shows and lags the base tables by the same refresh.
+
+| Endpoint | Auth | Credits | Notes |
+|---|---|---|---|
+| `GET /videos?id=a,b` | key | 1 | Up to 50 IDs, request order, unknown or hidden IDs omitted. Optional `columns=description,category,viewcount,tags`. |
+| `GET /channels?id=UC..,UC..` | key | 1 | Up to 20 IDs, removed channels included. `videocount` is the videos we serve for the channel (counted in `mv_video`, matches the paging below); `youtubevideocount` is `mv_channel.video_count`, YouTube's own count at the last sync. Optional `columns=description`. |
+| `GET /channels/<id>/videos?page=` | key | 1 per page | 50 per page, newest first (`util.channeli_videos_newest`), no page cap. An empty page is still charged. |
+| `GET /availability/<id>` | none | 0 | `{id, ac, ia, watch}` only, for finder tools that will not register. |
+
+- **Keys are stateless.** `ac_<user id>_<version>_<hmac>`, where the HMAC uses `SECRET_KEY`. A malformed or forged key is rejected without a database read. The version lives in `altcen_user.settings['api_key_version']`; Regenerate bumps it and kills older keys. Only email-verified users get a key. The key is shown once, on `/settings/update_user`, after `POST /settings/api_key`. Rotating `SECRET_KEY` invalidates every key. Anything that rewrites `user.settings` must keep its other keys (logout and `update_site` do).
+- **Credits** are a monthly counter per user in Redis DB 1, `apicred:<user id>:<YYYYMM>`, limit `API_MONTHLY_CREDITS` (default 1000). Each response carries `X-API-Credit-Cost`, `X-API-Credits-Remaining` and `X-API-Credits-Reset`. Over the limit gives `429` with `cost`, `used`, `limit`, `remaining`, `reset_at`; an unreachable Redis gives `503`. Requests that fail validation (`400`, `404`) are not charged. Redis uses RDB snapshots only, so a crash can return up to an hour of used credits. **Never run `redis-cli flushall`**: it shares DB 1 with the cache and would refill everyone's credits (keys keep working).
+- **Availability** is `ac.available` = `ac_exists` (no live S3 check) and `ia.available` = no IA problem flag (`ia_dark`, `ia_restricted`, `ia_loggedin`, `ia_novideo`) and a filename on record (`videofile` or the thumbnail name), the same rule as the player. `ia.reason` is `dark`, `restricted`, `loggedin`, `novideo` or `unknown`. `tests/test_api.py` checks the answer against `_resolve_video_url` for every video in the view.
+- **No file names or URLs** appear in any response, only booleans and the `/watch?v=` link. The video-server path is guessable from the ID, so protecting the files is the video server's job.
+- **nginx** must skip Anubis for `/api/v1/`; the rule is in `.claude/plans/api-v1-nginx-note.md`. The design is in `.claude/plans/api-v1.md`.
+
 ## Internationalisation
 
 - Eight languages: `en de es fr pt nl it sv`. Strings are marked with `_l()` and compiled with Babel (`alt2/translations/`).
@@ -164,6 +182,7 @@ Thumbnails and channel images are never hotlinked from YouTube. They go through 
 | Media | `IARCHIVEURL`, `VIDEOSERVER_URL`, `AC_S3_*` |
 | Image proxies | `IPROXY*`, `ACIPROXY*` |
 | Cache and limits | `CACHE_REDIS_HOST` (Redis DB 1 is hardcoded) |
+| API | `API_MONTHLY_CREDITS` (free credits per key per month, default 1000) |
 | Mail | `SES_*`, `SENDGRID_API_KEY`, `MJ_APIKEY_*`, `MAIL_*` |
 | Auth and bot checks | `ALTC_SECRET_KEY`, `ALTC_LOGGEDIN_SECRET`, `CLOUDFLARE_*` |
 | Monitoring | `SENTRY_DSN` |

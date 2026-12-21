@@ -115,20 +115,20 @@
             </div>
             <div class="h-box">
                 <hr>
-                <p>
+                <div>
                     <i class='ion-md-key' style="font-size: 28px"></i>
                     <b>{{ gettext('API-Keys') }}:</b>
-                </p>
+                </div>
                 <div class="pure-form pure-form-aligned form-responsive">
-                    <div class="pure-controls">
+                    <div class="pure-controls" style="margin-top:0.5em">
                     {% if api_key_new %}
-                        <p>{{ gettext('Your new key. Copy it now, it is shown only once:') }}</p>
-                        <p><input type="text" id="api_key_new" value="{{ api_key_new }}" size="52" style="max-width:100%" readonly onclick="this.select()"></p>
+                        <p style="margin:0 0 0.5em 0">{{ gettext('Your new key. Copy it now, it is shown only once:') }}</p>
+                        <p style="margin:0 0 0.5em 0"><input type="text" id="api_key_new" value="{{ api_key_new }}" size="52" style="max-width:100%" readonly onclick="this.select()"></p>
                     {% endif %}
                     {% if api_has_key %}
-                        <p>{{ gettext('Credits used this month') }}: <b>{{ api_used if api_used is not none else '?' }} / {{ api_limit }}</b></p>
+                        <p style="margin:0 0 0.5em 0">{{ gettext('Credits used this month') }}: <b>{{ api_used if api_used is not none else '?' }} / {{ api_limit }}</b></p>
                     {% else %}
-                        <p>{{ gettext('Free API access: %(limit)s credits each month.', limit=api_limit) }}</p>
+                        <p style="margin:0 0 0.5em 0">{{ gettext('Free API access: %(limit)s credits each month.', limit=api_limit) }}</p>
                     {% endif %}
                     <form class="pure-form" method="post" action="{{ url_for('settings.api_key') }}" style="display:flex; align-items:center; flex-wrap:wrap; gap:0.75em;">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

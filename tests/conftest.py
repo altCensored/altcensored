@@ -78,13 +78,12 @@ def client(app):
 
 @pytest.fixture(autouse=True)
 def no_network(monkeypatch):
-    """The player logic calls S3 and archive.org. Fail loudly instead of going
-    out; a test that needs either stubs it (monkeypatch.setattr again)."""
+    """The player logic calls S3. Fail loudly instead of going out; a test that
+    needs it stubs it (monkeypatch.setattr again)."""
     def boom(*a, **k):
         raise AssertionError("unexpected network call in test")
     import alt2.video
     monkeypatch.setattr(alt2.video, "check_ac_object_exists", boom)
-    monkeypatch.setattr(alt2.video, "get_ia_item", boom)
 
 
 @pytest.fixture(autouse=True)

@@ -13,7 +13,7 @@ from .models import MvVideo, MvChannel, MvCategory, MvPlaylist, MvAltcenUser, Us
 from .pagination import Pagination
 from datetime import datetime, timezone
 from .util import (videos_newest, videos_popular, videos_latest, get_videocount, get_playnext,
-                   videos_trending, get_ia_item, increment_video_counter, check_ac_object_exists,
+                   videos_trending, increment_video_counter, check_ac_object_exists,
                    get_current_user, has_shown_video, shown_videos)
 from alt2 import csp, talisman
 from . import config
@@ -58,11 +58,7 @@ def _resolve_video_url(video: MvVideo, video_id: str) -> str:
         root, _ext = os.path.splitext(video.thumbnail_ytdlp)
         return IARCHIVEURL + video_id + "/" + root
 
-    # is False (identity) — None means unknown, must still try get_ia_item().
-    if video.ia_exists is False:
-        return unavailable_url
-
-    return get_ia_item(video.extractor_data)
+    return unavailable_url
 
 
 @bp.route('/', defaults={'page': 1})

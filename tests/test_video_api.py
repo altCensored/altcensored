@@ -9,7 +9,7 @@ from tests.conftest import login
 from tests.seed import PLAYLIST
 
 HASH = PLAYLIST["hashid"]
-IA_URL = "https://ia.test/x"
+IA_URL = "https://archive.org/download/youtube-vid_ia_00002/vid_ia_00002"
 UA = {"User-Agent": "pytest-agent"}
 
 
@@ -17,7 +17,6 @@ UA = {"User-Agent": "pytest-agent"}
 def archive_stubs(monkeypatch):
     """Replace the autouse network guards with canned answers."""
     import alt2.video
-    monkeypatch.setattr(alt2.video, "get_ia_item", lambda vid: IA_URL)
     monkeypatch.setattr(alt2.video, "check_ac_object_exists", lambda vid: True)
 
 

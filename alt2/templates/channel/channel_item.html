@@ -52,7 +52,7 @@ href="https://{{ config['MYSERVER_NAME'] }}/channel/{{ channel['extractor_data']
               "This account has been terminated because it is linked to an account that was suspended for violating YouTube's Terms of Service.": 'Linked Account, Terms of Service',
               "This account has been terminated due to a legal complaint.": 'Legal Complaint',
             }.get(channel['deleted_reason']) %}
-            {% set share_title %}Channel {{channel['title']|truncate(60,False,'')|pprint}} TERMINATED{% if channel['deleted_date'] %} {{channel['deleted_date'].strftime('%m/%d/%y')}}{% endif %}{% if reason %}: &quot;{{reason}}&quot;{% endif %}{% if channel['limited'] %}. {{channel['limited']}} Censored Video{{ '' if channel['limited'] == 1 else 's' }}{% endif %} #RemovedFromYouTube #FreeSpeech
+            {% set share_title %}Channel {{channel['title']|truncate(60,False,'')|pprint}} TERMINATED{% if channel['deleted_date'] %} {{channel['deleted_date'].strftime('%m/%d/%y')}}{% endif %}{% if reason %}: &quot;{{reason}}&quot;{% endif %}{% if channel['limited'] %}. {{channel['limited']}} Video{{ '' if channel['limited'] == 1 else 's' }}{% endif %} #RemovedFromYouTube #FreeSpeech
 (Watch/Share #Censored videos: Together we show what they hide){% endset %}
             {% elif channel['limited'] %}
             {% set share_title %}YouTube Channel {{channel['title']|truncate(60,False,'')|pprint}} being Archived in case of Removal; {{channel['limited']}} #Censored Videos

@@ -53,13 +53,13 @@ href="https://{{ config['MYSERVER_NAME'] }}/channel/{{ channel['extractor_data']
               "This account has been terminated due to a legal complaint.": 'Legal Complaint',
             }.get(channel['deleted_reason']) %}
             {% set share_title %}Channel {{channel['title']|truncate(60,False,'')|pprint}} #RemovedFromYouTube{% if channel['deleted_date'] %} {{channel['deleted_date'].strftime('%m/%d/%y')}}{% endif %}{% if reason %}: &quot;{{reason}}&quot;{% endif %}{% if channel['limited'] %}. {{channel['limited']}} Video{{ '' if channel['limited'] == 1 else 's' }}{% endif %} #FreeSpeech
-(Watch/Share #Censored videos: Together we show what they hide){% endset %}
+(Watch/Share #Censored videos: Together we show what they Hide){% endset %}
             {% elif channel['limited'] %}
             {% set share_title %}Channel {{channel['title']|truncate(60,False,'')|pprint}} being Archived in case of Removal. {{channel['limited']}} #Censored Video{{ '' if channel['limited'] == 1 else 's' }} #FreeSpeech
-(Videos Appear if #RemovedFromYouTube: Together we show what they Hide){% endset %}
+(Watch/Share #Censored videos: Together we show what they Hide){% endset %}
             {% else %}
             {% set share_title %}Channel {{channel['title']|truncate(60,False,'')|pprint}} being Archived in case of Removal #FreeSpeech
-(Videos Appear if #RemovedFromYouTube: Together we show what they Hide){% endset %}
+(Watch/Share #Censored videos: Together we show what they Hide){% endset %}
             {% endif %}
             <div class="shareon" data-url="{{ share_url }}"
                  data-title="{{ share_title }}">

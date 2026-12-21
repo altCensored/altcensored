@@ -7,7 +7,7 @@
 <meta name="twitter:creator" content="@altcensored">
 
 <meta property="og:site_name" content="{{ config['MYSERVER_NAME'] }}">
-<meta property="og:url" content="https://{{ config['MYSERVER_NAME'] }} + '/user/' + {{ user.username }} ">
+<meta property="og:url" content="https://{{ config['MYSERVER_NAME'] }}/user/{{ user.username | urlencode }}">
 
 <meta property="og:title" content="User '{{ user.username }}' ({{ playlistcount}} Playlists)">
 <meta property="og:description" content="{{ user.description }}">
@@ -29,6 +29,7 @@
 {% endblock %}
 
 {% block content %}
+<script src="{{ url_for('static', filename='js/shareon.iife.js') }}" defer init></script>
     {% if session.user and session.user.id == user.id %}
         {% with active_nav='settings' %}
             {% include "widgets/navtabs.html" %}
@@ -58,6 +59,24 @@
                         {% endif %}
                             <i class='ion-ios-contact' style="font-size: 24px"></i></a>
                             <b>{{ user.username }}</b>
+                        {% if user.public %}
+                        {% set share_url = 'https://' ~ config['MYSERVER_NAME'] ~ '/user/' ~ (user.username | urlencode) %}
+                        {# count what visitors see, so the owner's private playlists are not counted #}
+                        {% set count = playlists | selectattr('public') | selectattr('featured_video_id') | list | length %}
+                        {% set share_title %}User {{ user.username|truncate(60,False,'')|pprint }}{% if count %}. {{ count }} Playlist{{ '' if count == 1 else 's' }}{% endif %} #FreeSpeech
+(Watch/Share #Censored videos: Together we show what they Hide){% endset %}
+                        <div class="channel-share playlist-share">
+                            <div class="shareon" data-url="{{ share_url }}"
+                                 data-title="{{ share_title }}">
+                                <a class="facebook" data-fb-app-id="225377455209362" data-hashtags="RemovedFromYouTube"></a>
+                                <a class="twitter" data-title="👉 {{ share_url }}&#10;{{ share_title }}"></a>
+                                <a class="telegram"></a>
+                                <a class="copy-url"></a>
+                                <a class="whatsapp"></a>
+                                <a class="email"></a>
+                            </div>
+                        </div>
+                        {% endif %}
                         <p></p>
                     </div>
                 </div>

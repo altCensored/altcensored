@@ -687,6 +687,18 @@ img.deleted-x.title-x {
   left: calc(50% - 10px);
 }
 
+/* playlist and user pages: one line at the left at every width, a little below the title */
+.playlist-share {
+  margin-top: 0.8em;
+}
+
+.playlist-share .shareon {
+  grid-template-columns: repeat(6, 32px);
+  gap: 2px;
+  max-width: none;
+  margin: 0;
+}
+
 /* from Pure's md breakpoint: buttons in one line. The image column is as wide as that
    line (6 x 32px + 5 x 2px). */
 @media screen and (min-width: 48em) {

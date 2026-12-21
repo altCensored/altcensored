@@ -11,6 +11,10 @@
 <meta property="og:url" content="https://{{ config['MYSERVER_NAME'] }}">
 <meta property="og:title" content="{{ videocount | viewdisplay }}+ Limited State/Deleted Videos; {{ delchannelcount | viewdisplay }} Deleted Channels">
 
+<script>
+function openHash(){var e=document.getElementById(location.hash.slice(1));while(e){if(e.tagName==='DETAILS')e.open=true;e=e.parentElement;}}
+window.addEventListener('hashchange',openHash);openHash();
+</script>
 {% endblock %}
 {% block content %}
 
@@ -174,6 +178,91 @@ src="https://www.altcensored.com/embed/yN4Uu0OlmTg">
     </details>
 
 
+    <details id="accounts"><summary>
+    <b>User Accounts</b>
+    </summary>
+<div>
+{% include "about/_about_accounts.html" %}
+</div>
+    </details>
+
+    <details id="api"><summary>
+    <b>API</b>
+    </summary>
+<div>
+{% include "about/_about_api.html" %}
+</div>
+    </details>
+
+    <details id="creator-guide"><summary>
+    <b>{{ gettext('Creator Guide') }}</b>
+    </summary>
+<div>
+<p>Your YouTube (YT) channel and videos have been archived by altCensored.com (altCen). The channel and video meta-data is stored at altCen, the videos (with torrents) are archived at the Internet Archive (archive.org/IA).</p>
+<p>Anyone can now download your entire channel or use embeds (similar to YT) to play your videos on any website.</p>
+<p>Use the search bar at the top of every altCen page to locate channels and videos. Text and YT channel or video ids can be searched for.</p>
+<h4>Downloading Videos</h4>
+<p>Channel RSS feeds contain torrent links, allowing an RSS feed capable torrent client (e.g. qbittorrent) to both browse and download items. The feed is linked from the RSS icon (under channel name) on every channel page. For example:<br>
+<a href="https://www.altcensored.com/channel/UCDEFA_8ZyngmQXUvw7MwI9w/feed" target="_blank">https://www.altcensored.com/channel/UCDEFA_8ZyngmQXUvw7MwI9w/feed</a></p>
+<h4>Viewing and Embedding Videos</h4>
+<p>Videos can be viewed or embedded from altCen, IA or YT using the following syntax (more info on IA embed - <a href="https://archive.org/help/video.php" target="_blank">https://archive.org/help/video.php</a>):</p>
+<p>
+<a href="https://altcensored.com/watch?v=yN4Uu0OlmTg" target="_blank">https://altcensored.com/watch?v=yN4Uu0OlmTg</a><br>
+<a href="https://www.youtube.com/watch?v=yN4Uu0OlmTg" target="_blank">https://www.youtube.com/watch?v=yN4Uu0OlmTg</a><br>
+<a href="https://archive.org/details/youtube-yN4Uu0OlmTg" target="_blank">https://archive.org/details/youtube-yN4Uu0OlmTg</a><br>
+<a href="https://www.altcensored.com/embed/yN4Uu0OlmTg" target="_blank">https://www.altcensored.com/embed/yN4Uu0OlmTg</a><br>
+<a href="https://www.youtube.com/embed/yN4Uu0OlmTg" target="_blank">https://www.youtube.com/embed/yN4Uu0OlmTg</a><br>
+<a href="https://archive.org/embed/youtube-yN4Uu0OlmTg" target="_blank">https://archive.org/embed/youtube-yN4Uu0OlmTg</a><br>
+</p>
+<p>The string at the end of the embed (yN4Uu0OlmTg) is the unique YT videoID (<a href="https://developers.google.com/youtube/v3/docs/videos" target="_blank">https://developers.google.com/youtube/v3/docs/videos</a>), and is included in the channel RSS feed.</p>
+<p>Please consider promoting, supporting, and contributing to non-profit, open sourced altCensored.com: "together we show what they hide".</p>
+<p><a href="{{ url_for('static', filename='altCensored_Creator_Guide.pdf') }}" target="_blank"><b><u>PDF</u></b></a></p>
+</div>
+    </details>
+
+    <details id="press-kit"><summary>
+    <b>{{ gettext('Press Kit') }}</b>
+    </summary>
+<div>
+<p>altCensored.com is a non-profit, open-sourced Community Archive of Censored YouTube (YT) Videos, begun in February 2019.</p>
+<p>Censored videos are those that have been placed in “Limited State”, completely removed by YT, or self-censored by the YT channel owner.</p>
+<p>We highlight the increase of online censorship and the decrease of free speech, and in October 2020 assisted the legal team at “PunchGoogle.com” with their lawsuit against YouTube (<a href="https://archive.is/7Qzo2" target="_blank">https://archive.is/7Qzo2</a>)</p>
+<h4>Social Media</h4>
+<ul>
+    <li><a href="https://twitter.com/altcensored" target="_blank">https://twitter.com/altcensored</a></li>
+    <li><a href="https://www.reddit.com/user/altCensored/" target="_blank">https://www.reddit.com/user/altCensored/</a></li>
+    <li><a href="https://gab.com/altCensored" target="_blank">https://gab.com/altCensored</a></li>
+    <li><a href="https://www.facebook.com/winstonaltsmith" target="_blank">https://www.facebook.com/winstonaltsmith</a></li>
+    <li><a href="https://www.minds.com/altcensored/" target="_blank">https://www.minds.com/altcensored/</a></li>
+    <li><a href="https://parler.com/profile/altCensored" target="_blank">https://parler.com/profile/altCensored</a></li>
+    <li><a href="https://www.youtube.com/channel/UCBSCnIvGnRzuSzANUHvXJSQ" target="_blank">https://www.youtube.com/channel/UCBSCnIvGnRzuSzANUHvXJSQ</a></li>
+    <li><a href="https://www.bitchute.com/channel/G5kkg5k3wrvW/" target="_blank">https://www.bitchute.com/channel/G5kkg5k3wrvW/</a></li>
+</ul>
+<h4>Articles</h4>
+<ul>
+    <li>“From corporate America to conspiracy theory promotion: How a Minnesota man made a career out of anonymously amplifying dark plots” (July 7, 2021)<br><a href="https://www.washingtonpost.com/investigations/2021/07/07/sean-turnbull-sgtreport-social-media" target="_blank">https://www.washingtonpost.com/investigations/2021/07/07/sean-turnbull-sgtreport-social-media</a> | <a href="https://archive.is/af6M1" target="_blank">https://archive.is/af6M1</a></li>
+    <li>“Patreon deplatforms censored video archive altCensored for ‘hate speech’” (June 21, 2021)<br><a href="https://reclaimthenet.org/patreon-bans-altcensored" target="_blank">https://reclaimthenet.org/patreon-bans-altcensored</a> | <a href="https://archive.is/dxwzf" target="_blank">https://archive.is/dxwzf</a></li>
+    <li>“Popüler sosyal medya ağlarının en iyi alternatifleri” (March 10, 2021)<br><a href="https://www.milliyet.com.tr/populer-sosyal-medya-aglarinin-en-iyi-alternatifleri-molatik-19044/" target="_blank">https://www.milliyet.com.tr/populer-sosyal-medya-aglarinin-en-iyi-alternatifleri-molatik-19044/</a> | <a href="https://archive.is/qn8MF" target="_blank">https://archive.is/qn8MF</a></li>
+    <li>“Free speech friendly video sharing platforms” (March 6, 2021)<br><a href="https://reclaimthenet.org/free-speech-friendly-video-sharing-platforms" target="_blank">https://reclaimthenet.org/free-speech-friendly-video-sharing-platforms</a> | <a href="https://archive.is/Cuj0c" target="_blank">https://archive.is/Cuj0c</a></li>
+    <li>“An Introduction to altCensored.com” (July 4, 2020)<br><a href="https://www.amren.com/news/2020/07/an-introduction-to-altcensored-com" target="_blank">https://www.amren.com/news/2020/07/an-introduction-to-altcensored-com</a> | <a href="https://archive.is/s1ls6" target="_blank">https://archive.is/s1ls6</a></li>
+    <li>“Facebook blocks image previews on links to altCensored, archive that hosts censored videos such as Plandemic” (May 30, 2020)<br><a href="https://reclaimthenet.org/altcensored-preview-images-blocked-facebook-links" target="_blank">https://reclaimthenet.org/altcensored-preview-images-blocked-facebook-links</a> | <a href="http://archive.is/PnaJd" target="_blank">http://archive.is/PnaJd</a></li>
+    <li>“ALTCENSORED: o site que combate a censura hospedando vídeos excluídos do YouTube” (May 28, 2020)<br><a href="https://www.assbrasiljornalistas.org/altcensored-o-site-que-combate-a-censura-hospedando-videos-excluidos-do-youtube-2" target="_blank">https://www.assbrasiljornalistas.org/altcensored-o-site-que-combate-a-censura-hospedando-videos-excluidos-do-youtube-2</a> | <a href="https://archive.is/6FTuF" target="_blank">https://archive.is/6FTuF</a></li>
+    <li>“altCensored: Website Fights Censorship By Hosting Deleted YouTube Videos” (May 19, 2020)<br><a href="https://www.thegatewaypundit.com/2020/05/altcensored-website-fights-censorship-hosting-deleted-youtube-videos" target="_blank">https://www.thegatewaypundit.com/2020/05/altcensored-website-fights-censorship-hosting-deleted-youtube-videos</a> | <a href="http://archive.is/8h2Sz" target="_blank">http://archive.is/8h2Sz</a></li>
+    <li>“Youtube koventaa sensuuria – Täältä löydät blokatut kanavat ja poistetut videot!” (May 16, 2020)<br><a href="https://mvlehti.net/2020/05/16/youtube-koventaa-sensuuria-taalta-loydat-blokatut-kanavat-ja-poistetut-videot" target="_blank">https://mvlehti.net/2020/05/16/youtube-koventaa-sensuuria-taalta-loydat-blokatut-kanavat-ja-poistetut-videot</a> | <a href="http://archive.is/PYBIm" target="_blank">http://archive.is/PYBIm</a></li>
+    <li>“altCensored helps catalog the videos YouTube doesn’t want you to see” (May 7, 2020)<br><a href="https://reclaimthenet.org/altcensored" target="_blank">https://reclaimthenet.org/altcensored</a> | <a href="http://archive.is/sH5cz" target="_blank">http://archive.is/sH5cz</a></li>
+    <li>“Hallelujah, Godspeed! altCensored is Capturing, Saving Censored YouTube Videos, Channels” (October 23, 2019)<br><a href="https://www.winterwatch.net/2019/10/hallelujah-godspeed-altcensored-is-capturing-saving-censored-youtube-videos-channels" target="_blank">https://www.winterwatch.net/2019/10/hallelujah-godspeed-altcensored-is-capturing-saving-censored-youtube-videos-channels</a> | <a href="http://archive.is/t6Wmj" target="_blank">http://archive.is/t6Wmj</a></li>
+    <li>“YOUTUBE BANS ‘RED ICE TV’ CHANNEL WITH OVER 330K SUBSCRIBERS, 45M+ VIEWS” (October 18, 2019)<br><a href="https://archives.infowars.com/youtube-bans-red-ice-tv-channel-with-over-330k-subscribers-45m-views" target="_blank">https://archives.infowars.com/youtube-bans-red-ice-tv-channel-with-over-330k-subscribers-45m-views</a> | <a href="https://archive.is/To2uq" target="_blank">https://archive.is/To2uq</a></li>
+    <li>“Editorial: altCensored Fights Big Tech’s Orwellian Erasure of History” (October 17, 2019)<br><a href="https://www.oneangrygamer.net/2019/10/editorial-altcensored-fights-big-techs-orwellian-erasure-of-history/95320" target="_blank">https://www.oneangrygamer.net/2019/10/editorial-altcensored-fights-big-techs-orwellian-erasure-of-history/95320</a> | <a href="http://archive.is/JFUFh" target="_blank">http://archive.is/JFUFh</a></li>
+</ul>
+<h4>Correct Site Name and Logo</h4>
+<p>Site name is ‘altCensored’ or ‘altCensored.com’, with a capitalized ‘C’.<br>
+Logo and favicon are available in high-resolution vector format upon request.</p>
+<p><a href="https://altcensored.com/ac_logo_med_flat_transp.png" target="_blank">https://altcensored.com/ac_logo_med_flat_transp.png</a><br>
+<a href="https://altcensored.com/android-chrome-192x192.png" target="_blank">https://altcensored.com/android-chrome-192x192.png</a></p>
+<p><a href="{{ url_for('static', filename='altCensored_Press_Kit.pdf') }}" target="_blank"><b><u>PDF</u></b></a></p>
+</div>
+    </details>
+
             <details><summary>
                 <b>JavaScript Licenses</b>
             </summary>
@@ -229,16 +318,6 @@ src="https://www.altcensored.com/embed/yN4Uu0OlmTg">
             </details>
           </div>
 
-<p>
-<a href="{{ url_for('static', filename='altCensored_Creator_Guide.pdf') }}" target="_blank" >
-<b><u>{{ gettext('Creator Guide') }}</b></u></a>&nbsp;&nbsp|&nbsp;
-<a href="{{ url_for('static', filename='altCensored_Press_Kit.pdf') }}" target="_blank" >
-<b><u>{{ gettext('Press Kit') }}</b></u></a>
-<p></p>
-<p>
-<a href="{{ url_for('about.accounts') }}"><b><u>User Accounts</u></b></a>&nbsp;&nbsp;|&nbsp;
-<a href="{{ url_for('about.api') }}"><b><u>API</u></b></a>
-</p>
 <!--
 <p>
 <a href="{{ url_for('static', filename='altCensored_Creator_Guide.pdf') }}" target="_blank" >
@@ -264,5 +343,10 @@ src="https://www.altcensored.com/embed/yN4Uu0OlmTg">
           </div>
         </div>
       </div>
+
+<script>
+function openHash(){var e=document.getElementById(location.hash.slice(1));while(e){if(e.tagName==='DETAILS')e.open=true;e=e.parentElement;}}
+window.addEventListener('hashchange',openHash);openHash();
+</script>
 
 {% endblock %}

@@ -38,7 +38,7 @@ Availability (booleans only, never file URLs):
 
 Source: `MvChannel`. Includes removed channels (their `allow = false` is set automatically by ytac on removal, not a block).
 
-Fields: `id` (extractor_data), `name` (title), `handle` (uploader_id, to confirm), `joindate` (published_at), `subcount` (channel_follower_count), `totalviewcount` (view_count), `videocount` (videos we serve for the channel, from `mv_video`; matches `/channels/<id>/videos`), `youtubevideocount` (video_count: YouTube's own count at last sync), `lastvideodate` (newest_video), `deleted`, `deleteddate`, `deletedreason`, `limited`. Optional `description`.
+Fields: `id` (extractor_data), `name` (title), `handle` (uploader_id, to confirm), `joindate` (published_at), `subcount` (channel_follower_count), `totalviewcount` (view_count), `videocount` (videos we serve for the channel, from `mv_video`; matches `/channels/<id>/videos`), `lastvideodate` (newest_video), `deleted`, `deleteddate`, `deletedreason`, `limited`. Optional `description`.
 
 Archive counts (`total`, `archived`, `archive_full`, `archive_part`) are NOT exposed (decided). Never exposed: `delta`, `added_date`, `*_was`, `archive_latest`, `url`, thumbnail URLs.
 

@@ -158,7 +158,7 @@ Thumbnails and channel images are never hotlinked from YouTube. They go through 
 | Endpoint | Auth | Credits | Notes |
 |---|---|---|---|
 | `GET /videos?id=a,b` | key | 1 | Up to 50 IDs, request order, unknown or hidden IDs omitted. Optional `columns=description,category,viewcount,tags`. |
-| `GET /channels?id=UC..,UC..` | key | 1 | Up to 20 IDs, removed channels included. `videocount` is the videos we serve for the channel (counted in `mv_video`, matches the paging below); `youtubevideocount` is `mv_channel.video_count`, YouTube's own count at the last sync. Optional `columns=description`. |
+| `GET /channels?id=UC..,UC..` | key | 1 | Up to 20 IDs, removed channels included. `videocount` is the videos we serve for the channel (counted in `mv_video`, matches the paging below). Optional `columns=description`. |
 | `GET /channels/<id>/videos?page=` | key | 1 per page | 50 per page, newest first (`util.channeli_videos_newest`), no page cap. An empty page is still charged. |
 | `GET /availability/<id>` | none | 0 | `{id, ac, ia, watch}` only, for finder tools that will not register. |
 

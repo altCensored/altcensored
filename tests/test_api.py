@@ -208,19 +208,17 @@ def test_channels_include_removed(client, key):
     assert a["name"] == "Alpha Channel" and a["deleted"] is False
     for c in chans:
         assert {"id", "name", "handle", "joindate", "subcount", "totalviewcount",
-                "videocount", "youtubevideocount", "lastvideodate", "deleted", "deleteddate",
+                "videocount", "lastvideodate", "deleted", "deleteddate",
                 "deletedreason", "limited"} <= set(c)
         for hidden in ("total", "archived", "archive_full", "archive_part", "delta", "url"):
             assert hidden not in c
 
 
-def test_channel_videocount_is_what_we_serve(client, key, sql):
+def test_channel_videocount_is_what_we_serve(client, key):
     chans = {c["id"]: c for c in get(client, f"/api/v1/channels?id={CHAN_A},{CHAN_B}", key).get_json()}
     for cid in (CHAN_A, CHAN_B):
         pages = get(client, f"/api/v1/channels/{cid}/videos", key).get_json()
         assert chans[cid]["videocount"] == len(pages)
-        yt = sql("select video_count from mv_channel where extractor_data=:c", c=cid)[0][0]
-        assert chans[cid]["youtubevideocount"] == yt
     assert chans[CHAN_A]["videocount"] == 2 and chans[CHAN_B]["videocount"] == 0
 
 

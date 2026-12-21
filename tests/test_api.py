@@ -70,6 +70,10 @@ def get(client, path, key=None, **kw):
 
 # --- key format ---------------------------------------------------------------
 
+def test_credits_use_their_own_redis_db(app):
+    assert app.config["API_REDIS_DB"] == 0 != app.config["CACHE_REDIS_DB"]
+
+
 def test_key_roundtrip_and_tamper(app):
     from alt2 import api
     with app.app_context():

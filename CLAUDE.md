@@ -20,4 +20,4 @@ After merging a PR, also delete the branch on `codeberg` and `bbucket_key`: `gh 
 
 Merge, then clean up with `&&`, never `;`: a draft PR makes `gh pr merge` fail, and `;` would still delete the local, `codeberg` and `bbucket_key` branches. Run `gh pr ready` first.
 
-Page data is cached in Redis (`cache.memoize`, 1 hour, e.g. `channeli`), so a changed row can keep serving for an hour. To clear the cache, run `redis-cli flushall`.
+Page data is cached in Redis (`cache.memoize`, 1 hour, e.g. `channeli`), so a changed row can keep serving for an hour. To clear the cache, run `redis-cli -n 1 flushdb` (DB 1 holds the cache and rate limiter only). Never `flushall`: it also wipes DB 0, the API credit counters (`apicred:*`), which refills every user's monthly credits.

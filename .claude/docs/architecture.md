@@ -163,7 +163,7 @@ Thumbnails and channel images are never hotlinked from YouTube. They go through 
 | `GET /availability/<id>` | none | 0 | `{id, ac, ia, watch}` only, for finder tools that will not register. |
 
 - **Keys are stateless.** `ac_<user id>_<version>_<hmac>`, where the HMAC uses `SECRET_KEY`. A malformed or forged key is rejected without a database read. The version lives in `altcen_user.settings['api_key_version']`; Regenerate bumps it and kills older keys. Only email-verified users get a key. The key is shown once, on `/settings/update_user`, after `POST /settings/api_key`. Rotating `SECRET_KEY` invalidates every key. Anything that rewrites `user.settings` must keep its other keys (logout and `update_site` do).
-- **Credits** are a monthly counter per user in Redis DB 1, `apicred:<user id>:<YYYYMM>`, limit `API_MONTHLY_CREDITS` (default 1000). Each response carries `X-API-Credit-Cost`, `X-API-Credits-Remaining` and `X-API-Credits-Reset`. Over the limit gives `429` with `cost`, `used`, `limit`, `remaining`, `reset_at`; an unreachable Redis gives `503`. Requests that fail validation (`400`, `404`) are not charged. Redis uses RDB snapshots only, so a crash can return up to an hour of used credits. **Never run `redis-cli flushall`**: it shares DB 1 with the cache and would refill everyone's credits (keys keep working).
+- **Credits** are a monthly counter per user in Redis DB 0 (`API_REDIS_DB`, apart from the cache and rate limiter in DB 1), `apicred:<user id>:<YYYYMM>`, limit `API_MONTHLY_CREDITS` (default 1000). Each response carries `X-API-Credit-Cost`, `X-API-Credits-Remaining` and `X-API-Credits-Reset`. Over the limit gives `429` with `cost`, `used`, `limit`, `remaining`, `reset_at`; an unreachable Redis gives `503`. Requests that fail validation (`400`, `404`) are not charged. Redis uses RDB snapshots only, so a crash can return up to an hour of used credits. Clear the cache with `redis-cli -n 1 flushdb`; **never run `redis-cli flushall`**, which also wipes DB 0 and refills everyone's credits (keys keep working).
 - **Availability** is `ac.available` = `ac_exists` (no live S3 check) and `ia.available` = no IA problem flag (`ia_dark`, `ia_restricted`, `ia_loggedin`, `ia_novideo`) and a filename on record (`videofile` or the thumbnail name), the same rule as the player. `ia.reason` is `dark`, `restricted`, `loggedin`, `novideo` or `unknown`. `tests/test_api.py` checks the answer against `_resolve_video_url` for every video in the view.
 - **No file names or URLs** appear in any response, only booleans and the `/watch?v=` link. The video-server path is guessable from the ID, so protecting the files is the video server's job.
 - **nginx** must skip Anubis for `/api/v1/`; the rule is in `.claude/plans/api-v1-nginx-note.md`. The design is in `.claude/plans/api-v1.md`.
@@ -182,7 +182,7 @@ Thumbnails and channel images are never hotlinked from YouTube. They go through 
 | Media | `IARCHIVEURL`, `VIDEOSERVER_URL`, `AC_S3_*` |
 | Image proxies | `IPROXY*`, `ACIPROXY*` |
 | Cache and limits | `CACHE_REDIS_HOST` (Redis DB 1 is hardcoded) |
-| API | `API_MONTHLY_CREDITS` (free credits per key per month, default 1000) |
+| API | `API_MONTHLY_CREDITS` (free credits per key per month, default 1000), `API_REDIS_DB` (credit counters, DB 0) |
 | Mail | `SES_*`, `SENDGRID_API_KEY`, `MJ_APIKEY_*`, `MAIL_*` |
 | Auth and bot checks | `ALTC_SECRET_KEY`, `ALTC_LOGGEDIN_SECRET`, `CLOUDFLARE_*` |
 | Monitoring | `SENTRY_DSN` |

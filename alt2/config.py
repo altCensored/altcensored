@@ -72,6 +72,8 @@ RATELIMIT_STORAGE_URI = 'redis://' + (os.getenv('CACHE_REDIS_HOST') or 'localhos
 
 # API v1: free credits per key per calendar month
 API_MONTHLY_CREDITS = int(os.getenv('API_MONTHLY_CREDITS', 1000))
+# credit counters live in their own Redis DB, apart from the page cache and rate limiter (DB 1)
+API_REDIS_DB = 0
 
 REV_ID = os.getenv('REV_ID')
 

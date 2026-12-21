@@ -199,7 +199,6 @@ def _channel_json(c, held, columns=()):
         'id': c.extractor_data, 'name': c.title, 'handle': c.uploader_id,
         'joindate': _date(c.published_at), 'subcount': c.channel_follower_count,
         'totalviewcount': c.view_count, 'videocount': held,
-        'youtubevideocount': c.video_count,
         'lastvideodate': _date(c.newest_video), 'deleted': bool(c.deleted),
         'deleteddate': _date(c.deleted_date), 'deletedreason': c.deleted_reason,
         'limited': bool(c.limited),

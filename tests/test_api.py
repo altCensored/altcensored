@@ -392,3 +392,10 @@ def test_logout_and_site_settings_keep_the_key_version(client, sql):
     from tests.test_settings import site_form
     assert client.post("/settings/update_site", data=site_form()).status_code == 302
     assert sql("select settings->>'api_key_version' from altcen_user where username='alice'") == [("1",)]
+
+
+def test_docs_pages_render(client):
+    for path, text in (("/about/api", "X-API-Key"), ("/about/accounts", "Registering"), ("/about/", "User Accounts")):
+        r = client.get(path)
+        assert r.status_code == 200, path
+        assert text in r.get_data(as_text=True)

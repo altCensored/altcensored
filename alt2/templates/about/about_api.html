@@ -1,0 +1,229 @@
+{% extends 'base.html' %}
+{% block content %}
+
+{% with active_nav='about' %}
+    {% include "widgets/navtabs.html" %}
+{% endwith %}
+
+<br>
+
+<div class="pure-g">
+  <div class="pure-u-1 pure-u-md-2-24"></div>
+  <div class="pure-u-1 pure-u-md-20-24">
+    <div class="pure-g">
+      <div class="pure-u-1 pure-u-md-1-1">
+        <div class="h-box about-content">
+
+          <h3>API</h3>
+          <p>A small read-only JSON API for videos and channels held by altCensored. It is meant for tools, scrapers and
+          finder extensions that would otherwise fetch the HTML pages. It is free and needs an account.</p>
+
+          <ul>
+            <li>Base URL: <code>https://altcensored.com/api/v1</code></li>
+            <li>Only <code>GET</code> requests. Every response is JSON, errors included.</li>
+            <li>Authentication: an <code>X-API-Key</code> header. The one exception is <code>/availability/&lt;id&gt;</code>, which needs no key.</li>
+            <li>Every request that needs a key costs credits. You get 1000 credits each month for free.</li>
+            <li>Data can lag the website by a short time, until the catalog is next refreshed.</li>
+          </ul>
+
+          <h4 id="key">Getting a key</h4>
+          <ol>
+            <li><a href="{{ url_for('auth.register') }}"><u>Register</u></a> and confirm your email address. Keys are only issued to verified accounts.</li>
+            <li>Log in and open <a href="{{ url_for('settings.update_user') }}"><u>Settings &rarr; User</u></a>.</li>
+            <li>Press <b>Create key</b> in the <b>API-Keys</b> section. The key looks like <code>ac_123_1_&hellip;</code>.</li>
+          </ol>
+          <p>The key is shown once. Store it somewhere safe. If it is lost or exposed, press <b>Regenerate key</b>: a new key is shown
+          and the old one stops working immediately. Send the key in a header, never in a URL:</p>
+<pre><code>curl -H "X-API-Key: YOUR_KEY" "https://altcensored.com/api/v1/videos?id=yN4Uu0OlmTg"</code></pre>
+          <p>Use a descriptive <code>User-Agent</code> for your tool.</p>
+
+          <h4 id="credits">Credits</h4>
+          <p>Each month you have <b>1000 credits</b>. The counter starts again on the first day of the month (UTC).
+          The key section in your settings shows how many you have used.</p>
+          <table class="pure-table pure-table-horizontal">
+            <thead><tr><th>Endpoint</th><th>Cost</th></tr></thead>
+            <tbody>
+<tr><td><code>GET /videos</code></td><td>1 credit per request (up to 50 ids)</td></tr>
+<tr><td><code>GET /channels</code></td><td>1 credit per request (up to 20 ids)</td></tr>
+<tr><td><code>GET /channels/&lt;id&gt;/videos</code></td><td>1 credit per page</td></tr>
+<tr><td><code>GET /availability/&lt;id&gt;</code></td><td>free, no key</td></tr>
+            </tbody>
+          </table>
+          <p>Requests that fail validation (400) or are refused (401, 404) are not charged. Batch your ids to make the most of your credits.</p>
+          <p>Every charged response has these headers:</p>
+          <table class="pure-table pure-table-horizontal">
+            <thead><tr><th>Header</th><th>Meaning</th></tr></thead>
+            <tbody>
+<tr><td><code>X-API-Credit-Cost</code></td><td>Credits this request cost</td></tr>
+<tr><td><code>X-API-Credits-Remaining</code></td><td>Credits left this month</td></tr>
+<tr><td><code>X-API-Credits-Reset</code></td><td>When the allowance resets (UTC, ISO 8601)</td></tr>
+            </tbody>
+          </table>
+          <p>When the allowance is used up the API answers <code>429</code> and does not charge the request:</p>
+<pre><code>{
+  "message": "Monthly credit allowance used up",
+  "cost": 1, "used": 1000, "limit": 1000, "remaining": 0,
+  "reset_at": "2027-01-01T00:00:00Z"
+}</code></pre>
+
+          <h4 id="videos">GET /videos</h4>
+          <p>Look up videos by YouTube video id. <b>1 credit.</b></p>
+          <table class="pure-table pure-table-horizontal">
+            <thead><tr><th>Parameter</th><th>Description</th></tr></thead>
+            <tbody>
+<tr><td><code>id</code></td><td>Required. Comma-separated video ids, at most 50.</td></tr>
+<tr><td><code>columns</code></td><td>Optional. Comma-separated extra fields: <code>description</code>, <code>category</code>, <code>viewcount</code>, <code>tags</code>.</td></tr>
+            </tbody>
+          </table>
+          <p>Returns an array in the order you asked. Ids we do not hold are left out, so the array can be shorter than your list.</p>
+<pre><code>curl -H "X-API-Key: YOUR_KEY" \
+  "https://altcensored.com/api/v1/videos?id=yN4Uu0OlmTg,abcdefghijk&amp;columns=viewcount"
+
+[
+  {
+    "id": "yN4Uu0OlmTg",
+    "title": "Example title",
+    "uploaddate": "2020-10-07",
+    "duration": 754,
+    "channelid": "UCxxxxxxxxxxxxxxxxxxxxxx",
+    "channelname": "Example channel",
+    "deleted": false,
+    "deleteddate": null,
+    "limited": true,
+    "ac":  { "available": true },
+    "ia":  { "available": false, "reason": "dark" },
+    "watch": "https://altcensored.com/watch?v=yN4Uu0OlmTg",
+    "viewcount": 12345
+  }
+]</code></pre>
+
+          <h4 id="channels">GET /channels</h4>
+          <p>Look up channels by YouTube channel id. <b>1 credit.</b></p>
+          <table class="pure-table pure-table-horizontal">
+            <thead><tr><th>Parameter</th><th>Description</th></tr></thead>
+            <tbody>
+<tr><td><code>id</code></td><td>Required. Comma-separated channel ids (<code>UC&hellip;</code>), at most 20.</td></tr>
+<tr><td><code>columns</code></td><td>Optional. <code>description</code>.</td></tr>
+            </tbody>
+          </table>
+          <p>Returns an array in the order you asked. Unknown ids are left out. Removed channels are included.</p>
+<pre><code>[
+  {
+    "id": "UCxxxxxxxxxxxxxxxxxxxxxx",
+    "name": "Example channel",
+    "handle": "@examplechannel",
+    "joindate": "2012-03-01",
+    "subcount": 250000,
+    "totalviewcount": 98000000,
+    "videocount": 412,
+    "lastvideodate": "2020-10-07",
+    "deleted": true,
+    "deleteddate": "2020-11-02",
+    "deletedreason": "...",
+    "limited": false
+  }
+]</code></pre>
+
+          <h4 id="channel-videos">GET /channels/&lt;id&gt;/videos</h4>
+          <p>The videos we hold for one channel, newest first, 50 per page. <b>1 credit per page.</b></p>
+          <table class="pure-table pure-table-horizontal">
+            <thead><tr><th>Parameter</th><th>Description</th></tr></thead>
+            <tbody>
+<tr><td><code>page</code></td><td>Optional. Page number, starting at 1 (default 1).</td></tr>
+            </tbody>
+          </table>
+          <p>Returns an array of video objects (same fields as <code>/videos</code>, without the optional columns).
+          Keep requesting the next page until the array is empty. An unknown channel gives <code>404</code>.</p>
+<pre><code>curl -H "X-API-Key: YOUR_KEY" \
+  "https://altcensored.com/api/v1/channels/UCxxxxxxxxxxxxxxxxxxxxxx/videos?page=2"</code></pre>
+
+          <h4 id="availability">GET /availability/&lt;id&gt;</h4>
+          <p>Do we have this video, and where? <b>Free, no key.</b> Meant for finder tools that list alternative sources.
+          It is rate limited per IP address, so cache what you get.</p>
+<pre><code>curl "https://altcensored.com/api/v1/availability/yN4Uu0OlmTg"
+
+{
+  "id": "yN4Uu0OlmTg",
+  "watch": "https://altcensored.com/watch?v=yN4Uu0OlmTg",
+  "ac": { "available": true },
+  "ia": { "available": false, "reason": "dark" }
+}</code></pre>
+          <p>An unknown video gives <code>404</code>.</p>
+
+          <h4 id="video-fields">Video object</h4>
+          <table class="pure-table pure-table-horizontal">
+            <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+            <tbody>
+<tr><td><code>id</code></td><td>string</td><td>YouTube video id</td></tr>
+<tr><td><code>title</code></td><td>string</td><td>Video title</td></tr>
+<tr><td><code>uploaddate</code></td><td>date</td><td>Upload date on YouTube, <code>YYYY-MM-DD</code></td></tr>
+<tr><td><code>duration</code></td><td>integer</td><td>Length in seconds</td></tr>
+<tr><td><code>channelid</code></td><td>string</td><td>YouTube channel id</td></tr>
+<tr><td><code>channelname</code></td><td>string</td><td>Channel name</td></tr>
+<tr><td><code>deleted</code></td><td>boolean</td><td>The video was removed from YouTube</td></tr>
+<tr><td><code>deleteddate</code></td><td>date | null</td><td>When the removal was noticed</td></tr>
+<tr><td><code>limited</code></td><td>boolean</td><td>The video is in YouTube's Limited State</td></tr>
+<tr><td><code>ac</code></td><td>object</td><td><code>{"available": bool}</code>: a playable copy is on altCensored</td></tr>
+<tr><td><code>ia</code></td><td>object</td><td><code>{"available": bool, "reason": string}</code>: a copy is on record at the Internet Archive. <code>reason</code> is present only when <code>available</code> is false</td></tr>
+<tr><td><code>watch</code></td><td>string</td><td>Link to the watch page on altCensored</td></tr>
+<tr><td><code>description</code></td><td>string</td><td>Optional (<code>columns</code>)</td></tr>
+<tr><td><code>category</code></td><td>string</td><td>Optional (<code>columns</code>)</td></tr>
+<tr><td><code>viewcount</code></td><td>integer</td><td>Optional (<code>columns</code>). View count on YouTube</td></tr>
+<tr><td><code>tags</code></td><td>array of strings</td><td>Optional (<code>columns</code>)</td></tr>
+            </tbody>
+          </table>
+          <p><code>ia.reason</code> is one of <code>dark</code>, <code>restricted</code>, <code>loggedin</code>, <code>novideo</code>
+          or <code>unknown</code>.</p>
+          <p><b>Availability means "on record", not "serving right now".</b> It is not checked live. Use the <code>watch</code> link
+          to reach a copy. The API never returns file names or download links.</p>
+
+          <h4 id="channel-fields">Channel object</h4>
+          <table class="pure-table pure-table-horizontal">
+            <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+            <tbody>
+<tr><td><code>id</code></td><td>string</td><td>YouTube channel id</td></tr>
+<tr><td><code>name</code></td><td>string</td><td>Channel name</td></tr>
+<tr><td><code>handle</code></td><td>string | null</td><td>YouTube handle</td></tr>
+<tr><td><code>joindate</code></td><td>date | null</td><td>Date the channel was created</td></tr>
+<tr><td><code>subcount</code></td><td>integer | null</td><td>Subscribers on YouTube</td></tr>
+<tr><td><code>totalviewcount</code></td><td>integer | null</td><td>Total views on YouTube</td></tr>
+<tr><td><code>videocount</code></td><td>integer</td><td>Videos we serve for this channel, the same set as <code>/channels/&lt;id&gt;/videos</code></td></tr>
+<tr><td><code>lastvideodate</code></td><td>date | null</td><td>Date of the newest video</td></tr>
+<tr><td><code>deleted</code></td><td>boolean</td><td>The channel was removed from YouTube</td></tr>
+<tr><td><code>deleteddate</code></td><td>date | null</td><td>When the removal was noticed</td></tr>
+<tr><td><code>deletedreason</code></td><td>string | null</td><td>Reason given, if known</td></tr>
+<tr><td><code>limited</code></td><td>boolean</td><td>The channel has videos in Limited State</td></tr>
+<tr><td><code>description</code></td><td>string</td><td>Optional (<code>columns</code>)</td></tr>
+            </tbody>
+          </table>
+
+          <h4 id="errors">Errors</h4>
+          <p>Errors are JSON with a <code>message</code> field.</p>
+          <table class="pure-table pure-table-horizontal">
+            <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+            <tbody>
+<tr><td><code>400</code></td><td>Bad request: missing <code>id</code>, too many ids, unknown <code>columns</code> value or a bad <code>page</code></td></tr>
+<tr><td><code>401</code></td><td>Missing or invalid key, or the key's account has no verified email</td></tr>
+<tr><td><code>404</code></td><td>Unknown channel or video (single-item endpoints only)</td></tr>
+<tr><td><code>429</code></td><td>Monthly credits used up, or too many requests from your IP address</td></tr>
+<tr><td><code>503</code></td><td>The credit counter is temporarily unavailable. Retry later</td></tr>
+            </tbody>
+          </table>
+
+          <h4 id="scope">What the API does not do</h4>
+          <ul>
+            <li>No search and no bulk export. Look things up by id, or walk a channel page by page.</li>
+            <li>No video files, download links or storage paths.</li>
+            <li>No paid plans. The allowance is 1000 credits a month for everyone.</li>
+          </ul>
+          <p>Videos and channels that are hidden on the site are also absent from the API. Do not hammer the API, and cache responses.
+          Keys that are abused can be revoked.</p>
+
+          <p><a href="{{ url_for('about.index') }}"><b><u>&larr; About</u></b></a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

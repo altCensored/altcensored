@@ -18,6 +18,16 @@ def index():
 
     return render_template('about/about_index.html', channels=channels, archchancount=archivechannelcount)
 
+@bp.route('/accounts')
+def accounts():
+    return render_template('about/about_accounts.html')
+
+
+@bp.route('/api')
+def api():
+    return render_template('about/about_api.html')
+
+
 @bp.route('/example')
 def example():
     return render_template('video/video_overtest.html')

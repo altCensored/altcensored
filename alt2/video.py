@@ -14,7 +14,7 @@ from .pagination import Pagination
 from datetime import datetime, timezone
 from .util import (videos_newest, videos_popular, videos_latest, get_videocount, get_playnext,
                    videos_trending, get_ia_item, increment_video_counter, check_ac_object_exists,
-                   get_current_user)
+                   get_current_user, has_shown_video, shown_videos)
 from alt2 import csp, talisman
 from . import config
 from . import search as bm25
@@ -428,13 +428,13 @@ def _search_sections(q, video_order, offset, fuzzy):
         .limit(PER_PAGE).offset(offset).all(),
         channels=db_session.query(MvChannel).filter(tsc)
         .order_by(bm25.score('mv_channel'), MvChannel.id.desc()).all(),
-        searchplaylists=db_session.query(MvPlaylist).filter(MvPlaylist.public, tsp)
+        searchplaylists=db_session.query(MvPlaylist).filter(MvPlaylist.public, has_shown_video(MvPlaylist), tsp)
         .order_by(bm25.score('mv_playlist'), MvPlaylist.id.desc()).all(),
         altcen_users=db_session.query(MvAltcenUser).filter(MvAltcenUser.public, tsu)
         .order_by(bm25.score('mv_altcen_user'), MvAltcenUser.id.desc()).limit(PER_PAGE).offset(offset).all(),
         videocount=db_session.query(func.count(MvVideo.extractor_data)).filter(tsv).scalar(),
         channcount=db_session.query(func.count(MvChannel.extractor_data)).filter(tsc).scalar(),
-        searchplaylistcount=db_session.query(func.count(MvPlaylist.id)).filter(MvPlaylist.public, tsp).scalar(),
+        searchplaylistcount=db_session.query(func.count(MvPlaylist.id)).filter(MvPlaylist.public, has_shown_video(MvPlaylist), tsp).scalar(),
         usercount=db_session.query(func.count(MvAltcenUser.id)).filter(MvAltcenUser.public, tsu).scalar(),
     )
 
@@ -476,11 +476,7 @@ def _search_impl(rawsearch, video_order, order_label, page):
         channels = None
         playlist = Playlist.query.filter(Playlist.hashid == playlist_ident).scalar()
 
-    fv_ids = [p.featured_video_id for p in searchplaylists if p.featured_video_id]
-    featured_search_videos = {}
-    if fv_ids:
-        fvs = MvVideo.query.filter(MvVideo.extractor_data.in_(fv_ids)).all()
-        featured_search_videos = {fv.extractor_data: fv for fv in fvs}
+    shown = shown_videos(searchplaylists)
 
     if not videos and page != 1:
         abort(404)
@@ -490,7 +486,7 @@ def _search_impl(rawsearch, video_order, order_label, page):
                            searchplaylists=searchplaylists, altcen_users=altcen_users,
                            order=order_label, channels=channels, videocount=videocount,
                            watchlater=watchlater, playlist=playlist,
-                           featured_search_videos=featured_search_videos, similar=similar,
+                           shown=shown, similar=similar,
                            corrected=corrected, spell=spell)
 
 

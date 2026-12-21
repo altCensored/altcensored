@@ -40,8 +40,8 @@ def test_profile_page_and_view_counter(client, sql):
         == [(1,)]
 
 
-def test_profile_hides_playlists_without_featured_video(client):
-    assert "Alice list" not in client.get("/user/alice").get_data(as_text=True)
+def test_profile_lists_a_playlist_without_a_stored_thumbnail(client):
+    assert "Alice list" in client.get("/user/alice").get_data(as_text=True)
 
 
 def test_owner_sees_own_public_playlists(user_client):

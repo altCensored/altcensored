@@ -62,7 +62,7 @@
                         {% if user.public %}
                         {% set share_url = 'https://' ~ config['MYSERVER_NAME'] ~ '/user/' ~ (user.username | urlencode) %}
                         {# count what visitors see, so the owner's private playlists are not counted #}
-                        {% set count = playlists | selectattr('public') | selectattr('featured_video_id') | list | length %}
+                        {% set count = shown.values() | selectattr(0) | list | length %}
                         {% set share_title %}User {{ user.username|truncate(60,False,'')|pprint }}{% if count %}. {{ count }} Playlist{{ '' if count == 1 else 's' }}{% endif %} #FreeSpeech
 (Watch/Share #Censored videos: Together we show what they Hide){% endset %}
                         <div class="channel-share playlist-share">
@@ -163,7 +163,7 @@
             <div class="pure-u-1 pure-u-md-1-4">
                 <div class="h-box">
                     <a href="{{ url_for('playlist.item', playlist=playlist.hashid ) }}">
-                        {% set fv = featured_videos.get(playlist.featured_video_id) if playlist.featured_video_id else none %}
+                        {% set count, fv = shown[playlist.id] %}
                         {% if fv %}
                             <div class="thumbnail">
                             {% from "_helpers.html" import video_thumb %}
@@ -180,7 +180,7 @@
                       <p>{{ playlist.description | linkify | safe }}<p>
                     {% endif %}
                     <i class='ion-logo-youtube'  style="font-size: 20px"></i>
-                    <b>{{ playlist.video_count }}</b>
+                    <b>{{ count }}</b>
                     <b>&nbsp;|&nbsp;</b>
                     <i class='ion-md-eye'  style="font-size: 20px"></i>
                     <b>{{ playlist.view_counter }}</b>

@@ -620,17 +620,17 @@ input[type="search"]::-webkit-search-cancel-button {
   white-space: nowrap;
 }
 
-/* channel page: image on the left, details beside it, share buttons in one line under the
-   image. Phones: the line runs under the details too. From Pure's md breakpoint: details
-   beside both, and the last row takes the height of open sections, so they never push the
-   buttons down. */
+/* channel page: image on the left, share buttons under it, details beside both. The last
+   row takes the height of open sections, so they never push the buttons down.
+   Phones: buttons three to a row. */
 .channel-top {
   display: grid;
   grid-template-columns: 36% minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
   grid-template-areas:
     "title title"
     "image details"
-    "share share";
+    "share details";
   column-gap: 0.6em;
   align-items: start;
 }
@@ -656,11 +656,6 @@ img.deleted-x.title-x {
   margin-top: 0.4em;
 }
 
-/* a little more room under the playlist title */
-.playlist-share {
-  margin-top: 0.8em;
-}
-
 .channel-image {
   grid-area: image;
 }
@@ -675,8 +670,10 @@ img.deleted-x.title-x {
 
 .channel-share .shareon {
   display: grid;
-  grid-template-columns: repeat(6, 32px);
-  gap: 2px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  max-width: 126px;
+  margin: 0 auto;
 }
 
 .channel-share .shareon > * {
@@ -690,16 +687,30 @@ img.deleted-x.title-x {
   left: calc(50% - 10px);
 }
 
-/* the image column is as wide as the line of buttons (6 x 32px + 5 x 2px) */
+/* playlist page: one line at the left at every width, a little below the title */
+.playlist-share {
+  margin-top: 0.8em;
+}
+
+.playlist-share .shareon {
+  grid-template-columns: repeat(6, 32px);
+  gap: 2px;
+  max-width: none;
+  margin: 0;
+}
+
+/* from Pure's md breakpoint: buttons in one line. The image column is as wide as that
+   line (6 x 32px + 5 x 2px). */
 @media screen and (min-width: 48em) {
   .channel-top {
     grid-template-columns: 202px minmax(0, 20em);
-    grid-template-rows: auto auto 1fr;
-    grid-template-areas:
-      "title title"
-      "image details"
-      "share details";
     column-gap: 1.25em;
+  }
+
+  .channel-share .shareon {
+    grid-template-columns: repeat(6, 32px);
+    gap: 2px;
+    max-width: none;
   }
 }
 

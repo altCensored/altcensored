@@ -116,7 +116,7 @@
      data-title="{{ video['title'] | default('', true) | truncate(60, False, '') | pprint + '; Channel: ' + video['source_title']  | truncate(95, False, '')
      | pprint + '\n' }}">
   <a class="facebook" data-fb-app-id="225377455209362" data-hashtags="RemovedFromYouTube"></a>
-  <a class="twitter" data-hashtags="RemovedFromYouTube"
+  <a class="twitter" data-url=" " data-hashtags="RemovedFromYouTube"
      data-title="{{ '👉 ' + config['MYSERVER_URL'] + '/watch?v=' + video_id + '\n' + video['title'] | default('', true) | truncate(60, False, '') | pprint + '; Channel: ' + video['source_title'] | truncate(95, False, '') | pprint + '\n' }}"></a>
   <a class="telegram" data-title=" "></a>
   <a class="copy-url"></a>

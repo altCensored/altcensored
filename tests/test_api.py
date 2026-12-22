@@ -45,6 +45,14 @@ def fake_redis(monkeypatch):
     return r
 
 
+def _credits(r):
+    return [v for k, v in r.data.items() if k.startswith("apicred:")]
+
+
+def _reqs(r):
+    return {k.split(":")[1]: v for k, v in r.data.items() if k.startswith("apireq:")}
+
+
 def _user_id(sql, name):
     return sql("select id from altcen_user where username=:n", n=name)[0][0]
 
@@ -148,7 +156,7 @@ def test_429_at_quota_and_not_charged(client, key, app, fake_redis, monkeypatch)
     body = r.get_json()
     assert (body["cost"], body["used"], body["limit"], body["remaining"]) == (1, 2, 2, 0)
     assert body["reset_at"].endswith("Z")
-    assert list(fake_redis.data.values()) == [2]  # the refused call was given back
+    assert _credits(fake_redis) == [2]  # the refused call was given back
 
 
 def test_redis_down_is_503(client, key, monkeypatch):
@@ -254,7 +262,19 @@ def test_channel_videos_and_pages(client, key, fake_redis):
     # past the end: empty list, still a page (and charged)
     r2 = get(client, f"/api/v1/channels/{CHAN_A}/videos?page=2", key)
     assert r2.status_code == 200 and r2.get_json() == []
-    assert list(fake_redis.data.values()) == [2]
+    assert _credits(fake_redis) == [2]
+
+
+def test_keyed_calls_are_counted_only_when_charged(client, key, app, fake_redis, monkeypatch):
+    monkeypatch.setitem(app.config, "API_MONTHLY_CREDITS", 3)
+    assert get(client, "/api/v1/videos?id=vid_ia_00002", key).status_code == 200
+    assert get(client, "/api/v1/channels?id=" + CHAN_A, key).status_code == 200
+    assert get(client, f"/api/v1/channels/{CHAN_A}/videos", key).status_code == 200
+    assert _reqs(fake_redis) == {"videos": 1, "channels": 1, "channel_videos": 1}
+    assert get(client, "/api/v1/videos?id=vid_ia_00002", key).status_code == 429  # refused: not counted
+    assert get(client, "/api/v1/videos", key).status_code == 400  # bad request: not counted
+    assert _reqs(fake_redis) == {"videos": 1, "channels": 1, "channel_videos": 1}
+    assert _credits(fake_redis) == [3]
 
 
 def test_channel_videos_unknown_channel_404(client, key, fake_redis):

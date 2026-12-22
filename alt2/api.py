@@ -240,6 +240,7 @@ def videos():
         return err
     if err := _charge(1):
         return err
+    _count_request('videos')
     rows = {v.extractor_data: v for v in db_session.execute(
         select(MvVideo).filter(MvVideo.extractor_data.in_(ids))).scalars()}
     return jsonify([_video_json(rows[i], cols) for i in ids if i in rows])
@@ -256,6 +257,7 @@ def channels():
         return err
     if err := _charge(1):
         return err
+    _count_request('channels')
     rows = {c.extractor_data: c for c in db_session.execute(
         select(MvChannel).filter(MvChannel.extractor_data.in_(ids))).scalars()}
     # videocount is what /channels/<id>/videos serves; mv_channel.video_count is YouTube's own count
@@ -279,26 +281,27 @@ def channel_videos(channel_id):
         return _error(404, 'Unknown channel')
     if err := _charge(1):
         return err
+    _count_request('channel_videos')
     videos = util.channeli_videos_newest(channel.extractor_data, CHANNEL_VIDEOS_PER_PAGE,
                                          (page - 1) * CHANNEL_VIDEOS_PER_PAGE)
     return jsonify([_video_json(v) for v in videos])
 
 
-def _count_availability():
+def _count_request(endpoint):
     """Daily call counter read by the ops timer board (key name is a contract). Never fails the request."""
-    key = f'apireq:availability:{datetime.now(timezone.utc):%Y%m%d}'
+    key = f'apireq:{endpoint}:{datetime.now(timezone.utc):%Y%m%d}'
     try:
         r = _redis()
         if r.incr(key) == 1:
             r.expire(key, 40 * 86400)
     except Exception:
-        logger.exception('availability request counter failed')
+        logger.exception('%s request counter failed', endpoint)
 
 
 @bp.route('/availability/<video_id>')
 def video_availability(video_id):
     """No key and no credits: lets finder tools ask whether we hold a video."""
-    _count_availability()
+    _count_request('availability')
     video = db_session.execute(select(MvVideo).filter(MvVideo.extractor_data == video_id)).scalar()
     if video is None:
         return _error(404, 'Unknown video')

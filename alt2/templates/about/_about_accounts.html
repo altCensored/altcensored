@@ -1,55 +1,45 @@
+          <p>{% trans %}An account is optional. Everything on the site can be watched without one. An account keeps your lists between visits and gives you an API key.{% endtrans %}</p>
 
-          <p>An account is optional. Everything on the site can be watched without one. An account keeps your
-          lists between visits and gives you an API key.</p>
-
-          <h4>What you get</h4>
+          <h4>{% trans %}What you get{% endtrans %}</h4>
           <ul>
-            <li><b>Watch history</b>: videos you have watched, on <a href="{{ url_for('user.history') }}"><u>your history page</u></a>.</li>
-            <li><b>Watch later</b>: a list you add videos to, on <a href="{{ url_for('user.watchlater') }}"><u>your watch-later page</u></a>.</li>
-            <li><b>Playlists</b>: public or private lists of videos. Public playlists are listed on the site.</li>
-            <li><b>A profile page</b> at <code>/user/&lt;username&gt;</code>, with a short bio and a featured playlist. You decide whether it is visible.</li>
-            <li><b>Saved preferences</b>, such as theme and language, on any device you log in from.</li>
-            <li><b>An API key</b> for the <a href="#api"><u>JSON API</u></a>.</li>
+            <li>{% trans url=url_for('user.history') %}<b>Watch history</b>: videos you have watched, on <a href="{{ url }}"><u>your history page</u></a>.{% endtrans %}</li>
+            <li>{% trans url=url_for('user.watchlater') %}<b>Watch later</b>: a list you add videos to, on <a href="{{ url }}"><u>your watch-later page</u></a>.{% endtrans %}</li>
+            <li>{% trans %}<b>Playlists</b>: public or private lists of videos. Public playlists are listed on the site.{% endtrans %}</li>
+            <li>{% trans %}<b>A profile page</b> at <code>/user/&lt;username&gt;</code>, with a short bio and a featured playlist. You decide whether it is visible.{% endtrans %}</li>
+            <li>{% trans %}<b>Saved preferences</b>, such as theme and language, on any device you log in from.{% endtrans %}</li>
+            <li>{% trans %}<b>An API key</b> for the <a href="#api"><u>JSON API</u></a>.{% endtrans %}</li>
           </ul>
 
-          <h4>Registering</h4>
+          <h4>{{ gettext('Register') }}</h4>
           <ol>
-            <li>Open <a href="{{ url_for('auth.register') }}"><u>Register</u></a> and choose a username, an email address and a password.
-            Usernames and email addresses are unique.</li>
-            <li>Complete the captcha and submit. A confirmation email is sent to the address you gave.</li>
-            <li>Click the link in that email. Until you do, your email address is unverified. Check your spam folder if it does not arrive.</li>
+            <li>{% trans url=url_for('auth.register') %}Open <a href="{{ url }}"><u>Register</u></a> and choose a username, an email address and a password. Usernames and email addresses are unique.{% endtrans %}</li>
+            <li>{% trans %}Complete the captcha and submit. A confirmation email is sent to the address you gave.{% endtrans %}</li>
+            <li>{% trans %}Click the link in that email. Until you do, your email address is unverified. Check your spam folder if it does not arrive.{% endtrans %}</li>
           </ol>
-          <p>You can also log in with a Google or GitHub account. The site only asks for your email address from them.</p>
+          <p>{% trans %}You can also log in with a Google or GitHub account. The site only asks for your email address from them.{% endtrans %}</p>
 
-          <h4>Logging in and password reset</h4>
-          <p>Log in with your email address or your username. Tick <i>Remember me</i> to stay logged in.
-          If you forget your password, use <a href="{{ url_for('auth.reset_password_request') }}"><u>Request Password Reset</u></a>.
-          A reset link is sent to your email address.</p>
+          <h4>{% trans %}Logging in and password reset{% endtrans %}</h4>
+          <p>{% trans remember=gettext('Remember Me'), url=url_for('auth.reset_password_request'), reset=gettext('Request Password Reset') %}Log in with your email address or your username. Tick <i>{{ remember }}</i> to stay logged in. If you forget your password, use <a href="{{ url }}"><u>{{ reset }}</u></a>. A reset link is sent to your email address.{% endtrans %}</p>
 
-          <h4>Account settings</h4>
-          <p>Open <b>Settings &rarr; User</b> (<a href="{{ url_for('settings.update_user') }}"><u>/settings/update_user</u></a>) to change:</p>
+          <h4>{% trans %}Account settings{% endtrans %}</h4>
+          <p>{% trans settings=gettext('Settings'), user=gettext('User'), url=url_for('settings.update_user') %}Open <b>{{ settings }} &rarr; {{ user }}</b> (<a href="{{ url }}"><u>/settings/update_user</u></a>) to change:{% endtrans %}</p>
           <ul>
-            <li><b>Email</b> (max 45 characters). If you change it, the new address is unverified until you click the link in a new confirmation email.</li>
-            <li><b>Username</b> (max 18 characters), your public display name.</li>
-            <li><b>Description</b> (max 50 characters), the bio on your profile.</li>
-            <li><b>User Public</b>: whether other visitors can see your profile page.</li>
-            <li><b>Email Subscribed</b>: whether you receive the site newsletter.</li>
-            <li><b>Featured Playlist</b>: the playlist shown at the top of your profile. It must be public and contain at least one video.</li>
+            <li><b>{{ gettext('Email') }}</b> {% trans %}(max 45 characters). If you change it, the new address is unverified until you click the link in a new confirmation email.{% endtrans %}</li>
+            <li><b>{{ gettext('Username') }}</b> {% trans %}(max 18 characters), your public display name.{% endtrans %}</li>
+            <li><b>{{ gettext('Description') }}</b> {% trans %}(max 50 characters), the bio on your profile.{% endtrans %}</li>
+            <li><b>{{ gettext('User Public') }}</b>: {% trans %}whether other visitors can see your profile page.{% endtrans %}</li>
+            <li><b>{{ gettext('Email Subscribed') }}</b>: {% trans %}whether you receive the site newsletter.{% endtrans %}</li>
+            <li><b>{{ gettext('Featured Playlist') }}</b>: {% trans %}the playlist shown at the top of your profile. It must be public and contain at least one video.{% endtrans %}</li>
           </ul>
-          <p>Site-wide preferences (theme, language) are under <a href="{{ url_for('settings.update_site') }}"><u>Settings &rarr; Site</u></a>.</p>
+          <p>{% trans settings=gettext('Settings'), site=gettext('Site'), url=url_for('settings.update_site') %}Site-wide preferences (theme, language) are under <a href="{{ url }}"><u>{{ settings }} &rarr; {{ site }}</u></a>.{% endtrans %}</p>
 
-          <h4>API key</h4>
-          <p>The API key section is at the bottom of the User settings page. It needs a verified email address.
-          Create the key there, copy it when it is shown (it is shown only once) and regenerate it if you lose it or
-          it leaks: the old key stops working at once. The same section shows how many of your monthly credits you have used.
-          See the <a href="#api"><u>API documentation</u></a>.</p>
+          <h4>{% trans %}API key{% endtrans %}</h4>
+          <p>{% trans %}The API key section is at the bottom of the User settings page. It needs a verified email address. Create the key there, copy it when it is shown (it is shown only once) and regenerate it if you lose it or it leaks: the old key stops working at once. The same section shows how many of your monthly credits you have used. See the <a href="#api"><u>API documentation</u></a>.{% endtrans %}</p>
 
-          <h4>Your data</h4>
+          <h4>{% trans %}Your data{% endtrans %}</h4>
           <ul>
-            <li>To empty your watch history, use <a href="{{ url_for('user.clear_history') }}"><u>Clear watch history</u></a>.
-            You can also remove single videos from the history page.</li>
-            <li>Playlists can be edited or deleted from their own pages.</li>
-            <li>To delete your account, use <a href="{{ url_for('auth.delete') }}"><u>Delete my account</u></a>. It asks for confirmation.
-            Your account and your playlists are removed and you are logged out. This cannot be undone.</li>
+            <li>{% trans url=url_for('user.clear_history') %}To empty your watch history, use <a href="{{ url }}"><u>Clear watch history</u></a>. You can also remove single videos from the history page.{% endtrans %}</li>
+            <li>{% trans %}Playlists can be edited or deleted from their own pages.{% endtrans %}</li>
+            <li>{% trans url=url_for('auth.delete') %}To delete your account, use <a href="{{ url }}"><u>Delete my account</u></a>. It asks for confirmation. Your account and your playlists are removed and you are logged out. This cannot be undone.{% endtrans %}</li>
           </ul>
-          <p>What is stored about an account is listed in the Privacy Policy section above.</p>
+          <p>{% trans %}What is stored about an account is listed in the Privacy Policy section above.{% endtrans %}</p>

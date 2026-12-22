@@ -1,0 +1,19 @@
+<p>{% trans %}Your YouTube (YT) channel and videos have been archived by altCensored.com (altCen). The channel and video meta-data is stored at altCen, the videos (with torrents) are archived at the Internet Archive (archive.org/IA).{% endtrans %}</p>
+<p>{% trans %}Anyone can now download your entire channel or use embeds (similar to YT) to play your videos on any website.{% endtrans %}</p>
+<p>{% trans %}Use the search bar at the top of every altCen page to locate channels and videos. Text and YT channel or video ids can be searched for.{% endtrans %}</p>
+<h4>{% trans %}Downloading Videos{% endtrans %}</h4>
+<p>{% trans %}Channel RSS feeds contain torrent links, allowing an RSS feed capable torrent client (e.g. qbittorrent) to both browse and download items. The feed is linked from the RSS icon (under channel name) on every channel page. For example:{% endtrans %}<br>
+<a href="https://www.altcensored.com/channel/UCDEFA_8ZyngmQXUvw7MwI9w/feed" target="_blank">https://www.altcensored.com/channel/UCDEFA_8ZyngmQXUvw7MwI9w/feed</a></p>
+<h4>{% trans %}Viewing and Embedding Videos{% endtrans %}</h4>
+<p>{% trans %}Videos can be viewed or embedded from altCen, IA or YT using the following syntax (more info on IA embed:{% endtrans %} <a href="https://archive.org/help/video.php" target="_blank">https://archive.org/help/video.php</a>):</p>
+<p>
+<a href="https://altcensored.com/watch?v=yN4Uu0OlmTg" target="_blank">https://altcensored.com/watch?v=yN4Uu0OlmTg</a><br>
+<a href="https://www.youtube.com/watch?v=yN4Uu0OlmTg" target="_blank">https://www.youtube.com/watch?v=yN4Uu0OlmTg</a><br>
+<a href="https://archive.org/details/youtube-yN4Uu0OlmTg" target="_blank">https://archive.org/details/youtube-yN4Uu0OlmTg</a><br>
+<a href="https://www.altcensored.com/embed/yN4Uu0OlmTg" target="_blank">https://www.altcensored.com/embed/yN4Uu0OlmTg</a><br>
+<a href="https://www.youtube.com/embed/yN4Uu0OlmTg" target="_blank">https://www.youtube.com/embed/yN4Uu0OlmTg</a><br>
+<a href="https://archive.org/embed/youtube-yN4Uu0OlmTg" target="_blank">https://archive.org/embed/youtube-yN4Uu0OlmTg</a>
+</p>
+<p>{% trans %}The string at the end of the embed (yN4Uu0OlmTg) is the unique YT videoID (<a href="https://developers.google.com/youtube/v3/docs/videos" target="_blank">https://developers.google.com/youtube/v3/docs/videos</a>), and is included in the channel RSS feed.{% endtrans %}</p>
+<p>{% trans %}Please consider promoting, supporting, and contributing to non-profit, open sourced altCensored.com: "together we show what they hide".{% endtrans %}</p>
+<p><a href="{{ url_for('static', filename='altCensored_Creator_Guide.pdf') }}" target="_blank"><b><u>PDF</u></b></a></p>

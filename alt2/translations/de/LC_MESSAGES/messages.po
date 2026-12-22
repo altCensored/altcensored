@@ -1137,6 +1137,314 @@ msgstr "Ja"
 msgid "No"
 msgstr "Nein"
 
+#: alt2/templates/about/_about_accounts.html:1
+msgid ""
+"An account is optional. Everything on the site can be watched without "
+"one. An account keeps your lists between visits and gives you an API key."
+msgstr ""
+"Ein Konto ist optional. Alles auf der Website kann ohne Konto angesehen "
+"werden. Ein Konto speichert Ihre Listen zwischen Besuchen und gibt Ihnen "
+"einen API-Schlüssel."
+
+#: alt2/templates/about/_about_accounts.html:3
+msgid "What you get"
+msgstr "Das bekommen Sie"
+
+#: alt2/templates/about/_about_accounts.html:5
+#, python-format
+msgid ""
+"<b>Watch history</b>: videos you have watched, on <a "
+"href=\"%(url)s\"><u>your history page</u></a>."
+msgstr ""
+"<b>Wiedergabeverlauf</b>: Videos, die Sie angesehen haben, auf <a "
+"href=\"%(url)s\"><u>Ihrer Verlaufsseite</u></a>."
+
+#: alt2/templates/about/_about_accounts.html:6
+#, python-format
+msgid ""
+"<b>Watch later</b>: a list you add videos to, on <a "
+"href=\"%(url)s\"><u>your watch-later page</u></a>."
+msgstr ""
+"<b>Später ansehen</b>: eine Liste, zu der Sie Videos hinzufügen, auf <a "
+"href=\"%(url)s\"><u>Ihrer Seite „Später ansehen“</u></a>."
+
+#: alt2/templates/about/_about_accounts.html:7
+msgid ""
+"<b>Playlists</b>: public or private lists of videos. Public playlists are"
+" listed on the site."
+msgstr ""
+"<b>Playlists</b>: öffentliche oder private Videolisten. Öffentliche "
+"Playlists werden auf der Website aufgeführt."
+
+#: alt2/templates/about/_about_accounts.html:8
+msgid ""
+"<b>A profile page</b> at <code>/user/&lt;username&gt;</code>, with a "
+"short bio and a featured playlist. You decide whether it is visible."
+msgstr ""
+"<b>Eine Profilseite</b> unter <code>/user/&lt;username&gt;</code> mit "
+"einer kurzen Beschreibung und einer hervorgehobenen Playlist. Sie "
+"entscheiden, ob sie sichtbar ist."
+
+#: alt2/templates/about/_about_accounts.html:9
+msgid ""
+"<b>Saved preferences</b>, such as theme and language, on any device you "
+"log in from."
+msgstr ""
+"<b>Gespeicherte Einstellungen</b>, etwa Design und Sprache, auf jedem "
+"Gerät, auf dem Sie sich anmelden."
+
+#: alt2/templates/about/_about_accounts.html:10
+msgid "<b>An API key</b> for the <a href=\"#api\"><u>JSON API</u></a>."
+msgstr "<b>Ein API-Schlüssel</b> für die <a href=\"#api\"><u>JSON-API</u></a>."
+
+#: alt2/templates/about/_about_accounts.html:15
+#, python-format
+msgid ""
+"Open <a href=\"%(url)s\"><u>Register</u></a> and choose a username, an "
+"email address and a password. Usernames and email addresses are unique."
+msgstr ""
+"Öffnen Sie <a href=\"%(url)s\"><u>Registrieren</u></a> und wählen Sie "
+"einen Benutzernamen, eine E-Mail-Adresse und ein Passwort. Benutzernamen "
+"und E-Mail-Adressen sind eindeutig."
+
+#: alt2/templates/about/_about_accounts.html:16
+msgid ""
+"Complete the captcha and submit. A confirmation email is sent to the "
+"address you gave."
+msgstr ""
+"Lösen Sie das Captcha und senden Sie das Formular ab. An die angegebene "
+"Adresse wird eine Bestätigungs-E-Mail gesendet."
+
+#: alt2/templates/about/_about_accounts.html:17
+msgid ""
+"Click the link in that email. Until you do, your email address is "
+"unverified. Check your spam folder if it does not arrive."
+msgstr ""
+"Klicken Sie auf den Link in dieser E-Mail. Bis dahin ist Ihre E-Mail-"
+"Adresse nicht bestätigt. Prüfen Sie Ihren Spam-Ordner, falls sie nicht "
+"ankommt."
+
+#: alt2/templates/about/_about_accounts.html:19
+msgid ""
+"You can also log in with a Google or GitHub account. The site only asks "
+"for your email address from them."
+msgstr ""
+"Sie können sich auch mit einem Google- oder GitHub-Konto anmelden. Die "
+"Website fragt dort nur nach Ihrer E-Mail-Adresse."
+
+#: alt2/templates/about/_about_accounts.html:21
+msgid "Logging in and password reset"
+msgstr "Anmelden und Passwort zurücksetzen"
+
+#: alt2/templates/about/_about_accounts.html:22
+#, python-format
+msgid ""
+"Log in with your email address or your username. Tick <i>%(remember)s</i>"
+" to stay logged in. If you forget your password, use <a "
+"href=\"%(url)s\"><u>%(reset)s</u></a>. A reset link is sent to your email"
+" address."
+msgstr ""
+"Melden Sie sich mit Ihrer E-Mail-Adresse oder Ihrem Benutzernamen an. "
+"Setzen Sie einen Haken bei <i>%(remember)s</i>, um angemeldet zu bleiben."
+" Wenn Sie Ihr Passwort vergessen haben, verwenden Sie <a "
+"href=\"%(url)s\"><u>%(reset)s</u></a>. Ein Link zum Zurücksetzen wird an "
+"Ihre E-Mail-Adresse gesendet."
+
+#: alt2/templates/about/_about_accounts.html:24
+msgid "Account settings"
+msgstr "Kontoeinstellungen"
+
+#: alt2/templates/about/_about_accounts.html:25
+#, python-format
+msgid ""
+"Open <b>%(settings)s &rarr; %(user)s</b> (<a "
+"href=\"%(url)s\"><u>/settings/update_user</u></a>) to change:"
+msgstr ""
+"Öffnen Sie <b>%(settings)s &rarr; %(user)s</b> (<a "
+"href=\"%(url)s\"><u>/settings/update_user</u></a>), um Folgendes zu "
+"ändern:"
+
+#: alt2/templates/about/_about_accounts.html:27
+msgid ""
+"(max 45 characters). If you change it, the new address is unverified "
+"until you click the link in a new confirmation email."
+msgstr ""
+"(max. 45 Zeichen). Wenn Sie sie ändern, bleibt die neue Adresse "
+"unbestätigt, bis Sie den Link in einer neuen Bestätigungs-E-Mail "
+"anklicken."
+
+#: alt2/templates/about/_about_accounts.html:28
+msgid "(max 18 characters), your public display name."
+msgstr "(max. 18 Zeichen), Ihr öffentlicher Anzeigename."
+
+#: alt2/templates/about/_about_accounts.html:29
+msgid "(max 50 characters), the bio on your profile."
+msgstr "(max. 50 Zeichen), die Kurzbeschreibung in Ihrem Profil."
+
+#: alt2/templates/about/_about_accounts.html:30
+msgid "whether other visitors can see your profile page."
+msgstr "ob andere Besucher Ihre Profilseite sehen können."
+
+#: alt2/templates/about/_about_accounts.html:31
+msgid "whether you receive the site newsletter."
+msgstr "ob Sie den Newsletter der Website erhalten."
+
+#: alt2/templates/about/_about_accounts.html:32
+msgid ""
+"the playlist shown at the top of your profile. It must be public and "
+"contain at least one video."
+msgstr ""
+"die Playlist, die oben in Ihrem Profil angezeigt wird. Sie muss "
+"öffentlich sein und mindestens ein Video enthalten."
+
+#: alt2/templates/about/_about_accounts.html:34
+#, python-format
+msgid ""
+"Site-wide preferences (theme, language) are under <a "
+"href=\"%(url)s\"><u>%(settings)s &rarr; %(site)s</u></a>."
+msgstr ""
+"Websiteweite Einstellungen (Design, Sprache) finden Sie unter <a "
+"href=\"%(url)s\"><u>%(settings)s &rarr; %(site)s</u></a>."
+
+#: alt2/templates/about/_about_accounts.html:36
+msgid "API key"
+msgstr "API-Schlüssel"
+
+#: alt2/templates/about/_about_accounts.html:37
+msgid ""
+"The API key section is at the bottom of the User settings page. It needs "
+"a verified email address. Create the key there, copy it when it is shown "
+"(it is shown only once) and regenerate it if you lose it or it leaks: the"
+" old key stops working at once. The same section shows how many of your "
+"monthly credits you have used. See the <a href=\"#api\"><u>API "
+"documentation</u></a>."
+msgstr ""
+"Der Bereich „API-Schlüssel“ befindet sich unten auf der Seite mit den "
+"Benutzereinstellungen. Er erfordert eine bestätigte E-Mail-Adresse. "
+"Erstellen Sie dort den Schlüssel, kopieren Sie ihn, wenn er angezeigt "
+"wird (er wird nur einmal angezeigt), und erzeugen Sie ihn neu, wenn Sie "
+"ihn verlieren oder er bekannt wird: Der alte Schlüssel funktioniert dann "
+"sofort nicht mehr. Derselbe Bereich zeigt, wie viele Ihrer monatlichen "
+"Credits Sie verbraucht haben. Siehe die <a href=\"#api\"><u>API-"
+"Dokumentation</u></a>."
+
+#: alt2/templates/about/_about_accounts.html:39
+msgid "Your data"
+msgstr "Ihre Daten"
+
+#: alt2/templates/about/_about_accounts.html:41
+#, python-format
+msgid ""
+"To empty your watch history, use <a href=\"%(url)s\"><u>Clear watch "
+"history</u></a>. You can also remove single videos from the history page."
+msgstr ""
+"Um Ihren Wiedergabeverlauf zu leeren, verwenden Sie <a "
+"href=\"%(url)s\"><u>Verlauf löschen</u></a>. Einzelne Videos können Sie "
+"auch auf der Verlaufsseite entfernen."
+
+#: alt2/templates/about/_about_accounts.html:42
+msgid "Playlists can be edited or deleted from their own pages."
+msgstr "Playlists können auf ihren eigenen Seiten bearbeitet oder gelöscht werden."
+
+#: alt2/templates/about/_about_accounts.html:43
+#, python-format
+msgid ""
+"To delete your account, use <a href=\"%(url)s\"><u>Delete my "
+"account</u></a>. It asks for confirmation. Your account and your "
+"playlists are removed and you are logged out. This cannot be undone."
+msgstr ""
+"Um Ihr Konto zu löschen, verwenden Sie <a href=\"%(url)s\"><u>Mein Konto "
+"löschen</u></a>. Es wird eine Bestätigung verlangt. Ihr Konto und Ihre "
+"Playlists werden entfernt und Sie werden abgemeldet. Das kann nicht "
+"rückgängig gemacht werden."
+
+#: alt2/templates/about/_about_accounts.html:45
+msgid ""
+"What is stored about an account is listed in the Privacy Policy section "
+"above."
+msgstr ""
+"Was zu einem Konto gespeichert wird, steht im Abschnitt "
+"Datenschutzerklärung oben."
+
+#: alt2/templates/about/_about_creator_guide.html:1
+msgid ""
+"Your YouTube (YT) channel and videos have been archived by "
+"altCensored.com (altCen). The channel and video meta-data is stored at "
+"altCen, the videos (with torrents) are archived at the Internet Archive "
+"(archive.org/IA)."
+msgstr ""
+"Ihr YouTube-Kanal (YT) und Ihre Videos wurden von altCensored.com "
+"(altCen) archiviert. Die Kanal- und Video-Metadaten werden bei altCen "
+"gespeichert, die Videos (mit Torrents) sind beim Internet Archive "
+"(archive.org/IA) archiviert."
+
+#: alt2/templates/about/_about_creator_guide.html:2
+msgid ""
+"Anyone can now download your entire channel or use embeds (similar to YT)"
+" to play your videos on any website."
+msgstr ""
+"Jeder kann jetzt Ihren gesamten Kanal herunterladen oder Embeds (ähnlich "
+"wie bei YT) verwenden, um Ihre Videos auf jeder Website abzuspielen."
+
+#: alt2/templates/about/_about_creator_guide.html:3
+msgid ""
+"Use the search bar at the top of every altCen page to locate channels and"
+" videos. Text and YT channel or video ids can be searched for."
+msgstr ""
+"Verwenden Sie die Suchleiste oben auf jeder altCen-Seite, um Kanäle und "
+"Videos zu finden. Gesucht werden kann nach Text sowie nach YT-Kanal- oder"
+" Video-IDs."
+
+#: alt2/templates/about/_about_creator_guide.html:4
+msgid "Downloading Videos"
+msgstr "Videos herunterladen"
+
+#: alt2/templates/about/_about_creator_guide.html:5
+msgid ""
+"Channel RSS feeds contain torrent links, allowing an RSS feed capable "
+"torrent client (e.g. qbittorrent) to both browse and download items. The "
+"feed is linked from the RSS icon (under channel name) on every channel "
+"page. For example:"
+msgstr ""
+"Kanal-RSS-Feeds enthalten Torrent-Links, sodass ein RSS-fähiger Torrent-"
+"Client (z. B. qbittorrent) Einträge sowohl durchsuchen als auch "
+"herunterladen kann. Der Feed ist auf jeder Kanalseite über das RSS-Symbol"
+" (unter dem Kanalnamen) verlinkt. Zum Beispiel:"
+
+#: alt2/templates/about/_about_creator_guide.html:7
+msgid "Viewing and Embedding Videos"
+msgstr "Videos ansehen und einbetten"
+
+#: alt2/templates/about/_about_creator_guide.html:8
+msgid ""
+"Videos can be viewed or embedded from altCen, IA or YT using the "
+"following syntax (more info on IA embed:"
+msgstr ""
+"Videos können von altCen, IA oder YT mit der folgenden Syntax angesehen "
+"oder eingebettet werden (mehr Informationen zum IA-Embed:"
+
+#: alt2/templates/about/_about_creator_guide.html:17
+msgid ""
+"The string at the end of the embed (yN4Uu0OlmTg) is the unique YT videoID"
+" (<a href=\"https://developers.google.com/youtube/v3/docs/videos\" "
+"target=\"_blank\">https://developers.google.com/youtube/v3/docs/videos</a>),"
+" and is included in the channel RSS feed."
+msgstr ""
+"Die Zeichenfolge am Ende des Embeds (yN4Uu0OlmTg) ist die eindeutige YT-"
+"Video-ID (<a "
+"href=\"https://developers.google.com/youtube/v3/docs/videos\" "
+"target=\"_blank\">https://developers.google.com/youtube/v3/docs/videos</a>)"
+" und im RSS-Feed des Kanals enthalten."
+
+#: alt2/templates/about/_about_creator_guide.html:18
+msgid ""
+"Please consider promoting, supporting, and contributing to non-profit, "
+"open sourced altCensored.com: \"together we show what they hide\"."
+msgstr ""
+"Bitte erwägen Sie, das gemeinnützige Open-Source-Projekt altCensored.com "
+"zu bewerben, zu unterstützen und dazu beizutragen: „together we show what"
+" they hide“."
+
 #~ msgid "Bandwidth Unlimited"
 #~ msgstr "Unbegrenzte Bandbreite"
 

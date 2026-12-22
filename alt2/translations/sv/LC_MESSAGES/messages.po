@@ -1084,6 +1084,298 @@ msgstr "Ja"
 msgid "No"
 msgstr "Nej"
 
+#: alt2/templates/about/_about_accounts.html:1
+msgid ""
+"An account is optional. Everything on the site can be watched without "
+"one. An account keeps your lists between visits and gives you an API key."
+msgstr ""
+"Ett konto är valfritt. Allt på webbplatsen går att titta på utan konto. "
+"Ett konto sparar dina listor mellan besöken och ger dig en API-nyckel."
+
+#: alt2/templates/about/_about_accounts.html:3
+msgid "What you get"
+msgstr "Det här får du"
+
+#: alt2/templates/about/_about_accounts.html:5
+#, python-format
+msgid ""
+"<b>Watch history</b>: videos you have watched, on <a "
+"href=\"%(url)s\"><u>your history page</u></a>."
+msgstr ""
+"<b>Tittarhistorik</b>: videor du har tittat på, på <a "
+"href=\"%(url)s\"><u>din historiksida</u></a>."
+
+#: alt2/templates/about/_about_accounts.html:6
+#, python-format
+msgid ""
+"<b>Watch later</b>: a list you add videos to, on <a "
+"href=\"%(url)s\"><u>your watch-later page</u></a>."
+msgstr ""
+"<b>Titta senare</b>: en lista du lägger videor i, på <a "
+"href=\"%(url)s\"><u>din sida Titta senare</u></a>."
+
+#: alt2/templates/about/_about_accounts.html:7
+msgid ""
+"<b>Playlists</b>: public or private lists of videos. Public playlists are"
+" listed on the site."
+msgstr ""
+"<b>Spellistor</b>: offentliga eller privata videolistor. Offentliga "
+"spellistor visas på webbplatsen."
+
+#: alt2/templates/about/_about_accounts.html:8
+msgid ""
+"<b>A profile page</b> at <code>/user/&lt;username&gt;</code>, with a "
+"short bio and a featured playlist. You decide whether it is visible."
+msgstr ""
+"<b>En profilsida</b> på <code>/user/&lt;username&gt;</code>, med en kort "
+"beskrivning och en utvald spellista. Du bestämmer om den är synlig."
+
+#: alt2/templates/about/_about_accounts.html:9
+msgid ""
+"<b>Saved preferences</b>, such as theme and language, on any device you "
+"log in from."
+msgstr ""
+"<b>Sparade inställningar</b>, till exempel tema och språk, på alla "
+"enheter du loggar in från."
+
+#: alt2/templates/about/_about_accounts.html:10
+msgid "<b>An API key</b> for the <a href=\"#api\"><u>JSON API</u></a>."
+msgstr "<b>En API-nyckel</b> för <a href=\"#api\"><u>JSON-API:et</u></a>."
+
+#: alt2/templates/about/_about_accounts.html:15
+#, python-format
+msgid ""
+"Open <a href=\"%(url)s\"><u>Register</u></a> and choose a username, an "
+"email address and a password. Usernames and email addresses are unique."
+msgstr ""
+"Öppna <a href=\"%(url)s\"><u>Registrera</u></a> och välj ett "
+"användarnamn, en e-postadress och ett lösenord. Användarnamn och "
+"e-postadresser är unika."
+
+#: alt2/templates/about/_about_accounts.html:16
+msgid ""
+"Complete the captcha and submit. A confirmation email is sent to the "
+"address you gave."
+msgstr ""
+"Klara captchan och skicka in. Ett bekräftelsemejl skickas till adressen "
+"du angav."
+
+#: alt2/templates/about/_about_accounts.html:17
+msgid ""
+"Click the link in that email. Until you do, your email address is "
+"unverified. Check your spam folder if it does not arrive."
+msgstr ""
+"Klicka på länken i mejlet. Tills du gör det är din e-postadress "
+"overifierad. Kolla skräppostmappen om det inte kommer fram."
+
+#: alt2/templates/about/_about_accounts.html:19
+msgid ""
+"You can also log in with a Google or GitHub account. The site only asks "
+"for your email address from them."
+msgstr ""
+"Du kan också logga in med ett Google- eller GitHub-konto. Webbplatsen ber"
+" bara dem om din e-postadress."
+
+#: alt2/templates/about/_about_accounts.html:21
+msgid "Logging in and password reset"
+msgstr "Logga in och återställ lösenord"
+
+#: alt2/templates/about/_about_accounts.html:22
+#, python-format
+msgid ""
+"Log in with your email address or your username. Tick <i>%(remember)s</i>"
+" to stay logged in. If you forget your password, use <a "
+"href=\"%(url)s\"><u>%(reset)s</u></a>. A reset link is sent to your email"
+" address."
+msgstr ""
+"Logga in med din e-postadress eller ditt användarnamn. Bocka i "
+"<i>%(remember)s</i> för att förbli inloggad. Om du glömmer lösenordet, "
+"använd <a href=\"%(url)s\"><u>%(reset)s</u></a>. En återställningslänk "
+"skickas till din e-postadress."
+
+#: alt2/templates/about/_about_accounts.html:24
+msgid "Account settings"
+msgstr "Kontoinställningar"
+
+#: alt2/templates/about/_about_accounts.html:25
+#, python-format
+msgid ""
+"Open <b>%(settings)s &rarr; %(user)s</b> (<a "
+"href=\"%(url)s\"><u>/settings/update_user</u></a>) to change:"
+msgstr ""
+"Öppna <b>%(settings)s &rarr; %(user)s</b> (<a "
+"href=\"%(url)s\"><u>/settings/update_user</u></a>) för att ändra:"
+
+#: alt2/templates/about/_about_accounts.html:27
+msgid ""
+"(max 45 characters). If you change it, the new address is unverified "
+"until you click the link in a new confirmation email."
+msgstr ""
+"(högst 45 tecken). Om du ändrar den är den nya adressen overifierad tills"
+" du klickar på länken i ett nytt bekräftelsemejl."
+
+#: alt2/templates/about/_about_accounts.html:28
+msgid "(max 18 characters), your public display name."
+msgstr "(högst 18 tecken), ditt offentliga visningsnamn."
+
+#: alt2/templates/about/_about_accounts.html:29
+msgid "(max 50 characters), the bio on your profile."
+msgstr "(högst 50 tecken), beskrivningen på din profil."
+
+#: alt2/templates/about/_about_accounts.html:30
+msgid "whether other visitors can see your profile page."
+msgstr "om andra besökare kan se din profilsida."
+
+#: alt2/templates/about/_about_accounts.html:31
+msgid "whether you receive the site newsletter."
+msgstr "om du får webbplatsens nyhetsbrev."
+
+#: alt2/templates/about/_about_accounts.html:32
+msgid ""
+"the playlist shown at the top of your profile. It must be public and "
+"contain at least one video."
+msgstr ""
+"spellistan som visas överst på din profil. Den måste vara offentlig och "
+"innehålla minst en video."
+
+#: alt2/templates/about/_about_accounts.html:34
+#, python-format
+msgid ""
+"Site-wide preferences (theme, language) are under <a "
+"href=\"%(url)s\"><u>%(settings)s &rarr; %(site)s</u></a>."
+msgstr ""
+"Webbplatsövergripande inställningar (tema, språk) finns under <a "
+"href=\"%(url)s\"><u>%(settings)s &rarr; %(site)s</u></a>."
+
+#: alt2/templates/about/_about_accounts.html:36
+msgid "API key"
+msgstr "API-nyckel"
+
+#: alt2/templates/about/_about_accounts.html:37
+msgid ""
+"The API key section is at the bottom of the User settings page. It needs "
+"a verified email address. Create the key there, copy it when it is shown "
+"(it is shown only once) and regenerate it if you lose it or it leaks: the"
+" old key stops working at once. The same section shows how many of your "
+"monthly credits you have used. See the <a href=\"#api\"><u>API "
+"documentation</u></a>."
+msgstr ""
+"Avsnittet API-nyckel finns längst ned på sidan med användarinställningar."
+" Det kräver en verifierad e-postadress. Skapa nyckeln där, kopiera den "
+"när den visas (den visas bara en gång) och skapa en ny om du tappar bort "
+"den eller den läcker: den gamla nyckeln slutar fungera direkt. Samma "
+"avsnitt visar hur många av dina månatliga krediter du har använt. Se <a "
+"href=\"#api\"><u>API-dokumentationen</u></a>."
+
+#: alt2/templates/about/_about_accounts.html:39
+msgid "Your data"
+msgstr "Dina data"
+
+#: alt2/templates/about/_about_accounts.html:41
+#, python-format
+msgid ""
+"To empty your watch history, use <a href=\"%(url)s\"><u>Clear watch "
+"history</u></a>. You can also remove single videos from the history page."
+msgstr ""
+"För att tömma din tittarhistorik, använd <a href=\"%(url)s\"><u>Rensa "
+"historik</u></a>. Du kan också ta bort enstaka videor från historiksidan."
+
+#: alt2/templates/about/_about_accounts.html:42
+msgid "Playlists can be edited or deleted from their own pages."
+msgstr "Spellistor kan redigeras eller tas bort från sina egna sidor."
+
+#: alt2/templates/about/_about_accounts.html:43
+#, python-format
+msgid ""
+"To delete your account, use <a href=\"%(url)s\"><u>Delete my "
+"account</u></a>. It asks for confirmation. Your account and your "
+"playlists are removed and you are logged out. This cannot be undone."
+msgstr ""
+"För att radera ditt konto, använd <a href=\"%(url)s\"><u>Radera mitt "
+"konto</u></a>. Du får be om bekräftelse. Ditt konto och dina spellistor "
+"tas bort och du loggas ut. Det går inte att ångra."
+
+#: alt2/templates/about/_about_accounts.html:45
+msgid ""
+"What is stored about an account is listed in the Privacy Policy section "
+"above."
+msgstr "Vad som lagras om ett konto står i avsnittet Integritetspolicy ovan."
+
+#: alt2/templates/about/_about_creator_guide.html:1
+msgid ""
+"Your YouTube (YT) channel and videos have been archived by "
+"altCensored.com (altCen). The channel and video meta-data is stored at "
+"altCen, the videos (with torrents) are archived at the Internet Archive "
+"(archive.org/IA)."
+msgstr ""
+"Din YouTube-kanal (YT) och dina videor har arkiverats av altCensored.com "
+"(altCen). Kanalens och videornas metadata lagras hos altCen, och videorna"
+" (med torrents) arkiveras hos Internet Archive (archive.org/IA)."
+
+#: alt2/templates/about/_about_creator_guide.html:2
+msgid ""
+"Anyone can now download your entire channel or use embeds (similar to YT)"
+" to play your videos on any website."
+msgstr ""
+"Nu kan vem som helst ladda ner hela din kanal eller använda inbäddningar "
+"(som på YT) för att spela dina videor på vilken webbplats som helst."
+
+#: alt2/templates/about/_about_creator_guide.html:3
+msgid ""
+"Use the search bar at the top of every altCen page to locate channels and"
+" videos. Text and YT channel or video ids can be searched for."
+msgstr ""
+"Använd sökfältet högst upp på varje altCen-sida för att hitta kanaler och"
+" videor. Du kan söka på text samt på YT-kanal- eller video-id."
+
+#: alt2/templates/about/_about_creator_guide.html:4
+msgid "Downloading Videos"
+msgstr "Ladda ner videor"
+
+#: alt2/templates/about/_about_creator_guide.html:5
+msgid ""
+"Channel RSS feeds contain torrent links, allowing an RSS feed capable "
+"torrent client (e.g. qbittorrent) to both browse and download items. The "
+"feed is linked from the RSS icon (under channel name) on every channel "
+"page. For example:"
+msgstr ""
+"Kanalernas RSS-flöden innehåller torrentlänkar, så att en RSS-kapabel "
+"torrentklient (t.ex. qbittorrent) kan både bläddra bland och ladda ner "
+"objekt. Flödet länkas från RSS-ikonen (under kanalnamnet) på varje "
+"kanalsida. Till exempel:"
+
+#: alt2/templates/about/_about_creator_guide.html:7
+msgid "Viewing and Embedding Videos"
+msgstr "Titta på och bädda in videor"
+
+#: alt2/templates/about/_about_creator_guide.html:8
+msgid ""
+"Videos can be viewed or embedded from altCen, IA or YT using the "
+"following syntax (more info on IA embed:"
+msgstr ""
+"Videor kan visas eller bäddas in från altCen, IA eller YT med följande "
+"syntax (mer information om IA-inbäddning:"
+
+#: alt2/templates/about/_about_creator_guide.html:17
+msgid ""
+"The string at the end of the embed (yN4Uu0OlmTg) is the unique YT videoID"
+" (<a href=\"https://developers.google.com/youtube/v3/docs/videos\" "
+"target=\"_blank\">https://developers.google.com/youtube/v3/docs/videos</a>),"
+" and is included in the channel RSS feed."
+msgstr ""
+"Strängen i slutet av inbäddningen (yN4Uu0OlmTg) är videons unika YT-id "
+"(<a href=\"https://developers.google.com/youtube/v3/docs/videos\" "
+"target=\"_blank\">https://developers.google.com/youtube/v3/docs/videos</a>)"
+" och finns med i kanalens RSS-flöde."
+
+#: alt2/templates/about/_about_creator_guide.html:18
+msgid ""
+"Please consider promoting, supporting, and contributing to non-profit, "
+"open sourced altCensored.com: \"together we show what they hide\"."
+msgstr ""
+"Överväg att sprida, stödja och bidra till den ideella, öppen källkod-"
+"webbplatsen altCensored.com: \"together we show what they hide\"."
+
 #~ msgid "Bandwidth Unlimited"
 #~ msgstr ""
 

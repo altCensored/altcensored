@@ -69,7 +69,7 @@ msgstr "E-mail"
 #: alt2/auth/forms.py:24 alt2/auth/routes.py:97
 #: alt2/templates/auth_old/auth_index.html:44 alt2/templates/base_login.html:61
 msgid "Register"
-msgstr "S'inscrir"
+msgstr "S'inscrire"
 
 #: alt2/auth/forms.py:30
 msgid "Please use a different username."

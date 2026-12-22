@@ -11,11 +11,7 @@
           </ul>
 
           <h4>{{ gettext('Register') }}</h4>
-          <ol>
-            <li>{% trans url=url_for('auth.register') %}Open <a href="{{ url }}"><u>Register</u></a> and choose a username, an email address and a password. Usernames and email addresses are unique.{% endtrans %}</li>
-            <li>{% trans %}Complete the captcha and submit. A confirmation email is sent to the address you gave.{% endtrans %}</li>
-            <li>{% trans %}Click the link in that email. Until you do, your email address is unverified. Check your spam folder if it does not arrive.{% endtrans %}</li>
-          </ol>
+          <p>{% trans url=url_for('auth.register') %}Open <a href="{{ url }}"><u>Register</u></a> and choose a username, an email address and a password. Usernames and email addresses are unique.{% endtrans %}</p>
           <p>{% trans %}You can also log in with a Google or GitHub account. The site only asks for your email address from them.{% endtrans %}</p>
 
           <h4>{% trans %}Logging in and password reset{% endtrans %}</h4>

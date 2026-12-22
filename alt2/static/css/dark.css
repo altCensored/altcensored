@@ -151,6 +151,7 @@ a.pure-menu-item.selected * { color: var(--dk-heading); }
 /* ===== About / donate page ===== */
 .about-content a         { color: darkorange; }
 .donate-crypto summary b { color: darkorange; }
+.about-content pre         { background: rgb(32, 32, 30); border-color: var(--dk-border); }
 
 /* ===== Progress bar ===== */
 #progress-container { background-color: rgb(60, 60, 60); }

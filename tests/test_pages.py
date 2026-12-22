@@ -1,5 +1,8 @@
 """Smoke tests: the main pages render and show the seeded data."""
 import pytest
+from sqlalchemy import text
+
+from tests import seed
 
 ALPHA = "UCaaaaaaaaaaaaaaaaaaaaaa"
 BETA = "UCbbbbbbbbbbbbbbbbbbbbbb"
@@ -78,3 +81,12 @@ def test_counts_in_an_old_session_are_refreshed(client):
     assert client.get("/about/").status_code == 200
     with client.session_transaction() as s:
         assert [key for key in keys if s[key] == 999999] == []
+
+
+@pytest.mark.writes
+def test_video_without_title_renders(client, engine):
+    with engine.begin() as con:
+        con.execute(text("UPDATE video SET title = NULL WHERE extractor_data = 'vid_ia_00002'"))
+    seed.refresh_matviews(engine)
+    assert client.get("/").status_code == 200
+    assert client.get("/watch?v=vid_ia_00002").status_code == 200

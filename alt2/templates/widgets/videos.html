@@ -84,7 +84,7 @@
             {% else %}
             <a href="{{ url_for('video.watch', v=video['extractor_data']) }}">
             {% endif %}
-            {{ video['title'] | truncate(65, true, '…') }}</a>
+            {{ video['title'] | default('', true) | truncate(65, true, '…') }}</a>
           </p>
           {% if not hide_channel %}
           <p>

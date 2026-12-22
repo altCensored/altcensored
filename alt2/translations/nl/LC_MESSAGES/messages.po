@@ -1094,6 +1094,307 @@ msgstr "Ja"
 msgid "No"
 msgstr "Nee"
 
+#: alt2/templates/about/_about_accounts.html:1
+msgid ""
+"An account is optional. Everything on the site can be watched without "
+"one. An account keeps your lists between visits and gives you an API key."
+msgstr ""
+"Een account is optioneel. Alles op de site kan zonder account worden "
+"bekeken. Met een account blijven je lijsten bewaard tussen bezoeken en "
+"krijg je een API-sleutel."
+
+#: alt2/templates/about/_about_accounts.html:3
+msgid "What you get"
+msgstr "Wat je krijgt"
+
+#: alt2/templates/about/_about_accounts.html:5
+#, python-format
+msgid ""
+"<b>Watch history</b>: videos you have watched, on <a "
+"href=\"%(url)s\"><u>your history page</u></a>."
+msgstr ""
+"<b>Kijkgeschiedenis</b>: video's die je hebt bekeken, op <a "
+"href=\"%(url)s\"><u>je geschiedenispagina</u></a>."
+
+#: alt2/templates/about/_about_accounts.html:6
+#, python-format
+msgid ""
+"<b>Watch later</b>: a list you add videos to, on <a "
+"href=\"%(url)s\"><u>your watch-later page</u></a>."
+msgstr ""
+"<b>Later bekijken</b>: een lijst waaraan je video's toevoegt, op <a "
+"href=\"%(url)s\"><u>je pagina Later bekijken</u></a>."
+
+#: alt2/templates/about/_about_accounts.html:7
+msgid ""
+"<b>Playlists</b>: public or private lists of videos. Public playlists are"
+" listed on the site."
+msgstr ""
+"<b>Afspeellijsten</b>: openbare of privélijsten met video's. Openbare "
+"afspeellijsten staan vermeld op de site."
+
+#: alt2/templates/about/_about_accounts.html:8
+msgid ""
+"<b>A profile page</b> at <code>/user/&lt;username&gt;</code>, with a "
+"short bio and a featured playlist. You decide whether it is visible."
+msgstr ""
+"<b>Een profielpagina</b> op <code>/user/&lt;username&gt;</code>, met een "
+"korte bio en een uitgelichte afspeellijst. Jij bepaalt of die zichtbaar "
+"is."
+
+#: alt2/templates/about/_about_accounts.html:9
+msgid ""
+"<b>Saved preferences</b>, such as theme and language, on any device you "
+"log in from."
+msgstr ""
+"<b>Opgeslagen voorkeuren</b>, zoals thema en taal, op elk apparaat "
+"waarmee je inlogt."
+
+#: alt2/templates/about/_about_accounts.html:10
+msgid "<b>An API key</b> for the <a href=\"#api\"><u>JSON API</u></a>."
+msgstr "<b>Een API-sleutel</b> voor de <a href=\"#api\"><u>JSON-API</u></a>."
+
+#: alt2/templates/about/_about_accounts.html:15
+#, python-format
+msgid ""
+"Open <a href=\"%(url)s\"><u>Register</u></a> and choose a username, an "
+"email address and a password. Usernames and email addresses are unique."
+msgstr ""
+"Open <a href=\"%(url)s\"><u>Registreren</u></a> en kies een "
+"gebruikersnaam, een e-mailadres en een wachtwoord. Gebruikersnamen en "
+"e-mailadressen zijn uniek."
+
+#: alt2/templates/about/_about_accounts.html:16
+msgid ""
+"Complete the captcha and submit. A confirmation email is sent to the "
+"address you gave."
+msgstr ""
+"Los de captcha op en verstuur het formulier. Er wordt een "
+"bevestigingsmail gestuurd naar het opgegeven adres."
+
+#: alt2/templates/about/_about_accounts.html:17
+msgid ""
+"Click the link in that email. Until you do, your email address is "
+"unverified. Check your spam folder if it does not arrive."
+msgstr ""
+"Klik op de link in die e-mail. Tot die tijd is je e-mailadres niet "
+"geverifieerd. Controleer je spammap als de mail niet aankomt."
+
+#: alt2/templates/about/_about_accounts.html:19
+msgid ""
+"You can also log in with a Google or GitHub account. The site only asks "
+"for your email address from them."
+msgstr ""
+"Je kunt ook inloggen met een Google- of GitHub-account. De site vraagt "
+"daar alleen om je e-mailadres."
+
+#: alt2/templates/about/_about_accounts.html:21
+msgid "Logging in and password reset"
+msgstr "Inloggen en wachtwoord opnieuw instellen"
+
+#: alt2/templates/about/_about_accounts.html:22
+#, python-format
+msgid ""
+"Log in with your email address or your username. Tick <i>%(remember)s</i>"
+" to stay logged in. If you forget your password, use <a "
+"href=\"%(url)s\"><u>%(reset)s</u></a>. A reset link is sent to your email"
+" address."
+msgstr ""
+"Log in met je e-mailadres of je gebruikersnaam. Vink <i>%(remember)s</i> "
+"aan om ingelogd te blijven. Als je je wachtwoord vergeet, gebruik dan <a "
+"href=\"%(url)s\"><u>%(reset)s</u></a>. Er wordt een resetlink naar je "
+"e-mailadres gestuurd."
+
+#: alt2/templates/about/_about_accounts.html:24
+msgid "Account settings"
+msgstr "Accountinstellingen"
+
+#: alt2/templates/about/_about_accounts.html:25
+#, python-format
+msgid ""
+"Open <b>%(settings)s &rarr; %(user)s</b> (<a "
+"href=\"%(url)s\"><u>/settings/update_user</u></a>) to change:"
+msgstr ""
+"Open <b>%(settings)s &rarr; %(user)s</b> (<a "
+"href=\"%(url)s\"><u>/settings/update_user</u></a>) om te wijzigen:"
+
+#: alt2/templates/about/_about_accounts.html:27
+msgid ""
+"(max 45 characters). If you change it, the new address is unverified "
+"until you click the link in a new confirmation email."
+msgstr ""
+"(max. 45 tekens). Als je het wijzigt, is het nieuwe adres niet "
+"geverifieerd totdat je op de link in een nieuwe bevestigingsmail klikt."
+
+#: alt2/templates/about/_about_accounts.html:28
+msgid "(max 18 characters), your public display name."
+msgstr "(max. 18 tekens), je openbare weergavenaam."
+
+#: alt2/templates/about/_about_accounts.html:29
+msgid "(max 50 characters), the bio on your profile."
+msgstr "(max. 50 tekens), de bio op je profiel."
+
+#: alt2/templates/about/_about_accounts.html:30
+msgid "whether other visitors can see your profile page."
+msgstr "of andere bezoekers je profielpagina kunnen zien."
+
+#: alt2/templates/about/_about_accounts.html:31
+msgid "whether you receive the site newsletter."
+msgstr "of je de nieuwsbrief van de site ontvangt."
+
+#: alt2/templates/about/_about_accounts.html:32
+msgid ""
+"the playlist shown at the top of your profile. It must be public and "
+"contain at least one video."
+msgstr ""
+"de afspeellijst die bovenaan je profiel wordt getoond. Die moet openbaar "
+"zijn en minstens één video bevatten."
+
+#: alt2/templates/about/_about_accounts.html:34
+#, python-format
+msgid ""
+"Site-wide preferences (theme, language) are under <a "
+"href=\"%(url)s\"><u>%(settings)s &rarr; %(site)s</u></a>."
+msgstr ""
+"Voorkeuren voor de hele site (thema, taal) vind je onder <a "
+"href=\"%(url)s\"><u>%(settings)s &rarr; %(site)s</u></a>."
+
+#: alt2/templates/about/_about_accounts.html:36
+msgid "API key"
+msgstr "API-sleutel"
+
+#: alt2/templates/about/_about_accounts.html:37
+msgid ""
+"The API key section is at the bottom of the User settings page. It needs "
+"a verified email address. Create the key there, copy it when it is shown "
+"(it is shown only once) and regenerate it if you lose it or it leaks: the"
+" old key stops working at once. The same section shows how many of your "
+"monthly credits you have used. See the <a href=\"#api\"><u>API "
+"documentation</u></a>."
+msgstr ""
+"De sectie API-sleutel staat onderaan de pagina met "
+"gebruikersinstellingen. Daarvoor is een geverifieerd e-mailadres nodig. "
+"Maak de sleutel daar aan, kopieer hem zodra hij getoond wordt (hij wordt "
+"maar één keer getoond) en genereer hem opnieuw als je hem kwijtraakt of "
+"hij uitlekt: de oude sleutel werkt dan meteen niet meer. In dezelfde "
+"sectie zie je hoeveel van je maandelijkse credits je hebt gebruikt. Zie "
+"de <a href=\"#api\"><u>API-documentatie</u></a>."
+
+#: alt2/templates/about/_about_accounts.html:39
+msgid "Your data"
+msgstr "Je gegevens"
+
+#: alt2/templates/about/_about_accounts.html:41
+#, python-format
+msgid ""
+"To empty your watch history, use <a href=\"%(url)s\"><u>Clear watch "
+"history</u></a>. You can also remove single videos from the history page."
+msgstr ""
+"Om je kijkgeschiedenis te wissen, gebruik je <a "
+"href=\"%(url)s\"><u>Geschiedenis wissen</u></a>. Je kunt ook losse "
+"video's verwijderen op de geschiedenispagina."
+
+#: alt2/templates/about/_about_accounts.html:42
+msgid "Playlists can be edited or deleted from their own pages."
+msgstr "Afspeellijsten kunnen op hun eigen pagina's worden bewerkt of verwijderd."
+
+#: alt2/templates/about/_about_accounts.html:43
+#, python-format
+msgid ""
+"To delete your account, use <a href=\"%(url)s\"><u>Delete my "
+"account</u></a>. It asks for confirmation. Your account and your "
+"playlists are removed and you are logged out. This cannot be undone."
+msgstr ""
+"Om je account te verwijderen, gebruik je <a href=\"%(url)s\"><u>Mijn "
+"account verwijderen</u></a>. Er wordt om bevestiging gevraagd. Je account"
+" en je afspeellijsten worden verwijderd en je wordt uitgelogd. Dit kan "
+"niet ongedaan worden gemaakt."
+
+#: alt2/templates/about/_about_accounts.html:45
+msgid ""
+"What is stored about an account is listed in the Privacy Policy section "
+"above."
+msgstr ""
+"Wat er over een account wordt opgeslagen, staat in de sectie "
+"Privacybeleid hierboven."
+
+#: alt2/templates/about/_about_creator_guide.html:1
+msgid ""
+"Your YouTube (YT) channel and videos have been archived by "
+"altCensored.com (altCen). The channel and video meta-data is stored at "
+"altCen, the videos (with torrents) are archived at the Internet Archive "
+"(archive.org/IA)."
+msgstr ""
+"Je YouTube-kanaal (YT) en je video's zijn gearchiveerd door "
+"altCensored.com (altCen). De metadata van kanaal en video's wordt bij "
+"altCen bewaard; de video's (met torrents) staan in het Internet Archive "
+"(archive.org/IA)."
+
+#: alt2/templates/about/_about_creator_guide.html:2
+msgid ""
+"Anyone can now download your entire channel or use embeds (similar to YT)"
+" to play your videos on any website."
+msgstr ""
+"Iedereen kan nu je hele kanaal downloaden of embeds (zoals bij YT) "
+"gebruiken om je video's op elke website af te spelen."
+
+#: alt2/templates/about/_about_creator_guide.html:3
+msgid ""
+"Use the search bar at the top of every altCen page to locate channels and"
+" videos. Text and YT channel or video ids can be searched for."
+msgstr ""
+"Gebruik de zoekbalk bovenaan elke altCen-pagina om kanalen en video's te "
+"vinden. Je kunt zoeken op tekst en op YT-kanaal- of video-id's."
+
+#: alt2/templates/about/_about_creator_guide.html:4
+msgid "Downloading Videos"
+msgstr "Video's downloaden"
+
+#: alt2/templates/about/_about_creator_guide.html:5
+msgid ""
+"Channel RSS feeds contain torrent links, allowing an RSS feed capable "
+"torrent client (e.g. qbittorrent) to both browse and download items. The "
+"feed is linked from the RSS icon (under channel name) on every channel "
+"page. For example:"
+msgstr ""
+"Kanaal-RSS-feeds bevatten torrentlinks, zodat een torrentclient met RSS-"
+"ondersteuning (bijv. qbittorrent) items kan doorbladeren en downloaden. "
+"De feed is gelinkt via het RSS-pictogram (onder de kanaalnaam) op elke "
+"kanaalpagina. Bijvoorbeeld:"
+
+#: alt2/templates/about/_about_creator_guide.html:7
+msgid "Viewing and Embedding Videos"
+msgstr "Video's bekijken en insluiten"
+
+#: alt2/templates/about/_about_creator_guide.html:8
+msgid ""
+"Videos can be viewed or embedded from altCen, IA or YT using the "
+"following syntax (more info on IA embed:"
+msgstr ""
+"Video's kunnen worden bekeken of ingesloten vanaf altCen, IA of YT met de"
+" volgende syntaxis (meer info over IA-embeds:"
+
+#: alt2/templates/about/_about_creator_guide.html:17
+msgid ""
+"The string at the end of the embed (yN4Uu0OlmTg) is the unique YT videoID"
+" (<a href=\"https://developers.google.com/youtube/v3/docs/videos\" "
+"target=\"_blank\">https://developers.google.com/youtube/v3/docs/videos</a>),"
+" and is included in the channel RSS feed."
+msgstr ""
+"De tekenreeks aan het einde van de embed (yN4Uu0OlmTg) is het unieke YT-"
+"video-id (<a "
+"href=\"https://developers.google.com/youtube/v3/docs/videos\" "
+"target=\"_blank\">https://developers.google.com/youtube/v3/docs/videos</a>)"
+" en staat in de RSS-feed van het kanaal."
+
+#: alt2/templates/about/_about_creator_guide.html:18
+msgid ""
+"Please consider promoting, supporting, and contributing to non-profit, "
+"open sourced altCensored.com: \"together we show what they hide\"."
+msgstr ""
+"Overweeg om de non-profit, opensource-site altCensored.com te promoten, "
+"te steunen en eraan bij te dragen: \"together we show what they hide\"."
+
 #~ msgid "Bandwidth Unlimited"
 #~ msgstr ""
 

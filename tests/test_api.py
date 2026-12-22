@@ -392,3 +392,26 @@ def test_logout_and_site_settings_keep_the_key_version(client, sql):
     from tests.test_settings import site_form
     assert client.post("/settings/update_site", data=site_form()).status_code == 302
     assert sql("select settings->>'api_key_version' from altcen_user where username='alice'") == [("1",)]
+
+
+def test_about_has_accounts_and_api_sections(client):
+    html = client.get("/about/").get_data(as_text=True)
+    for text in ('id="accounts"', 'id="api"', "X-API-Key", "What you get", 'id="press-kit"', 'id="creator-guide"'):
+        assert text in html
+
+
+@pytest.mark.parametrize("lang,account_text,guide_text", [
+    ("de", "Ein Konto ist optional.", "Bitte erwägen Sie"),
+    ("es", "Una cuenta es opcional.", "Considera promover"),
+    ("fr", "Un compte est facultatif.", "Pensez à promouvoir"),
+    ("pt", "Uma conta é opcional.", "Considere divulgar"),
+    ("nl", "Een account is optioneel.", "Overweeg om"),
+    ("it", "Un account è facoltativo.", "Considera di promuovere"),
+    ("sv", "Ett konto är valfritt.", "Överväg att sprida"),
+])
+def test_about_accounts_and_creator_guide_are_translated(client, lang, account_text, guide_text):
+    html = client.get("/about/", headers={"Accept-Language": lang}).get_data(as_text=True)
+    assert account_text in html and guide_text in html
+    assert "%(" not in html  # every placeholder was filled
+    assert 'href="/auth/register"' in html and 'href="/auth/reset_password_request"' in html
+    assert "An account is optional" not in html

@@ -415,3 +415,38 @@ def test_about_accounts_and_creator_guide_are_translated(client, lang, account_t
     assert "%(" not in html  # every placeholder was filled
     assert 'href="/auth/register"' in html and 'href="/auth/reset_password_request"' in html
     assert "An account is optional" not in html
+
+
+def test_about_privacy_guides_and_licenses_sit_under_faq(client):
+    from html.parser import HTMLParser
+
+    class P(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.stack, self.depth, self.titles = [], {}, {}
+            self.cur = None
+
+        def handle_starttag(self, tag, attrs):
+            if tag == "details":
+                self.stack.append(dict(attrs).get("id"))
+                self.depth[self.stack[-1] or f"n{len(self.depth)}"] = len(self.stack)
+                self.cur = len(self.stack)
+            if tag == "summary":
+                self.cur = "summary"
+
+        def handle_data(self, data):
+            if self.cur == "summary" and data.strip():
+                self.titles[data.strip()] = len(self.stack)
+                self.cur = None
+
+        def handle_endtag(self, tag):
+            if tag == "details":
+                self.stack.pop()
+
+    p = P()
+    p.feed(client.get("/about/").get_data(as_text=True))
+    assert p.titles["Frequently Asked Questions"] == 1
+    for t in ("Privacy Policy", "Creator Guide", "Press Kit", "JavaScript Licenses"):
+        assert p.titles[t] == 2, t
+    for t in ("User Accounts", "API"):
+        assert p.titles[t] == 1, t

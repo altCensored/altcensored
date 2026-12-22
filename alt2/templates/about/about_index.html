@@ -81,6 +81,50 @@ window.addEventListener('hashchange',openHash);openHash();
           </p>
 
           <div class="donate-crypto">
+    <details><summary>
+    <b>{{ gettext('Frequently Asked Questions') }}</b>
+    </summary>
+<div>
+<h4>{{ gettext('How can I find videos/channels?') }}</h3>
+<p>{{ gettext('The search bar at the top of every page is the best way to locate channels and videos. Use the minimum number of exact words. \
+YouTube channel and video identifiers can also be used') }}:</p>
+<a href = "https://www.altcensored.com/search?q=yN4Uu0OlmTg" target="_blank">
+<pre><code>
+<u>https://www.altcensored.com/search?q=yN4Uu0OlmTg</u></a>
+</code></pre>
+    </p>
+     <h4>{{ gettext('How can I upload my videos/channels?') }}</h3>
+    <p>{{ gettext('We receive channel suggestions (preferably through <b>altCensored AT protonmail.com</b>) and add channels that have experienced, or are at-risk of experiencing') }}:
+      <ul>
+        <li>{{ gettext('videos placed in ') }}
+        <a href = "https://support.google.com/youtube/answer/7458465" target="_blank">
+        <b>"<u>{{ gettext('Limited State') }}</u>"</b></a>{{ gettext(' or arbitrarily') }}
+        <a href = "https://support.google.com/youtube/answer/2802167" target="_blank">
+        <b><u>{{ gettext('age-restricted') }}</u></b></a> {{ gettext('by') }} YouTube</li>
+        <li>{{ gettext('videos removed or demonetized') }}</li>
+        <li>{{ gettext('channel demonetization') }}</li>
+      </ul>
+    </p>
+     <h4>{{ gettext('How can I download videos/channels?') }}</h3>
+      <ul>
+        <li>{{ gettext('Download videos with "right mouse button click" inside the video window') }}.</li>
+
+      </ul>
+    </p>
+    </p>
+     <h4>{{ gettext('How can I embed videos?') }}</h3>
+      <p>{{ gettext('Videos can be embedded (with or without iframes) using the same syntax as YouTube') }}:
+        <a href = "https://www.youtube.com/embed/yN4Uu0OlmTg" target="_blank">
+<pre><code>
+<u>https://www.youtube.com/embed/yN4Uu0OlmTg</a></u>
+<a href = "https://www.altcensored.com/embed/yN4Uu0OlmTg" target="_blank">
+<u>https://www.altcensored.com/embed/yN4Uu0OlmTg</a></u>
+
+&lt;iframe width="640" height="360"
+src="https://www.altcensored.com/embed/yN4Uu0OlmTg">
+&lt;/iframe&gt;
+</code></pre>
+<div style="margin-left:1.5em">
                 <details><summary>
 <b>{{ gettext('Privacy Policy') }}</b>
                 </summary>
@@ -130,68 +174,6 @@ the visitors browser containing their preferences. This cookie is sent on every 
 <p>{{ gettext('To remove data stored in your browser, you can log out of the website, or you can use your browsers cookie-related controls to delete the data') }}.</p>
 <p>{{ gettext('To remove data that has been stored in the websites database, you can use the ') }}
 <a href="{{ url_for('auth.delete') }}"><u><b>{{ gettext('delete my account</u></a></b> page') | safe }}.</p>
-    </details>
-
-    <details><summary>
-    <b>{{ gettext('Frequently Asked Questions') }}</b>
-    </summary>
-<div>
-<h4>{{ gettext('How can I find videos/channels?') }}</h3>
-<p>{{ gettext('The search bar at the top of every page is the best way to locate channels and videos. Use the minimum number of exact words. \
-YouTube channel and video identifiers can also be used') }}:</p>
-<a href = "https://www.altcensored.com/search?q=yN4Uu0OlmTg" target="_blank">
-<pre><code>
-<u>https://www.altcensored.com/search?q=yN4Uu0OlmTg</u></a>
-</code></pre>
-    </p>
-     <h4>{{ gettext('How can I upload my videos/channels?') }}</h3>
-    <p>{{ gettext('We receive channel suggestions (preferably through <b>altCensored AT protonmail.com</b>) and add channels that have experienced, or are at-risk of experiencing') }}:
-      <ul>
-        <li>{{ gettext('videos placed in ') }}
-        <a href = "https://support.google.com/youtube/answer/7458465" target="_blank">
-        <b>"<u>{{ gettext('Limited State') }}</u>"</b></a>{{ gettext(' or arbitrarily') }}
-        <a href = "https://support.google.com/youtube/answer/2802167" target="_blank">
-        <b><u>{{ gettext('age-restricted') }}</u></b></a> {{ gettext('by') }} YouTube</li>
-        <li>{{ gettext('videos removed or demonetized') }}</li>
-        <li>{{ gettext('channel demonetization') }}</li>
-      </ul>
-    </p>
-     <h4>{{ gettext('How can I download videos/channels?') }}</h3>
-      <ul>
-        <li>{{ gettext('Download videos with "right mouse button click" inside the video window') }}.</li>
-
-      </ul>
-    </p>
-    </p>
-     <h4>{{ gettext('How can I embed videos?') }}</h3>
-      <p>{{ gettext('Videos can be embedded (with or without iframes) using the same syntax as YouTube') }}:
-        <a href = "https://www.youtube.com/embed/yN4Uu0OlmTg" target="_blank">
-<pre><code>
-<u>https://www.youtube.com/embed/yN4Uu0OlmTg</a></u>
-<a href = "https://www.altcensored.com/embed/yN4Uu0OlmTg" target="_blank">
-<u>https://www.altcensored.com/embed/yN4Uu0OlmTg</a></u>
-
-&lt;iframe width="640" height="360"
-src="https://www.altcensored.com/embed/yN4Uu0OlmTg">
-&lt;/iframe&gt;
-</code></pre>
-    </details>
-
-
-    <details id="accounts"><summary>
-    <b>User Accounts</b>
-    </summary>
-<div>
-{% include "about/_about_accounts.html" %}
-</div>
-    </details>
-
-    <details id="api"><summary>
-    <b>API</b>
-    </summary>
-<div>
-{% include "about/_about_api.html" %}
-</div>
     </details>
 
     <details id="creator-guide"><summary>
@@ -296,6 +278,24 @@ Logo and favicon are available in high-resolution vector format upon request.</p
   </table>
 </div>
             </details>
+</div>
+    </details>
+
+    <details id="accounts"><summary>
+    <b>User Accounts</b>
+    </summary>
+<div>
+{% include "about/_about_accounts.html" %}
+</div>
+    </details>
+
+    <details id="api"><summary>
+    <b>API</b>
+    </summary>
+<div>
+{% include "about/_about_api.html" %}
+</div>
+    </details>
           </div>
               </div>
             </div>

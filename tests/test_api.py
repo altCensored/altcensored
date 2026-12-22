@@ -24,6 +24,12 @@ class FakeRedis:
     def decrby(self, key, n):
         return self.incrby(key, -n)
 
+    def incr(self, key):
+        return self.incrby(key, 1)
+
+    def expire(self, key, secs):
+        self.expires[key] = secs
+
     def get(self, key):
         return self.data.get(key)
 
@@ -270,7 +276,28 @@ def test_availability_needs_no_key_and_costs_nothing(client, fake_redis):
     assert set(body) == {"id", "ac", "ia", "watch"}
     assert body["ia"] == {"available": True}
     assert "X-API-Credit-Cost" not in r.headers
-    assert fake_redis.data == {}
+    assert not [k for k in fake_redis.data if k.startswith("apicred:")]
+
+
+def test_availability_calls_are_counted_per_day(client, fake_redis):
+    from datetime import datetime, timezone
+    key = f"apireq:availability:{datetime.now(timezone.utc):%Y%m%d}"
+    assert client.get("/api/v1/availability/vid_ia_00002").status_code == 200
+    assert fake_redis.data == {key: 1}
+    assert fake_redis.expires[key] == 40 * 86400
+    assert client.get("/api/v1/availability/nope").status_code == 404
+    assert fake_redis.data == {key: 2}
+
+
+def test_availability_answers_when_redis_is_down(client, monkeypatch):
+    import alt2.api
+
+    class Down:
+        def incr(self, *a):
+            raise ConnectionError("redis is down")
+    monkeypatch.setattr(alt2.api, "_redis", lambda: Down())
+    assert client.get("/api/v1/availability/vid_ia_00002").status_code == 200
+    assert client.get("/api/v1/availability/nope").status_code == 404
 
 
 def test_availability_unknown_and_hidden_are_404(client):

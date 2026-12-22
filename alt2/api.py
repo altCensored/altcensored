@@ -284,9 +284,21 @@ def channel_videos(channel_id):
     return jsonify([_video_json(v) for v in videos])
 
 
+def _count_availability():
+    """Daily call counter read by the ops timer board (key name is a contract). Never fails the request."""
+    key = f'apireq:availability:{datetime.now(timezone.utc):%Y%m%d}'
+    try:
+        r = _redis()
+        if r.incr(key) == 1:
+            r.expire(key, 40 * 86400)
+    except Exception:
+        logger.exception('availability request counter failed')
+
+
 @bp.route('/availability/<video_id>')
 def video_availability(video_id):
     """No key and no credits: lets finder tools ask whether we hold a video."""
+    _count_availability()
     video = db_session.execute(select(MvVideo).filter(MvVideo.extractor_data == video_id)).scalar()
     if video is None:
         return _error(404, 'Unknown video')

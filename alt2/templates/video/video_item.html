@@ -113,11 +113,11 @@
 
 
 <div class="shareon" data-url="{{ config['MYSERVER_URL'] }}/watch?v={{ video_id }}"
-     data-title="{{ video['title'] | truncate(60, False, '') | pprint + '; Channel: ' + video['source_title']  | truncate(95, False, '')
+     data-title="{{ video['title'] | default('', true) | truncate(60, False, '') | pprint + '; Channel: ' + video['source_title']  | truncate(95, False, '')
      | pprint + '\n' }}">
   <a class="facebook" data-fb-app-id="225377455209362" data-hashtags="RemovedFromYouTube"></a>
   <a class="twitter" data-hashtags="RemovedFromYouTube"
-     data-title="{{ '👉 ' + config['MYSERVER_URL'] + '/watch?v=' + video_id + '\n' + video['title'] | truncate(60, False, '') | pprint + '; Channel: ' + video['source_title'] | truncate(95, False, '') | pprint + '\n' }}"></a>
+     data-title="{{ '👉 ' + config['MYSERVER_URL'] + '/watch?v=' + video_id + '\n' + video['title'] | default('', true) | truncate(60, False, '') | pprint + '; Channel: ' + video['source_title'] | truncate(95, False, '') | pprint + '\n' }}"></a>
   <a class="telegram" data-title=" "></a>
   <a class="copy-url"></a>
   <a class="whatsapp" data-title=" "></a>
@@ -243,7 +243,7 @@
               {% else %}
               <a href="{{ url_for('video.watch', v=video['extractor_data']) }}">
               {% endif %}
-              {{ video['title'] | truncate(65, true, '…') }}</a>
+              {{ video['title'] | default('', true) | truncate(65, true, '…') }}</a>
               </p>
               <h5 class="pure-g video-meta">
                 <div class="pure-u-2-3">

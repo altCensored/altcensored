@@ -1,6 +1,7 @@
 """Player-side endpoints: embed, video-sources, ping-view, play-next, the
 watch page for a logged-in user, and the search variants."""
 import json
+import re
 
 import pytest
 
@@ -53,6 +54,13 @@ def test_embed_renders_with_resolved_url(client):
 def test_embed_uses_own_storage_when_present(client):
     r = client.get("/embed/vid_ac_00003")
     assert "https://videos.test/vid_ac_00003/vid_ac_00003" in r.get_data(as_text=True)
+
+
+def test_embed_offers_mp4_first(client):
+    page = client.get("/embed/vid_ia_00002").get_data(as_text=True)
+    order = [".mp4", ".webm", ".mkv", ".ogv"]
+    assert re.findall(r'src="%s/?[^"]*(\.\w+)"' % re.escape(IA_URL), page) == order
+    assert re.findall(r"data\.video_url \+ '(\.\w+)'", page) == order
 
 
 @pytest.mark.parametrize("path", [

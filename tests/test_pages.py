@@ -96,8 +96,8 @@ FILES_LINK = f'href="https://pub.altcensored.com/files/#{ALPHA}"'
 
 
 class FakeIndex:
-    def __init__(self, *ids):
-        self.entries = [{"id": i} for i in ids]
+    def __init__(self, *ids, files=3):
+        self.entries = [{"id": i, "files": files} for i in ids]
 
     def raise_for_status(self):
         pass
@@ -126,6 +126,11 @@ def test_channel_with_files_has_download_icon(client, files_index, path):
 
 def test_channel_without_files_has_no_download_icon(client, files_index):
     files_index(lambda *a, **k: FakeIndex(BETA))
+    assert "ion-md-download" not in client.get(f"/channel/{ALPHA}").get_data(as_text=True)
+
+
+def test_channel_with_no_files_has_no_download_icon(client, files_index):
+    files_index(lambda *a, **k: FakeIndex(ALPHA, files=0))
     assert "ion-md-download" not in client.get(f"/channel/{ALPHA}").get_data(as_text=True)
 
 

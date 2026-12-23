@@ -847,7 +847,7 @@ def channel_files_ids():
         try:
             response = requests.get(CHANNEL_FILES_URL + 'index.json', timeout=2)
             response.raise_for_status()
-            ids, ttl = {entry['id'] for entry in response.json()}, 3600
+            ids, ttl = {entry['id'] for entry in response.json() if entry['files'] > 0}, 3600
         except (requests.RequestException, ValueError, KeyError, TypeError) as e:
             logger.warning('channel files index unavailable: %s', e)
             ids, ttl = set(), 300

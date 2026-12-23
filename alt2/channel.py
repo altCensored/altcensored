@@ -171,7 +171,7 @@ def item(ytc_id,page):
         flash(Markup(FLASH_MSG), 'error')
 
     return render_template('channel/channel_item.html', pagination=pagination, channel=channel, videos=videos, videocount=videocount, order=order, watchlater=watchlater,
-                           files_url=channel_files_url(channel['extractor_data']))
+                           files_url=channel_files_url(channel.extractor_data))
 
 
 @bp.route('/<ytc_id>/popular', defaults={'page': 1})
@@ -189,7 +189,7 @@ def item_popular(ytc_id,page):
     pagination = Pagination(page, PER_PAGE, videocount)
     watchlater = get_current_user().watchlater if get_current_user() else None
     return render_template('channel/channel_item.html', pagination=pagination, channel=channel, videos=videos, videocount=videocount, order=order, watchlater=watchlater,
-                           files_url=channel_files_url(channel['extractor_data']))
+                           files_url=channel_files_url(channel.extractor_data))
 
 
 @bp.route('/<ytc_id>/feed', defaults={'page': 1})

@@ -90,3 +90,62 @@ def test_video_without_title_renders(client, engine):
     seed.refresh_matviews(engine)
     assert client.get("/").status_code == 200
     assert client.get("/watch?v=vid_ia_00002").status_code == 200
+
+
+FILES_LINK = f'href="https://pub.altcensored.com/files/#{ALPHA}"'
+
+
+class FakeIndex:
+    def __init__(self, *ids, files=3):
+        self.entries = [{"id": i, "files": files} for i in ids]
+
+    def raise_for_status(self):
+        pass
+
+    def json(self):
+        return self.entries
+
+
+@pytest.fixture()
+def files_index(monkeypatch):
+    """files_index(get) puts the real lookup back, with requests.get stubbed."""
+    import alt2.channel
+    import alt2.util
+
+    def use(get):
+        monkeypatch.setattr(alt2.channel, "channel_files_url", alt2.util.channel_files_url)
+        monkeypatch.setattr(alt2.util.requests, "get", get)
+    return use
+
+
+@pytest.mark.parametrize("path", [f"/channel/{ALPHA}", f"/channel/{ALPHA}/popular"])
+def test_channel_with_files_has_download_icon(client, files_index, path):
+    files_index(lambda *a, **k: FakeIndex(ALPHA))
+    assert FILES_LINK in client.get(path).get_data(as_text=True)
+
+
+def test_channel_without_files_has_no_download_icon(client, files_index):
+    files_index(lambda *a, **k: FakeIndex(BETA))
+    assert "ion-md-download" not in client.get(f"/channel/{ALPHA}").get_data(as_text=True)
+
+
+def test_channel_with_no_files_has_no_download_icon(client, files_index):
+    files_index(lambda *a, **k: FakeIndex(ALPHA, files=0))
+    assert "ion-md-download" not in client.get(f"/channel/{ALPHA}").get_data(as_text=True)
+
+
+def test_channel_page_survives_unreachable_files_index(client, files_index, monkeypatch):
+    import requests
+    from alt2.cache import cache
+    stored = []
+    monkeypatch.setattr(cache, "set", lambda key, value, timeout=None: stored.append((key, value, timeout)))
+
+    def down(*a, **k):
+        raise requests.ConnectionError("down")
+    files_index(down)
+    r = client.get(f"/channel/{ALPHA}")
+    assert r.status_code == 200
+    html = r.get_data(as_text=True)
+    assert "Alpha Channel" in html
+    assert "ion-md-download" not in html
+    assert ("channel_files_ids", set(), 300) in stored

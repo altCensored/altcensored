@@ -138,6 +138,8 @@ Playback is the site's core feature. `video.watch()` loads the `MvVideo` row, it
 
 For logged-in users, `watch()` also appends the video to the user's `watched` list. `/api/ping-view/<id>` counts views, and `/api/video-sources/<id>` serves the sources to the player (video.js). `/embed/<id>` is the embeddable player.
 
+The URL has no extension. The player (`video_embed.html`, in both the `<source>` tags and `goToNext()`) tries `.mp4`, `.webm`, `.mkv`, `.ogv` in that order. MP4 is first because it is far more common on archive.org, and so that MP4 copies on AC get used if MKV duplicates are deleted or MP4s are added beside AV1 WebM files (both planned, not done).
+
 Thumbnails and channel images are never hotlinked from YouTube. They go through proxy prefixes (`IPROXY`, `IPROXYBIG`, `IPROXYHUGE`, `ACIPROXY`, ...) set by environment variables. `video_thumb_url()` in `__init__.py` picks the thumbnail source and still reads legacy key names in stored featured-video dicts.
 
 ## Channel display

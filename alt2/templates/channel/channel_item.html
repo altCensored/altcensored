@@ -94,6 +94,11 @@ href="https://{{ config['MYSERVER_NAME'] }}/channel/{{ channel['extractor_data']
                     <a href="{{ url_for('channel.item', ytc_id=channel['extractor_data']) ~ '/feed' }}">
                         <i class='ion-logo-rss' style="font-size: 21px"></i>
                     </a>
+                    {% if files_url %}
+                    <a href="{{ files_url }}" title="Download" aria-label="Download">
+                        <i class='ion-md-download' style="font-size: 21px"></i>
+                    </a>
+                    {% endif %}
                     <b>&nbsp;{{ videocount | commafy }}</b>
                 </div>
             </div>

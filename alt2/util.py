@@ -837,6 +837,31 @@ def set_loggedin_cookie(response):
                         max_age=LOGGEDIN_MAX_AGE)
 
 
+CHANNEL_FILES_URL = 'https://pub.altcensored.com/files/'
+
+
+def channel_files_ids():
+    """Ids of the channels that have downloadable files, per the published index."""
+    ids = cache.get('channel_files_ids')
+    if ids is None:
+        try:
+            response = requests.get(CHANNEL_FILES_URL + 'index.json', timeout=2)
+            response.raise_for_status()
+            ids, ttl = {entry['id'] for entry in response.json()}, 3600
+        except (requests.RequestException, ValueError, KeyError, TypeError) as e:
+            logger.warning('channel files index unavailable: %s', e)
+            ids, ttl = set(), 300
+        cache.set('channel_files_ids', ids, timeout=ttl)
+    return ids
+
+
+def channel_files_url(channel_id):
+    """The channel's entry on the files index page, or None if it has no files."""
+    if channel_id in channel_files_ids():
+        return CHANNEL_FILES_URL + '#' + channel_id
+    return None
+
+
 def verify_turnstile_token(token, secret_key):
     response = requests.post(
         'https://challenges.cloudflare.com/turnstile/v0/siteverify',

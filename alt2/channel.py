@@ -7,7 +7,7 @@ from .pagination import Pagination
 from datatables import ColumnDT, DataTables
 from .util import (channels_latest, channels_deleted, channels_popular, channels_newest, channels_limited, channels_archived,
                    channeli, channeli_videocount, channeli_videos_newest, channeli_videos_popular,
-                   get_channelcount, get_delchannelcount, get_archivechannelcount, get_current_user
+                   get_channelcount, get_delchannelcount, get_archivechannelcount, get_current_user, channel_files_url
                    )
 from . import config
 
@@ -170,7 +170,8 @@ def item(ytc_id,page):
     if FLASH_MSG is not None:
         flash(Markup(FLASH_MSG), 'error')
 
-    return render_template('channel/channel_item.html', pagination=pagination, channel=channel, videos=videos, videocount=videocount, order=order, watchlater=watchlater)
+    return render_template('channel/channel_item.html', pagination=pagination, channel=channel, videos=videos, videocount=videocount, order=order, watchlater=watchlater,
+                           files_url=channel_files_url(channel['extractor_data']))
 
 
 @bp.route('/<ytc_id>/popular', defaults={'page': 1})
@@ -187,7 +188,8 @@ def item_popular(ytc_id,page):
         abort(404)
     pagination = Pagination(page, PER_PAGE, videocount)
     watchlater = get_current_user().watchlater if get_current_user() else None
-    return render_template('channel/channel_item.html', pagination=pagination, channel=channel, videos=videos, videocount=videocount, order=order, watchlater=watchlater)
+    return render_template('channel/channel_item.html', pagination=pagination, channel=channel, videos=videos, videocount=videocount, order=order, watchlater=watchlater,
+                           files_url=channel_files_url(channel['extractor_data']))
 
 
 @bp.route('/<ytc_id>/feed', defaults={'page': 1})

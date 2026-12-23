@@ -84,6 +84,9 @@ def no_network(monkeypatch):
         raise AssertionError("unexpected network call in test")
     import alt2.video
     monkeypatch.setattr(alt2.video, "check_ac_object_exists", boom)
+    # the channel page reads the published files index; no channel has files here
+    import alt2.channel
+    monkeypatch.setattr(alt2.channel, "channel_files_url", lambda channel_id: None)
 
 
 @pytest.fixture(autouse=True)

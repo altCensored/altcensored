@@ -28,6 +28,7 @@
             <thead><tr><th>Endpoint</th><th>Cost</th></tr></thead>
             <tbody>
 <tr><td><code>GET /videos</code></td><td>1 credit per request (up to 50 ids)</td></tr>
+<tr><td><code>GET /videos/&lt;id&gt;/play</code></td><td>1 credit per video</td></tr>
 <tr><td><code>GET /channels</code></td><td>1 credit per request (up to 20 ids)</td></tr>
 <tr><td><code>GET /channels/&lt;id&gt;/videos</code></td><td>1 credit per page</td></tr>
 <tr><td><code>GET /availability/&lt;id&gt;</code></td><td>free, no key</td></tr>
@@ -80,6 +81,17 @@
     "viewcount": 12345
   }
 ]</code></pre>
+
+          <h4 id="play">GET /videos/&lt;id&gt;/play</h4>
+          <p>The address of the copy the web player would use, for players. <b>1 credit.</b></p>
+<pre><code>curl -H "X-API-Key: YOUR_KEY" "https://altcensored.com/api/v1/videos/yN4Uu0OlmTg/play"
+
+{
+  "id": "yN4Uu0OlmTg",
+  "url": "https://archive.org/download/youtube-yN4Uu0OlmTg/yN4Uu0OlmTg/Example_title-yN4Uu0OlmTg"
+}</code></pre>
+          <p><code>url</code> has no file extension: try <code>.mp4</code>, <code>.webm</code>, <code>.mkv</code> and <code>.ogv</code>
+          in that order. An unknown or unavailable video gives <code>404</code>.</p>
 
           <h4 id="channels">GET /channels</h4>
           <p>Look up channels by YouTube channel id. <b>1 credit.</b></p>
@@ -159,7 +171,7 @@
           <p><code>ia.reason</code> is one of <code>dark</code>, <code>restricted</code>, <code>loggedin</code>, <code>novideo</code>
           or <code>unknown</code>.</p>
           <p><b>Availability means "on record", not "serving right now".</b> It is not checked live. Use the <code>watch</code> link
-          to reach a copy. The API never returns file names or download links.</p>
+          to reach a copy, or <a href="#play"><u>/play</u></a> for its address.</p>
 
           <h4 id="channel-fields">Channel object</h4>
           <table class="pure-table pure-table-horizontal">
@@ -197,7 +209,7 @@
           <h4 id="scope">What the API does not do</h4>
           <ul>
             <li>No search and no bulk export. Look things up by id, or walk a channel page by page.</li>
-            <li>No video files, download links or storage paths.</li>
+            <li>No bulk download. A file address is given for one video at a time (<a href="#play"><u>/play</u></a>).</li>
             <li>No paid plans. The allowance is 1000 credits a month for everyone.</li>
           </ul>
           <p>Videos and channels that are hidden on the site are also absent from the API. Do not hammer the API, and cache responses.

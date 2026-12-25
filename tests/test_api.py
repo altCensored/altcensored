@@ -214,6 +214,35 @@ def test_videos_cap_is_50(client, key):
     assert get(client, f"/api/v1/videos?id={ids}", key).status_code == 200
 
 
+# --- play ---------------------------------------------------------------------
+
+def test_play_returns_the_player_address(client, key, app, fake_redis, monkeypatch):
+    import alt2.video
+    monkeypatch.setattr(alt2.video, "check_ac_object_exists", lambda vid: True)
+    ia = get(client, "/api/v1/videos/vid_ia_00002/play", key)
+    ac = get(client, "/api/v1/videos/vid_ac_00003/play", key)
+    assert ia.status_code == ac.status_code == 200
+    assert ia.get_json() == {"id": "vid_ia_00002",
+                             "url": app.config["IARCHIVEURL"] + "vid_ia_00002/vid_ia_00002"}
+    assert ac.get_json() == {"id": "vid_ac_00003",
+                             "url": app.config["VIDEOSERVER_URL"] + "vid_ac_00003/vid_ac_00003"}
+    assert ia.headers["X-API-Credit-Cost"] == "1"
+    assert _credits(fake_redis) == [2] and _reqs(fake_redis) == {"play": 2}
+
+
+def test_play_unavailable_or_unknown_is_404_and_free(client, key, fake_redis, monkeypatch):
+    import alt2.video
+    monkeypatch.setattr(alt2.video, "check_ac_object_exists", lambda vid: False)
+    # vid_ac_00003 is flagged as ours but not in storage, and has no IA file
+    for vid in ("vid_ac_00003", "vid_gone_0004", "nope"):
+        assert get(client, f"/api/v1/videos/{vid}/play", key).status_code == 404, vid
+    assert fake_redis.data == {}
+
+
+def test_play_needs_a_key(client):
+    assert client.get("/api/v1/videos/vid_ia_00002/play").status_code == 401
+
+
 # --- channels -----------------------------------------------------------------
 
 def test_channels_include_removed(client, key):

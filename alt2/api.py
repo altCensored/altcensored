@@ -3,7 +3,8 @@
 Keys are stateless: ac_<user id>_<version>_<hmac>. The HMAC (SECRET_KEY) proves the key was
 issued by us without a database read; the version, kept in altcen_user.settings, lets a user
 regenerate (a new version kills every older key). Credits are a monthly Redis counter per user.
-A response never carries a file name or download URL, only availability booleans.
+Only /videos/<id>/play carries a file address (the one the web player uses); every other
+response has availability booleans and no file name or download URL.
 """
 import hashlib
 import hmac
@@ -19,6 +20,7 @@ from sqlalchemy import func, select
 from . import config, util
 from .database import db_session
 from .models import MvChannel, MvVideo, User
+from .video import _resolve_video_url
 
 logger = logging.getLogger(__name__)
 
@@ -244,6 +246,22 @@ def videos():
     rows = {v.extractor_data: v for v in db_session.execute(
         select(MvVideo).filter(MvVideo.extractor_data.in_(ids))).scalars()}
     return jsonify([_video_json(rows[i], cols) for i in ids if i in rows])
+
+
+@bp.route('/videos/<video_id>/play')
+@api_key_required
+def video_play(video_id):
+    """The address the web player would use, URL-encoded, without the file extension."""
+    video = db_session.execute(select(MvVideo).filter(MvVideo.extractor_data == video_id)).scalar()
+    if video is None:
+        return _error(404, 'Unknown video')
+    url = _resolve_video_url(video, video_id)
+    if url == current_app.config['VIDEOSERVER_URL'] + 'unavailable/unavailable':
+        return _error(404, 'Video unavailable')
+    if err := _charge(1):
+        return err
+    _count_request('play')
+    return jsonify(id=video.extractor_data, url=url)
 
 
 @bp.route('/channels')

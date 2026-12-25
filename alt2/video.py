@@ -1,5 +1,4 @@
 import logging
-import os
 import json
 import re
 from flask import (
@@ -8,6 +7,7 @@ from markupsafe import Markup
 from sqlalchemy import func, text, case, select, nullslast
 from sqlalchemy.orm.attributes import flag_modified
 from threading import Thread
+from urllib.parse import quote
 from .database import db_session
 from .models import MvVideo, MvChannel, MvCategory, MvPlaylist, MvAltcenUser, User, Playlist
 from .pagination import Pagination
@@ -26,6 +26,18 @@ FLASH_MSG = config.FLASH_MSG
 
 PER_PAGE = 24
 CHANN_MAX_RESULT = 28
+
+
+# Endings a stored file name may carry. Anything else after a dot is part of the title.
+FILE_EXT_RE = re.compile(r'\.(mp4|webm|mkv|ogv|jpe?g|webp|png|temp|f\d+)$', re.IGNORECASE)
+
+
+def _ia_name(filename):
+    """A stored file name without its extension, safe to put in a URL. Stored names are a mix
+    of encoded and raw, so existing %XX stays and only what would break the request is encoded."""
+    name = FILE_EXT_RE.sub('', filename)
+    name = re.sub(r'%(?![0-9A-Fa-f]{2})', '%25', name)
+    return quote(name, safe="%/:()!'*,;@&=+$")
 
 
 def _resolve_video_url(video: MvVideo, video_id: str) -> str:
@@ -47,16 +59,14 @@ def _resolve_video_url(video: MvVideo, video_id: str) -> str:
         return unavailable_url
 
     if video.videofile:
-        root, _ext = os.path.splitext(video.videofile)
-        return IARCHIVEURL + video_id + "/" + root
+        return IARCHIVEURL + video_id + "/" + _ia_name(video.videofile)
 
     if (
         video.thumbnail_ytdlp
         and 'maxresdefault' not in video.thumbnail_ytdlp
         and not video.thumbnail_ytdlp.startswith(('http://', 'https://'))
     ):
-        root, _ext = os.path.splitext(video.thumbnail_ytdlp)
-        return IARCHIVEURL + video_id + "/" + root
+        return IARCHIVEURL + video_id + "/" + _ia_name(video.thumbnail_ytdlp)
 
     return unavailable_url
 

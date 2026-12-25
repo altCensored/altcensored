@@ -77,3 +77,17 @@ def test_youtube_thumbnail_is_not_a_filename(resolve, thumbnail):
 
 def test_image_name_gives_the_ia_file_when_there_is_no_videofile(resolve):
     assert resolve(video(exists_ia=True, thumbnail="abc.webp")) == IAURL + "abc/abc"
+
+
+@pytest.mark.parametrize("stored,sent", [
+    ("clip.webm", "clip"),
+    ("clip.f248", "clip"),
+    # no extension: a dot in the title must not cut the name
+    ("94.5%_Efficacy-abc", "94.5%25_Efficacy-abc"),
+    ("so dumb... (a programmer)", "so%20dumb...%20(a%20programmer)"),
+    ("bonus_30%_truck.mp4", "bonus_30%25_truck"),
+    ("Book_%2B_100%25.mkv", "Book_%2B_100%25"),  # already encoded: left alone
+    ("now \uff5c #1?.mp4", "now%20%EF%BD%9C%20%231%3F"),
+])
+def test_stored_name_becomes_a_working_address(resolve, stored, sent):
+    assert resolve(video(videofile=stored)) == IAURL + "abc/" + sent

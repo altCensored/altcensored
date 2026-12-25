@@ -12,6 +12,7 @@ import logging
 import re
 from datetime import datetime, timezone
 from functools import wraps
+from urllib.parse import quote
 
 import redis
 from flask import Blueprint, current_app, g, jsonify, request
@@ -248,10 +249,17 @@ def videos():
     return jsonify([_video_json(rows[i], cols) for i in ids if i in rows])
 
 
+def _encode_url(url):
+    """Make a player address safe to request as it is. Stored file names are a mix of encoded
+    and raw, so existing %XX stays and only what would break the request is encoded."""
+    url = re.sub(r'%(?![0-9A-Fa-f]{2})', '%25', url)
+    return quote(url, safe="%:/()!'*,;@&=+$")
+
+
 @bp.route('/videos/<video_id>/play')
 @api_key_required
 def video_play(video_id):
-    """The address the web player would use, without the file extension."""
+    """The address the web player would use, URL-encoded, without the file extension."""
     video = db_session.execute(select(MvVideo).filter(MvVideo.extractor_data == video_id)).scalar()
     if video is None:
         return _error(404, 'Unknown video')
@@ -261,7 +269,7 @@ def video_play(video_id):
     if err := _charge(1):
         return err
     _count_request('play')
-    return jsonify(id=video.extractor_data, url=url)
+    return jsonify(id=video.extractor_data, url=_encode_url(url))
 
 
 @bp.route('/channels')

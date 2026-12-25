@@ -230,6 +230,19 @@ def test_play_returns_the_player_address(client, key, app, fake_redis, monkeypat
     assert _credits(fake_redis) == [2] and _reqs(fake_redis) == {"play": 2}
 
 
+@pytest.mark.parametrize("stored,sent", [
+    ("why so (a programmer)", "why%20so%20(a%20programmer)"),
+    ("bonus_30%_truck", "bonus_30%25_truck"),
+    ("94.5%_Efficacy", "94.5%25_Efficacy"),
+    ("Book_%2B_100%25", "Book_%2B_100%25"),  # already encoded: left alone
+    ("now ｜ #1?", "now%20%EF%BD%9C%20%231%3F"),
+])
+def test_play_address_is_url_encoded(app, stored, sent):
+    from alt2 import api
+    base = "https://archive.org/download/youtube-abc/"
+    assert api._encode_url(base + stored) == base + sent
+
+
 def test_play_unavailable_or_unknown_is_404_and_free(client, key, fake_redis, monkeypatch):
     import alt2.video
     monkeypatch.setattr(alt2.video, "check_ac_object_exists", lambda vid: False)

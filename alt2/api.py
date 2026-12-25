@@ -28,7 +28,8 @@ bp = Blueprint('api', __name__, url_prefix='/api/v1')
 
 MAX_VIDEO_IDS = 50
 MAX_CHANNEL_IDS = 20
-CHANNEL_VIDEOS_PER_PAGE = 50
+LIST_PER_PAGE = 50
+SORTS = ('newest', 'popular')
 KEY_RE = re.compile(r'ac_(\d+)_(\d+)_([0-9a-f]{32})')
 VIDEO_COLUMNS = {'description', 'category', 'viewcount', 'tags'}
 CHANNEL_COLUMNS = {'description'}
@@ -229,6 +230,29 @@ def _columns(allowed):
     return cols, None
 
 
+def _sort_and_page():
+    """(sort, offset) from ?sort=&page=, or an error response."""
+    sort = request.args.get('sort', 'newest')
+    if sort not in SORTS:
+        return None, None, _error(400, 'sort must be newest or popular')
+    try:
+        page = int(request.args.get('page', '1'))
+    except ValueError:
+        return None, None, _error(400, 'page must be a whole number')
+    if page < 1:
+        return None, None, _error(400, 'page starts at 1')
+    return sort, (page - 1) * LIST_PER_PAGE, None
+
+
+def _channels_json(channels, columns=()):
+    # videocount is what /channels/<id>/videos serves; mv_channel.video_count is YouTube's own count
+    held = dict(db_session.execute(
+        select(MvVideo.source_extractor_data, func.count())
+        .filter(MvVideo.source_extractor_data.in_([c.extractor_data for c in channels]))
+        .group_by(MvVideo.source_extractor_data)).all())
+    return [_channel_json(c, held.get(c.extractor_data, 0), columns) for c in channels]
+
+
 # --- endpoints ----------------------------------------------------------------
 
 @bp.route('/videos')
@@ -278,31 +302,49 @@ def channels():
     _count_request('channels')
     rows = {c.extractor_data: c for c in db_session.execute(
         select(MvChannel).filter(MvChannel.extractor_data.in_(ids))).scalars()}
-    # videocount is what /channels/<id>/videos serves; mv_channel.video_count is YouTube's own count
-    held = dict(db_session.execute(
-        select(MvVideo.source_extractor_data, func.count()).filter(MvVideo.source_extractor_data.in_(list(rows)))
-        .group_by(MvVideo.source_extractor_data)).all())
-    return jsonify([_channel_json(rows[i], held.get(i, 0), cols) for i in ids if i in rows])
+    return jsonify(_channels_json([rows[i] for i in ids if i in rows], cols))
+
+
+@bp.route('/videos/list')
+@api_key_required
+def videos_list():
+    sort, offset, err = _sort_and_page()
+    if err:
+        return err
+    if err := _charge(1):
+        return err
+    _count_request('videos_list')
+    listing = util.videos_popular if sort == 'popular' else util.videos_newest
+    return jsonify([_video_json(v) for v in listing(LIST_PER_PAGE, offset)])
+
+
+@bp.route('/channels/list')
+@api_key_required
+def channels_list():
+    sort, offset, err = _sort_and_page()
+    if err:
+        return err
+    if err := _charge(1):
+        return err
+    _count_request('channels_list')
+    listing = util.channels_popular if sort == 'popular' else util.channels_newest
+    return jsonify(_channels_json(listing(LIST_PER_PAGE, offset)))
 
 
 @bp.route('/channels/<channel_id>/videos')
 @api_key_required
 def channel_videos(channel_id):
-    try:
-        page = int(request.args.get('page', '1'))
-    except ValueError:
-        return _error(400, 'page must be a whole number')
-    if page < 1:
-        return _error(400, 'page starts at 1')
+    sort, offset, err = _sort_and_page()
+    if err:
+        return err
     channel = util.channeli(channel_id)
     if channel is None:
         return _error(404, 'Unknown channel')
     if err := _charge(1):
         return err
     _count_request('channel_videos')
-    videos = util.channeli_videos_newest(channel.extractor_data, CHANNEL_VIDEOS_PER_PAGE,
-                                         (page - 1) * CHANNEL_VIDEOS_PER_PAGE)
-    return jsonify([_video_json(v) for v in videos])
+    listing = util.channeli_videos_popular if sort == 'popular' else util.channeli_videos_newest
+    return jsonify([_video_json(v) for v in listing(channel.extractor_data, LIST_PER_PAGE, offset)])
 
 
 def _count_request(endpoint):

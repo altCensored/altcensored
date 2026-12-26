@@ -1,4 +1,4 @@
--- Sample data: a few channels and videos as altcensored.com shows them publicly. No user data.
+-- Sample data: a few channels and videos as altcensored.com shows them publicly. The only user is a made-up demo account.
 -- Optional. Load into a new database after 'ytac init --create-views', then run 'ytac refresh'.
 
 BEGIN;
@@ -203,5 +203,34 @@ ON CONFLICT DO NOTHING;
 -- the rows above keep their ids: move the sequences past them
 SELECT setval('source_id_seq', (SELECT max(id) FROM source));
 SELECT setval('video_id_seq', (SELECT max(id) FROM video));
+
+-- A made-up account to try the logged-in pages: demo / demo. The password is public, so
+-- never load this file on a site that others can reach.
+INSERT INTO altcen_user (id, email, email_verified, email_subscribed, password, username, description,
+                         public, contributor, view_counter, watched, watchlater, created_date, updated,
+                         email_lastsent_date, navtabs, navtabs_index, settings)
+VALUES (1, 'demo@example.com', true, false, 'scrypt:32768:8:1$XHrrv6U274GWN0b0$cdd8eab8d5a5bd183e7d3ed8ca1a66ff729fc6f61ca5a2e4a8948646406419524a68766ce862464eb4d065a35e075ec8495d48be843f4d6db41fd3174ed42f56', 'demo', 'Demo account',
+        true, false, 0, '{}', '{}', now(), now(), now(), '{video,channel,playlist}', '{video,channel,playlist}',
+        '{"theme": "light", "locale": "en", "autoplay": "True", "playnext": "True", "looplist": "True"}')
+ON CONFLICT DO NOTHING;
+
+-- a public playlist with two videos of each of the first channels
+INSERT INTO playlist (id, hashid, title, description, user_id, videos, video_count, featured_video_id,
+                      public, view_counter, created, updated)
+SELECT 1, 'ACsamplePlaylist00000001', 'Sample playlist', 'A few of the sample videos', 1, array_agg(extractor_data ORDER BY n, id),
+       count(*), (array_agg(extractor_data ORDER BY n, id))[1], true, 0, now(), now()
+FROM (SELECT v.id, v.extractor_data, row_number() OVER (PARTITION BY c.source_id ORDER BY v.published DESC, v.id) AS n
+      FROM video v JOIN content c ON c.video_id = v.id) x
+WHERE n <= 2
+ON CONFLICT DO NOTHING;
+
+UPDATE altcen_user u SET featured_playlist = jsonb_build_object('pl_id', p.id, 'pl_title', p.title,
+    'extractor_data', v.extractor_data, 'thumbnail', v.thumbnail_ytdlp, 'thumbnail_ac', v.thumbnail_ac,
+    'exists_ac', v.ac_exists, 'exists_ia', v.ia_exists)
+FROM playlist p JOIN video v ON v.extractor_data = p.featured_video_id
+WHERE u.id = 1 AND p.id = 1 AND p.user_id = u.id;
+
+SELECT setval('altcen_user_id_seq', (SELECT max(id) FROM altcen_user));
+SELECT setval('playlist_id_seq', (SELECT max(id) FROM playlist));
 
 COMMIT;

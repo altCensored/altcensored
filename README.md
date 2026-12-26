@@ -38,7 +38,7 @@ The database layout comes from the [ytac](https://github.com/altCensored/ytac) p
         export ALTC_LOGGEDIN_SECRET=change-me-too
         flask --app alt2 run --debug
 
-5. Optional: load sample data, a few channels and videos as altcensored.com shows them. Run this after step 3, with `YTAC_DATABASE_URL` still set. Videos play from archive.org, and thumbnails load through altcensored.com.
+5. Optional: load sample data, a few channels and videos as altcensored.com shows them. Run this after step 3, with `YTAC_DATABASE_URL` still set. Videos play from archive.org, and thumbnails load through altcensored.com. It also adds a playlist and an account, `demo` / `demo`, to try the logged-in pages. That password is public, so never load the sample on a site that others can reach.
 
         psql -d ytac -f sample_data.sql
         ytac refresh

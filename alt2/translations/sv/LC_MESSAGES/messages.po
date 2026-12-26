@@ -1659,3 +1659,7 @@ msgstr "Status"
 #: alt2/templates/_helpers.html
 msgid "Removed"
 msgstr "Borttagen"
+
+#: alt2/templates/channel/channel_index.html
+msgid "monitored"
+msgstr "övervakade"

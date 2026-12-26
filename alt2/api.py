@@ -357,10 +357,14 @@ def channels_list():
     cols, err = _columns(CHANNEL_COLUMNS)
     if err:
         return err
+    deleted = request.args.get('deleted', '0')
+    if deleted not in ('0', '1'):
+        return _error(400, 'deleted must be 0 or 1')
     if err := _charge(1):
         return err
     _count_request('channels_list')
-    return jsonify(_channels_json(util.channels_with_videos(sort, LIST_PER_PAGE, offset), cols))
+    rows = util.channels_with_videos(sort, LIST_PER_PAGE, offset, deleted == '1')
+    return jsonify(_channels_json(rows, cols))
 
 
 @bp.route('/channels/<channel_id>/videos')

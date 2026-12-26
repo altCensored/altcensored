@@ -5,7 +5,7 @@ from .database import db_session
 from .models import MvVideo, MvChannel
 from .pagination import Pagination
 from datatables import ColumnDT, DataTables
-from .util import (channels_latest, channels_deleted, channels_popular, channels_newest, channels_limited, channels_archived,
+from .util import (channels_latest, channels_deleted, channels_popular, channels_newest, channels_archived,
                    channeli, channeli_videocount, channeli_videos_newest, channeli_videos_popular,
                    channels_filtered, channels_filtered_count,
                    get_channelcount, get_delchannelcount, get_archivechannelcount, get_current_user, channel_files_url
@@ -128,8 +128,7 @@ def deleted_feed(page):
 @bp.route('/limited', defaults={'page': 1})
 @bp.route('/limited/page/<int:page>')
 def limited(page):
-    # no sort picked: the channels with the most limited videos first
-    return _channel_listing(page, channels_limited, get_channelcount, 'channelcount', None, show='limited')
+    return _filtered_listing(page, 'limited', 'latest')
 
 
 def _filtered_listing(page, show, sort):
@@ -149,8 +148,8 @@ def deleted_sorted(sort, page):
     return _filtered_listing(page, 'deleted', sort)
 
 
-@bp.route('/limited/<any(latest, newest, popular):sort>', defaults={'page': 1})
-@bp.route('/limited/<any(latest, newest, popular):sort>/page/<int:page>')
+@bp.route('/limited/<any(newest, popular):sort>', defaults={'page': 1})
+@bp.route('/limited/<any(newest, popular):sort>/page/<int:page>')
 def limited_sorted(sort, page):
     return _filtered_listing(page, 'limited', sort)
 
@@ -158,7 +157,8 @@ def limited_sorted(sort, page):
 @bp.route('/archived', defaults={'page': 1})
 @bp.route('/archived/page/<int:page>')
 def archived(page):
-    return _channel_listing(page, channels_archived, get_archivechannelcount, 'archivechannelcount', 'archived')
+    return _channel_listing(page, channels_archived, get_archivechannelcount, 'archivechannelcount', 'archived',
+                            show='archived')
 
 
 @bp.route('/feed', defaults={'page': 1})

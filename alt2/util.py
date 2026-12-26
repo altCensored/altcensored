@@ -584,14 +584,6 @@ def channels_deleted(PER_PAGE, offset):
 
 
 @cache.memoize(timeout=3600)
-def channels_limited(PER_PAGE, offset):
-    return _exec_listing(
-        select(MvChannel).order_by(MvChannel.limited.desc(), MvChannel.extractor_data.desc()),
-        PER_PAGE, offset,
-    )
-
-
-@cache.memoize(timeout=3600)
 def channels_archived(PER_PAGE, offset):
     return _exec_listing(
         select(MvChannel).filter(MvChannel.archive_full).order_by(MvChannel.id.desc()),

@@ -33,15 +33,19 @@
         <div class="pure-u-1 pure-u-md-2-24"></div>
         <div class="pure-u-1 pure-u-md-20-24">
             <div class="pure-g h-box">
-                {# left: which channels (click again to show all). right: their order #}
+                {# left: which channels. right: their order #}
                 <div class="pure-u-10-24">
                     <div class="pure-u-1 pure-md-1-3 sort-nav-item">
-                        <a href="{{ url_for('channel.index') if show == 'deleted' else url_for('channel.deleted') }}" class="pure-menu-item {{'selected' if show == 'deleted' }}">
+                        <a href="{{ url_for('channel.index') }}" class="pure-menu-item {{'selected' if not show }}">
+                            {{ gettext('all') }}</a>
+                    </div>
+                    <div class="pure-u-1 pure-md-1-3 sort-nav-item">
+                        <a href="{{ url_for('channel.deleted') }}" class="pure-menu-item {{'selected' if show == 'deleted' }}">
                             <span style="color: #ff0000; ">{{ gettext('deleted') }}</span></a>
                     </div>
                     <div class="pure-u-1 pure-md-1-3 sort-nav-item">
-                        <a href="{{ url_for('channel.index') if show == 'limited' else url_for('channel.limited') }}" class="pure-menu-item {{'selected' if show == 'limited' }}">
-                            {{ gettext('monitored') }}</a>
+                        <a href="{{ url_for('channel.limited') }}" class="pure-menu-item {{'selected' if show == 'limited' }}">
+                            {{ gettext('limited') }}</a>
                     </div>
                     <div class="pure-u-1 pure-md-1-3 sort-nav-item">
                         <i class='ion-ios-albums'  style="font-size: 24px"></i>
@@ -58,7 +62,7 @@
                 <div class="pure-u-4-24"></div>
                 <div class="pure-u-10-24" style="text-align:right;">
                     <div class="pure-u-1 pure-md-1-3 sort-nav-item">
-                        <a href="{% if show == 'deleted' %}{{ url_for('channel.deleted') }}{% elif show == 'limited' %}{{ url_for('channel.limited_sorted', sort='latest') }}{% else %}{{ url_for('channel.index') }}{% endif %}" class="pure-menu-item {{'selected' if order == 'latest' }}">
+                        <a href="{% if show == 'deleted' %}{{ url_for('channel.deleted') }}{% elif show == 'limited' %}{{ url_for('channel.limited') }}{% else %}{{ url_for('channel.index') }}{% endif %}" class="pure-menu-item {{'selected' if order == 'latest' }}">
                             {{ gettext('latest') }}</a>
                     </div>
                     <div class="pure-u-1 pure-md-1-3 sort-nav-item">

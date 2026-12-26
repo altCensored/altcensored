@@ -30,7 +30,7 @@ _UNIQUE_LAST = ("id DESC", "extractor_data DESC")
 @pytest.mark.parametrize("name,args", [
     ("videos_latest", ()), ("videos_popular", ()), ("videos_trending", ()), ("videos_newest", ()),
     ("channels_latest", ()), ("channels_newest", ()), ("channels_popular", ()),
-    ("channels_deleted", ()), ("channels_limited", ()), ("channels_archived", ()),
+    ("channels_deleted", ()), ("channels_filtered", ("limited", "popular")), ("channels_archived", ()),
     ("channeli_videos_newest", ("UCx",)), ("channeli_videos_popular", ("UCx",)),
     ("users_newest", ()), ("users_popular", ()),
 ])

@@ -11,10 +11,6 @@
 <meta property="og:url" content="https://{{ config['MYSERVER_NAME'] }}">
 <meta property="og:title" content="{{ videocount | viewdisplay }}+ Limited State/Deleted Videos; {{ delchannelcount | viewdisplay }} Deleted Channels">
 
-<script>
-function openHash(){var e=document.getElementById(location.hash.slice(1));while(e){if(e.tagName==='DETAILS')e.open=true;e=e.parentElement;}}
-window.addEventListener('hashchange',openHash);openHash();
-</script>
 {% endblock %}
 {% block content %}
 
@@ -317,9 +313,10 @@ Logo and favicon are available in high-resolution vector format upon request.</p
         </div>
       </div>
 
-<script>
+<script nonce="{{ csp_nonce() }}">
 function openHash(){var e=document.getElementById(location.hash.slice(1));while(e){if(e.tagName==='DETAILS')e.open=true;e=e.parentElement;}}
 window.addEventListener('hashchange',openHash);openHash();
+var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();
 </script>
 
 {% endblock %}

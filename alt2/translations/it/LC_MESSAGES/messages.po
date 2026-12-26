@@ -1719,3 +1719,23 @@ msgstr "Rimosso"
 #: alt2/templates/channel/channel_index.html
 msgid "all"
 msgstr "tutti"
+
+#: alt2/templates/about/about_index.html
+msgid "Is there a Kodi add-on?"
+msgstr "Esiste un add-on per Kodi?"
+
+#: alt2/templates/about/about_index.html
+msgid "Download the add-on"
+msgstr "Scarica l'add-on"
+
+#: alt2/templates/about/about_index.html
+msgid "Create an API key under Settings, User"
+msgstr "Crea una chiave API in Impostazioni, Utente"
+
+#: alt2/templates/about/about_index.html
+msgid "In Kodi, turn on \"Unknown sources\", then choose \"Install from zip file\""
+msgstr "In Kodi, attiva \"Origini sconosciute\", quindi scegli \"Installa da un file zip\""
+
+#: alt2/templates/about/about_index.html
+msgid "Enter your API key in the add-on settings"
+msgstr "Inserisci la tua chiave API nelle impostazioni dell'add-on"

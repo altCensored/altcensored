@@ -1663,3 +1663,23 @@ msgstr "Borttagen"
 #: alt2/templates/channel/channel_index.html
 msgid "all"
 msgstr "alla"
+
+#: alt2/templates/about/about_index.html
+msgid "Is there a Kodi add-on?"
+msgstr "Finns det ett Kodi-tillägg?"
+
+#: alt2/templates/about/about_index.html
+msgid "Download the add-on"
+msgstr "Ladda ner tillägget"
+
+#: alt2/templates/about/about_index.html
+msgid "Create an API key under Settings, User"
+msgstr "Skapa en API-nyckel under Inställningar, Användare"
+
+#: alt2/templates/about/about_index.html
+msgid "In Kodi, turn on \"Unknown sources\", then choose \"Install from zip file\""
+msgstr "Aktivera \"Okända källor\" i Kodi och välj sedan \"Installera från zip-fil\""
+
+#: alt2/templates/about/about_index.html
+msgid "Enter your API key in the add-on settings"
+msgstr "Ange din API-nyckel i tilläggets inställningar"

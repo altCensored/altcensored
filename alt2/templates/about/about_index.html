@@ -11,10 +11,6 @@
 <meta property="og:url" content="https://{{ config['MYSERVER_NAME'] }}">
 <meta property="og:title" content="{{ videocount | viewdisplay }}+ Limited State/Deleted Videos; {{ delchannelcount | viewdisplay }} Deleted Channels">
 
-<script>
-function openHash(){var e=document.getElementById(location.hash.slice(1));while(e){if(e.tagName==='DETAILS')e.open=true;e=e.parentElement;}}
-window.addEventListener('hashchange',openHash);openHash();
-</script>
 {% endblock %}
 {% block content %}
 
@@ -81,7 +77,7 @@ window.addEventListener('hashchange',openHash);openHash();
           </p>
 
           <div class="donate-crypto">
-    <details><summary>
+    <details id="faq"><summary>
     <b>{{ gettext('Frequently Asked Questions') }}</b>
     </summary>
 <div>
@@ -112,6 +108,13 @@ YouTube channel and video identifiers can also be used') }}:</p>
       </ul>
     </p>
     </p>
+     <h4 id="kodi">{{ gettext('Is there a Kodi add-on?') }}</h4>
+      <ol>
+        <li><a href="{{ url_for('static', filename='static/plugin.video.altcensored-0.6.4.zip') }}"><b><u>{{ gettext('Download the add-on') }}</u></b></a></li>
+        <li><a href="{{ url_for('settings.update_user') }}"><u>{{ gettext('Create an API key under Settings, User') }}</u></a></li>
+        <li>{{ gettext('In Kodi, turn on "Unknown sources", then choose "Install from zip file"') }}</li>
+        <li>{{ gettext('Enter your API key in the add-on settings') }}</li>
+      </ol>
      <h4>{{ gettext('How can I embed videos?') }}</h3>
       <p>{{ gettext('Videos can be embedded (with or without iframes) using the same syntax as YouTube') }}:
         <a href = "https://www.youtube.com/embed/yN4Uu0OlmTg" target="_blank">
@@ -125,7 +128,7 @@ src="https://www.altcensored.com/embed/yN4Uu0OlmTg">
 &lt;/iframe&gt;
 </code></pre>
 <div style="margin-left:0.6em">
-                <details><summary>
+                <details id="privacy"><summary>
 <b>{{ gettext('Privacy Policy') }}</b>
                 </summary>
 
@@ -310,8 +313,8 @@ Logo and favicon are available in high-resolution vector format upon request.</p
         </div>
       </div>
 
-<script>
-function openHash(){var e=document.getElementById(location.hash.slice(1));while(e){if(e.tagName==='DETAILS')e.open=true;e=e.parentElement;}}
+<script nonce="{{ csp_nonce() }}">
+function openHash(){var e=document.getElementById(location.hash.slice(1));while(e){if(e.tagName==='DETAILS')e.open=true;e=e.parentElement;}var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();}
 window.addEventListener('hashchange',openHash);openHash();
 </script>
 

@@ -391,6 +391,19 @@ def test_private_playlist_is_for_its_owner_only(client, app, sql, key, engine, f
     assert _listed(client, key, "/api/v1/playlists/list") == []
 
 
+# --- thumbnails ---------------------------------------------------------------
+
+def test_listings_give_thumbnails_only_when_asked(client, key):
+    for path in ("/api/v1/videos/list", "/api/v1/channels/list", f"/api/v1/channels/{CHAN_A}/videos",
+                 "/api/v1/playlists/plAliceOne01/videos"):
+        assert "thumbnail" not in get(client, path, key).get_json()[0], path
+        rows = get(client, path + "?columns=thumbnail,description", key).get_json()
+        assert all(r["thumbnail"] and " " not in r["thumbnail"] and "description" in r for r in rows), path
+        assert get(client, path + "?columns=videofile", key).status_code == 400, path
+    playlist = get(client, "/api/v1/playlists/list", key).get_json()[0]
+    assert playlist["thumbnail"]
+
+
 # --- availability (no key) ----------------------------------------------------
 
 def test_availability_needs_no_key_and_costs_nothing(client, fake_redis):

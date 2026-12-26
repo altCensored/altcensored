@@ -34,8 +34,8 @@ VIDEO_SORTS = ('latest', 'newest', 'popular', 'trending')  # as on the site
 CHANNEL_SORTS = ('latest', 'newest', 'popular')
 PLAYLIST_SORTS = ('newest', 'popular')
 KEY_RE = re.compile(r'ac_(\d+)_(\d+)_([0-9a-f]{32})')
-VIDEO_COLUMNS = {'description', 'category', 'viewcount', 'tags'}
-CHANNEL_COLUMNS = {'description'}
+VIDEO_COLUMNS = {'description', 'category', 'viewcount', 'tags', 'thumbnail'}
+CHANNEL_COLUMNS = {'description', 'thumbnail'}
 
 
 # --- keys ---------------------------------------------------------------------
@@ -174,6 +174,15 @@ def _watch_url(video_id):
     return f'https://{host}/watch?v={video_id}'
 
 
+def _image_url(helper, row):
+    """Full address of the picture the site shows for a video or channel."""
+    url = current_app.jinja_env.globals[helper](row)
+    if url.startswith('/'):
+        host = current_app.config.get('MYSERVER_NAME') or request.host
+        url = f'https://{host}{url}'
+    return url.replace(' ', '%20')
+
+
 # --- serialisation ------------------------------------------------------------
 
 def _date(value):
@@ -197,6 +206,8 @@ def _video_json(v, columns=()):
         out['viewcount'] = v.view_count
     if 'tags' in columns:
         out['tags'] = list(v.tags) if v.tags else []
+    if 'thumbnail' in columns:
+        out['thumbnail'] = _image_url('video_thumb_url', v)
     return out
 
 
@@ -211,13 +222,17 @@ def _channel_json(c, held, columns=()):
     }
     if 'description' in columns:
         out['description'] = c.description
+    if 'thumbnail' in columns:
+        out['thumbnail'] = _image_url('channel_thumb_url', c)
     return out
 
 
 def _playlists_json(playlists):
     shown = util.shown_videos(playlists)
     return [{'id': p.hashid, 'title': p.title, 'description': p.description, 'videocount': shown[p.id][0],
-             'updated': _date(p.updated), 'public': bool(p.public)} for p in playlists]
+             'updated': _date(p.updated), 'public': bool(p.public),
+             'thumbnail': _image_url('video_thumb_url', shown[p.id][1]) if shown[p.id][1] else None}
+            for p in playlists]
 
 
 # --- request parsing ----------------------------------------------------------
@@ -320,12 +335,15 @@ def videos_list():
     sort, offset, err = _sort_and_page(VIDEO_SORTS)
     if err:
         return err
+    cols, err = _columns(VIDEO_COLUMNS)
+    if err:
+        return err
     if err := _charge(1):
         return err
     _count_request('videos_list')
     listing = {'latest': util.videos_latest, 'newest': util.videos_newest,
                'popular': util.videos_popular, 'trending': util.videos_trending}[sort]
-    return jsonify([_video_json(v) for v in listing(LIST_PER_PAGE, offset)])
+    return jsonify([_video_json(v, cols) for v in listing(LIST_PER_PAGE, offset)])
 
 
 @bp.route('/channels/list')
@@ -334,16 +352,22 @@ def channels_list():
     sort, offset, err = _sort_and_page(CHANNEL_SORTS)
     if err:
         return err
+    cols, err = _columns(CHANNEL_COLUMNS)
+    if err:
+        return err
     if err := _charge(1):
         return err
     _count_request('channels_list')
-    return jsonify(_channels_json(util.channels_with_videos(sort, LIST_PER_PAGE, offset)))
+    return jsonify(_channels_json(util.channels_with_videos(sort, LIST_PER_PAGE, offset), cols))
 
 
 @bp.route('/channels/<channel_id>/videos')
 @api_key_required
 def channel_videos(channel_id):
     sort, offset, err = _sort_and_page()
+    if err:
+        return err
+    cols, err = _columns(VIDEO_COLUMNS)
     if err:
         return err
     channel = util.channeli(channel_id)
@@ -353,7 +377,7 @@ def channel_videos(channel_id):
         return err
     _count_request('channel_videos')
     listing = util.channeli_videos_popular if sort == 'popular' else util.channeli_videos_newest
-    return jsonify([_video_json(v) for v in listing(channel.extractor_data, LIST_PER_PAGE, offset)])
+    return jsonify([_video_json(v, cols) for v in listing(channel.extractor_data, LIST_PER_PAGE, offset)])
 
 
 @bp.route('/playlists/list')
@@ -395,6 +419,9 @@ def playlist_videos(hashid):
     _sort, offset, err = _sort_and_page()
     if err:
         return err
+    cols, err = _columns(VIDEO_COLUMNS)
+    if err:
+        return err
     playlist = db_session.execute(select(Playlist).filter(Playlist.hashid == hashid)).scalar()
     # someone else's private playlist answers like one that does not exist
     if playlist is None or not (playlist.public or playlist.user_id == g.api_user_id):
@@ -406,7 +433,7 @@ def playlist_videos(hashid):
     rows = {v.extractor_data: v for v in db_session.execute(
         select(MvVideo).filter(MvVideo.extractor_data.in_(ids))).scalars()}
     held = [rows[i] for i in ids if i in rows]
-    return jsonify([_video_json(v) for v in held[offset:offset + LIST_PER_PAGE]])
+    return jsonify([_video_json(v, cols) for v in held[offset:offset + LIST_PER_PAGE]])
 
 
 def _count_request(endpoint):

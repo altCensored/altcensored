@@ -1741,5 +1741,5 @@ msgid "Removed"
 msgstr "Supprimé"
 
 #: alt2/templates/channel/channel_index.html
-msgid "monitored"
-msgstr "surveillées"
+msgid "all"
+msgstr "toutes"

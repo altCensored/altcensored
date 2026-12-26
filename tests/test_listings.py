@@ -30,7 +30,7 @@ _UNIQUE_LAST = ("id DESC", "extractor_data DESC")
 @pytest.mark.parametrize("name,args", [
     ("videos_latest", ()), ("videos_popular", ()), ("videos_trending", ()), ("videos_newest", ()),
     ("channels_latest", ()), ("channels_newest", ()), ("channels_popular", ()),
-    ("channels_deleted", ()), ("channels_limited", ()), ("channels_archived", ()),
+    ("channels_deleted", ()), ("channels_deleted_sorted", ("popular",)), ("channels_archived", ()),
     ("channeli_videos_newest", ("UCx",)), ("channeli_videos_popular", ("UCx",)),
     ("users_newest", ()), ("users_popular", ()),
 ])
@@ -50,7 +50,7 @@ def test_listing_sorts_end_in_unique_column(monkeypatch, name, args):
 
 @pytest.mark.parametrize("path", [
     "/channel/", "/channel/new", "/channel/popular", "/channel/deleted",
-    "/channel/limited", "/channel/archived", "/channel/table",
+    "/channel/archived", "/channel/table",
     "/channel/table?data=data_deleted"])
 def test_channel_listings_render(client, path):
     assert client.get(path).status_code == 200
@@ -182,3 +182,9 @@ def test_rows_without_a_sort_value_come_last(client, engine, path):
         assert client.get(path).status_code == 200
     empty = schema.BETA if rows == "channels" else "vid_ac_00003"
     assert len(seen) > 1 and seen[-1] == empty, seen
+
+
+@pytest.mark.parametrize("path", ["/channel/limited", "/channel/limited/page/2", "/channel/limited/popular"])
+def test_old_limited_links_go_to_the_channel_page(client, path):
+    r = client.get(path)
+    assert r.status_code == 302 and r.headers["Location"] == "/channel/"

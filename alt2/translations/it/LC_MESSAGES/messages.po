@@ -1717,5 +1717,5 @@ msgid "Removed"
 msgstr "Rimosso"
 
 #: alt2/templates/channel/channel_index.html
-msgid "monitored"
-msgstr "monitorati"
+msgid "all"
+msgstr "tutti"

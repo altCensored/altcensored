@@ -38,7 +38,7 @@ def test_search_second_page_has_the_other_result(client, monkeypatch, prefix):
 
 # --- channel listings --------------------------------------------------------------
 
-@pytest.mark.parametrize("prefix", ["/channel/archived", "/channel/limited"])
+@pytest.mark.parametrize("prefix", ["/channel/archived"])
 def test_channel_listing_splits_over_two_pages(client, monkeypatch, prefix):
     monkeypatch.setattr("alt2.channel.PER_PAGE", 1)
     assert_split(client, prefix, CHANNELS)

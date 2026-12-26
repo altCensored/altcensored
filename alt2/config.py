@@ -1,3 +1,4 @@
+from flask_babelplus import lazy_gettext
 import os
 
 SECRET_KEY=os.getenv('ALTC_SECRET_KEY')
@@ -88,8 +89,9 @@ AC_S3_SECRET_KEY=os.getenv('AC_S3_SECRET_KEY')
 
 
 # News banner on every page (HTML), or None. A visitor who closes it sees it again only when the text changes.
-NEWS = ('<b class="news-new">NEW:</b> Both an <a href="/about/#api">API</a> '
-        'and a <a href="/about/#kodi">Kodi add-on</a> are now available!')
+# New wording needs a msgstr in each translations/*/messages.po, else it shows in English.
+NEWS = lazy_gettext('<b class="news-new">NEW:</b> Both an <a href="/about/#api">API</a> '
+                    'and a <a href="/about/#kodi">Kodi add-on</a> are now available!')
 
 MAIL_SERVER = os.getenv('MAIL_SERVER') or 'smtp.mailersend.net'
 MAIL_PORT = int(os.getenv('MAIL_PORT') or 2525)

@@ -61,7 +61,7 @@
             <thead><tr><th>Parameter</th><th>Description</th></tr></thead>
             <tbody>
 <tr><td><code>id</code></td><td>Required. Comma-separated video ids, at most 50.</td></tr>
-<tr><td><code>columns</code></td><td>Optional. Comma-separated extra fields: <code>description</code>, <code>category</code>, <code>viewcount</code>, <code>tags</code>.</td></tr>
+<tr><td><code>columns</code></td><td>Optional. Comma-separated extra fields: <code>description</code>, <code>category</code>, <code>viewcount</code>, <code>tags</code>, <code>thumbnail</code>.</td></tr>
             </tbody>
           </table>
           <p>Returns an array in the order you asked. Ids we do not hold are left out, so the array can be shorter than your list.</p>
@@ -103,7 +103,7 @@
             <thead><tr><th>Parameter</th><th>Description</th></tr></thead>
             <tbody>
 <tr><td><code>id</code></td><td>Required. Comma-separated channel ids (<code>UC&hellip;</code>), at most 20.</td></tr>
-<tr><td><code>columns</code></td><td>Optional. <code>description</code>.</td></tr>
+<tr><td><code>columns</code></td><td>Optional. <code>description</code>, <code>thumbnail</code>.</td></tr>
             </tbody>
           </table>
           <p>Returns an array in the order you asked. Unknown ids are left out. Removed channels are included.</p>
@@ -133,7 +133,7 @@
 <tr><td><code>page</code></td><td>Optional. Page number, starting at 1 (default 1).</td></tr>
             </tbody>
           </table>
-          <p>Returns an array of video or channel objects, without the optional columns.</p>
+          <p>Returns an array of video or channel objects. The list endpoints, channel and playlist videos included, take the same <code>columns</code> as the lookups. <code>thumbnail</code> is the address of a picture.</p>
 <pre><code>curl -H "X-API-Key: YOUR_KEY" "https://altcensored.com/api/v1/videos/list?sort=popular"</code></pre>
 
           <h4 id="playlists">Playlists</h4>
@@ -157,7 +157,7 @@
 <tr><td><code>page</code></td><td>Optional. Page number, starting at 1 (default 1).</td></tr>
             </tbody>
           </table>
-          <p>Returns an array of video objects (same fields as <code>/videos</code>, without the optional columns).
+          <p>Returns an array of video objects (same fields and <code>columns</code> as <code>/videos</code>).
           Keep requesting the next page until the array is empty. An unknown channel gives <code>404</code>.</p>
 <pre><code>curl -H "X-API-Key: YOUR_KEY" \
   "https://altcensored.com/api/v1/channels/UCxxxxxxxxxxxxxxxxxxxxxx/videos?page=2"</code></pre>

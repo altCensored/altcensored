@@ -1745,5 +1745,5 @@ msgid "all"
 msgstr "toutes"
 
 #: alt2/templates/channel/channel_index.html
-msgid "limited"
-msgstr "limitées"
+msgid "limited by YouTube"
+msgstr "limitées par YouTube"

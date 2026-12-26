@@ -962,6 +962,10 @@ ul.share-buttons img{
   display: none;
 }
 
+.news-new {
+  color: red;
+}
+
 .news a {
   text-decoration: underline;
 }

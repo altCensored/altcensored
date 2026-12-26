@@ -49,8 +49,9 @@
                             <i class='ion-logo-rss' style="font-size: 21px"></i>
                         </a>
                         <b>&nbsp;{{ channelcount | commafy }}</b>&nbsp;
-                        <a href="{{ url_for('channel.table', data='data_deleted' if show == 'deleted' else 'data_all') }}"
-                           title="{{ gettext('Table Deleted') if show == 'deleted' else gettext('Table All') }}">
+                        <a href="{{ url_for('channel.table', data='data_deleted') }}" title="{{ gettext('Table Deleted') }}">
+                            <i class='ion-md-grid' style="font-size: 21px; color: red;"></i></a>&nbsp;
+                        <a href="{{ url_for('channel.table', data='data_all') }}" title="{{ gettext('Table All') }}">
                             <i class='ion-md-grid' style="font-size: 21px"></i></a>
                     </div>
                 </div>

@@ -7,6 +7,7 @@ from .pagination import Pagination
 from datatables import ColumnDT, DataTables
 from .util import (channels_latest, channels_deleted, channels_popular, channels_newest, channels_limited, channels_archived,
                    channeli, channeli_videocount, channeli_videos_newest, channeli_videos_popular,
+                   channels_filtered, channels_filtered_count,
                    get_channelcount, get_delchannelcount, get_archivechannelcount, get_current_user, channel_files_url
                    )
 from . import config
@@ -18,7 +19,7 @@ PER_PAGE_FEED = 100
 FLASH_MSG = config.FLASH_MSG
 
 
-def _channel_listing(page, channels_fn, count_fn, session_key, order, show_flash=True):
+def _channel_listing(page, channels_fn, count_fn, session_key, order, show_flash=True, show=None):
     offset = (page - 1) * PER_PAGE
     channels = channels_fn(PER_PAGE, offset)
     if not channels and page != 1:
@@ -29,7 +30,7 @@ def _channel_listing(page, channels_fn, count_fn, session_key, order, show_flash
         flash(Markup(FLASH_MSG), 'error')
     return render_template('channel/channel_index.html',
                            pagination=pagination, channels=channels,
-                           channelcount=session[session_key], order=order)
+                           channelcount=session[session_key], order=order, show=show)
 
 
 @bp.route('/', defaults={'page': 1})
@@ -105,7 +106,7 @@ def popular(page):
 @bp.route('/deleted', defaults={'page': 1})
 @bp.route('/deleted/page/<int:page>')
 def deleted(page):
-    return _channel_listing(page, channels_deleted, get_delchannelcount, 'delchannelcount', 'deleted', show_flash=False)
+    return _channel_listing(page, channels_deleted, get_delchannelcount, 'delchannelcount', 'latest', show_flash=False, show='deleted')
 
 @bp.route('/deleted/feed', defaults={'page': 1})
 @bp.route('/deleted/feed/page/<int:page>')
@@ -127,7 +128,31 @@ def deleted_feed(page):
 @bp.route('/limited', defaults={'page': 1})
 @bp.route('/limited/page/<int:page>')
 def limited(page):
-    return _channel_listing(page, channels_limited, get_channelcount, 'channelcount', 'limited')
+    # no sort picked: the channels with the most limited videos first
+    return _channel_listing(page, channels_limited, get_channelcount, 'channelcount', None, show='limited')
+
+
+def _filtered_listing(page, show, sort):
+    channels = channels_filtered(show, sort, PER_PAGE, (page - 1) * PER_PAGE)
+    if not channels and page != 1:
+        abort(404)
+    count = channels_filtered_count(show)
+    if FLASH_MSG is not None and show != 'deleted':
+        flash(Markup(FLASH_MSG), 'error')
+    return render_template('channel/channel_index.html', pagination=Pagination(page, PER_PAGE, count),
+                           channels=channels, channelcount=count, order=sort, show=show)
+
+
+@bp.route('/deleted/<any(newest, popular):sort>', defaults={'page': 1})
+@bp.route('/deleted/<any(newest, popular):sort>/page/<int:page>')
+def deleted_sorted(sort, page):
+    return _filtered_listing(page, 'deleted', sort)
+
+
+@bp.route('/limited/<any(latest, newest, popular):sort>', defaults={'page': 1})
+@bp.route('/limited/<any(latest, newest, popular):sort>/page/<int:page>')
+def limited_sorted(sort, page):
+    return _filtered_listing(page, 'limited', sort)
 
 
 @bp.route('/archived', defaults={'page': 1})

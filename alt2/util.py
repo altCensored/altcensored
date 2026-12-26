@@ -554,6 +554,25 @@ def channels_with_videos(sort, PER_PAGE, offset):
     )
 
 
+def _channel_filter(show):
+    return MvChannel.deleted if show == 'deleted' else MvChannel.limited > 0
+
+
+@cache.memoize(timeout=3600)
+def channels_filtered(show, sort, PER_PAGE, offset):
+    """Deleted or limited channels in one of the site's orders. For deleted ones, latest is
+    channels_deleted (recently deleted)."""
+    order = {'latest': (MvChannel.id.desc(),),
+             'newest': (nullslast(MvChannel.published_at.desc()), MvChannel.extractor_data.desc()),
+             'popular': (nullslast(MvChannel.view_count.desc()), MvChannel.id.desc())}[sort]
+    return _exec_listing(select(MvChannel).filter(_channel_filter(show)).order_by(*order), PER_PAGE, offset)
+
+
+@cache.memoize(timeout=3600)
+def channels_filtered_count(show):
+    return db_session.scalar(select(func.count(MvChannel.extractor_data)).filter(_channel_filter(show)))
+
+
 @cache.memoize(timeout=3600)
 def channels_deleted(PER_PAGE, offset):
     return _exec_listing(

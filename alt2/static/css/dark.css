@@ -137,6 +137,11 @@ a.pure-menu-item.selected * { color: var(--dk-heading); }
 }
 
 /* ===== Flash messages ===== */
+.news {
+    background: var(--dk-tooltip);
+    color: var(--dk-text);
+    border-color: var(--dk-border);
+}
 .flash.flash-error {
     background: hsl(0, 60%, 18%);
     color: hsl(0, 100%, 70%);

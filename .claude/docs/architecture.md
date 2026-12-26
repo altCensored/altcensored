@@ -97,7 +97,7 @@ Flask-Login is not used. Authentication is a plain `session['user']` check.
 | settings | `/settings` | `settings.py` | Site settings (language, theme, playback), account update, and the API key section (`/settings/api_key`) |
 | admin | `/admin` | `admin.py` | Channel and video management, mass email, bounce handling, system commands |
 | sitemap | `/` | `sitemap.py` | `sitemap.xml` and its video, channel and static parts |
-| api | `/api/v1` | `api.py` | Public JSON API: videos, channels, a channel's videos, and a keyless availability lookup (see [Public API](#public-api)) |
+| api | `/api/v1` | `api.py` | Public JSON API: lookups, lists, playlists, search, play address, and a keyless availability lookup (see [Public API](#public-api)) |
 | theme | `/theme` | `theme.py` | Light/dark toggle |
 | about, donate, newsletter | `/about`, `/donate`, `/newsletter` | one file each | Static-style pages |
 
@@ -159,15 +159,23 @@ Thumbnails and channel images are never hotlinked from YouTube. They go through 
 
 | Endpoint | Auth | Credits | Notes |
 |---|---|---|---|
-| `GET /videos?id=a,b` | key | 1 | Up to 50 IDs, request order, unknown or hidden IDs omitted. Optional `columns=description,category,viewcount,tags`. |
-| `GET /channels?id=UC..,UC..` | key | 1 | Up to 20 IDs, removed channels included. `videocount` is the videos we serve for the channel (counted in `mv_video`, matches the paging below). Optional `columns=description`. |
-| `GET /channels/<id>/videos?page=` | key | 1 per page | 50 per page, newest first (`util.channeli_videos_newest`), no page cap. An empty page is still charged. |
+| `GET /videos?id=a,b` | key | 1 | Up to 50 IDs, request order, unknown or hidden IDs omitted. Optional `columns=description,category,viewcount,tags,thumbnail`. |
+| `GET /channels?id=UC..,UC..` | key | 1 | Up to 20 IDs, removed channels included. `videocount` is the videos we serve for the channel (counted in `mv_video`, matches the paging below). Optional `columns=description,thumbnail`. |
+| `GET /channels/<id>/videos?sort=&page=` | key | 1 per page | 50 per page, `newest` (default) or `popular`, no page cap. An empty page is still charged. |
+| `GET /videos/list?sort=&page=` | key | 1 per page | `latest`, `newest` (default), `popular`, `trending`, ordered as on the site. |
+| `GET /channels/list?sort=&page=` | key | 1 per page | `latest`, `newest` (default), `popular`. Only channels with a shown video. |
+| `GET /playlists/list?sort=&page=` | key | 1 per page | Public playlists with a shown video, `newest` (default) or `popular` (site views). |
+| `GET /playlists/mine?page=` | key | 1 per page | The key owner's, private and empty ones included. |
+| `GET /playlists/<hashid>/videos?page=` | key | 1 per page | Last added first, as on the site. Someone else's private playlist is `404`. |
+| `GET /videos/<id>/play` | key | 1 | `{id, url}`: the player's address, URL-encoded, without extension. `404` if unavailable. |
+| `GET /search?q=&type=&page=` | key | 1 | The site's search (`video.find`). Always the three counts; `type=videos\|channels\|playlists` adds 50 results. |
 | `GET /availability/<id>` | none | 0 | `{id, ac, ia, watch}` only, for finder tools that will not register. |
 
 - **Keys are stateless.** `ac_<user id>_<version>_<hmac>`, where the HMAC uses `SECRET_KEY`. A malformed or forged key is rejected without a database read. The version lives in `altcen_user.settings['api_key_version']`; Regenerate bumps it and kills older keys. Only email-verified users get a key. The key is shown once, on `/settings/update_user`, after `POST /settings/api_key`. Rotating `SECRET_KEY` invalidates every key. Anything that rewrites `user.settings` must keep its other keys (logout and `update_site` do).
 - **Credits** are a monthly counter per user in Redis DB 0 (`API_REDIS_DB`, apart from the cache and rate limiter in DB 1), `apicred:<user id>:<YYYYMM>`, limit `API_MONTHLY_CREDITS` (default 1000). Each response carries `X-API-Credit-Cost`, `X-API-Credits-Remaining` and `X-API-Credits-Reset`. Over the limit gives `429` with `cost`, `used`, `limit`, `remaining`, `reset_at`; an unreachable Redis gives `503`. Requests that fail validation (`400`, `404`) are not charged. Redis uses RDB snapshots only, so a crash can return up to an hour of used credits. Clear the cache with `redis-cli -n 1 flushdb`; **never run `redis-cli flushall`**, which also wipes DB 0 and refills everyone's credits (keys keep working).
 - **Availability** is `ac.available` = `ac_exists` (no live S3 check) and `ia.available` = no IA problem flag (`ia_dark`, `ia_restricted`, `ia_loggedin`, `ia_novideo`) and a filename on record (`videofile` or the thumbnail name), the same rule as the player. `ia.reason` is `dark`, `restricted`, `loggedin`, `novideo` or `unknown`. `tests/test_api.py` checks the answer against `_resolve_video_url` for every video in the view.
-- **No file names or URLs** appear in any response, only booleans and the `/watch?v=` link. The video-server path is guessable from the ID, so protecting the files is the video server's job.
+- **File addresses:** `/videos/<id>/play` returns one, and `thumbnail` columns are picture addresses (an archive.org one contains the file name). Lookups without `columns=thumbnail` carry booleans and the `/watch?v=` link only. Protecting the files is the video server's job.
+- **List endpoints** take the same `columns` as the lookups. The Kodi add-on (`github.com/altCensored/plugin.video.altcensored`) is their main user.
 - **nginx** must skip Anubis for `/api/v1/`; the rule is in `.claude/plans/api-v1-nginx-note.md`. The design is in `.claude/plans/api-v1.md`.
 
 ## Internationalisation

@@ -21,3 +21,9 @@ After merging a PR, also delete the branch on `codeberg` and `bbucket_key`: `gh 
 Merge, then clean up with `&&`, never `;`: a draft PR makes `gh pr merge` fail, and `;` would still delete the local, `codeberg` and `bbucket_key` branches. Run `gh pr ready` first.
 
 Page data is cached in Redis (`cache.memoize`, 1 hour, e.g. `channeli`), so a changed row can keep serving for an hour. To clear the cache, run `redis-cli -n 1 flushdb` (DB 1 holds the cache and rate limiter only). Never `flushall`: it also wipes DB 0, the API credit counters (`apicred:*`), which refills every user's monthly credits.
+
+An inline `<script>` in a template needs `nonce="{{ csp_nonce() }}"`, or the content security policy blocks it silently.
+
+## Kodi add-on releases
+
+The source is in `~/src/plugin.video.altcensored` (public repo). For a release: bump the version in `addon.xml` and `default.py`, zip the folder (see its README), commit the zip to `alt2/static/static/`, update the link in `alt2/templates/about/about_index.html`, deploy, and check the download with `wget` (the bot check blocks `wget` outside `/static/`). Never reuse a zip name: `/static/` is cached for 30 days.

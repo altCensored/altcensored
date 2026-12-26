@@ -418,7 +418,7 @@ def _search_term(rawsearch):
     return term
 
 
-def _search_sections(q, video_order, offset, fuzzy):
+def _search_sections(q, video_order, offset, fuzzy, per_page):
     """Videos (one page), channels, public playlists and public users matching q, with counts."""
     tsv = bm25.where(q, bm25.VIDEO_FIELDS, bm25.VIDEO_IDS, fuzzy)
     tsc = bm25.where(q, bm25.CHANNEL_FIELDS, bm25.CHANNEL_IDS, fuzzy)
@@ -431,7 +431,7 @@ def _search_sections(q, video_order, offset, fuzzy):
         video_order = (video_order,)
     return dict(
         videos=db_session.query(MvVideo).filter(tsv).order_by(*video_order, MvVideo.id.desc())
-        .limit(PER_PAGE).offset(offset).all(),
+        .limit(per_page).offset(offset).all(),
         channels=db_session.query(MvChannel).filter(tsc)
         .order_by(bm25.score('mv_channel'), MvChannel.id.desc()).all(),
         searchplaylists=db_session.query(MvPlaylist).filter(MvPlaylist.public, has_shown_video(MvPlaylist), tsp)
@@ -445,28 +445,35 @@ def _search_sections(q, video_order, offset, fuzzy):
     )
 
 
-def _search_impl(rawsearch, video_order, order_label, page):
-    offset = ((int(page) - 1) * PER_PAGE)
-    if rawsearch is None:
-        abort(404)
+def find(rawsearch, video_order, offset, spell, per_page):
+    """(sections, corrected input or None, typo matches?) for what was typed; also the API's search."""
     term = _search_term(rawsearch)
     q = bm25.drop_stopwords(db_session, bm25.parse(term))
 
-    found = _search_sections(q, video_order, offset, fuzzy=False)
+    found = _search_sections(q, video_order, offset, fuzzy=False, per_page=per_page)
     similar = False
     corrected = None  # the input with misspelt words corrected, when the page shows its results
-    spell = request.args.get('spell') != '0'  # "Search instead for ..." turns both corrections off
     if spell and found['videocount'] < bm25.CORRECT_MAX_EXACT:
         fixes = bm25.correct(db_session, q)
         if fixes:
-            better = _search_sections(bm25.apply_corrections(q, fixes), video_order, offset, fuzzy=False)
+            better = _search_sections(bm25.apply_corrections(q, fixes), video_order, offset, fuzzy=False,
+                                      per_page=per_page)
             if better['videocount'] > found['videocount']:
                 found, corrected = better, bm25.corrected_text(term, fixes)
     if spell and corrected is None and found['videocount'] == 0 and bm25.has_fuzzy_words(q):
         # nothing exact and no correction: try again with typo tolerance and say so on the page
-        fuzzy = _search_sections(q, video_order, offset, fuzzy=True)
+        fuzzy = _search_sections(q, video_order, offset, fuzzy=True, per_page=per_page)
         if fuzzy['videocount']:
             found, similar = fuzzy, True
+    return found, corrected, similar
+
+
+def _search_impl(rawsearch, video_order, order_label, page):
+    offset = ((int(page) - 1) * PER_PAGE)
+    if rawsearch is None:
+        abort(404)
+    spell = request.args.get('spell') != '0'  # "Search instead for ..." turns both corrections off
+    found, corrected, similar = find(rawsearch, video_order, offset, spell, PER_PAGE)
     videos, channels = found['videos'], found['channels']
     searchplaylists, altcen_users = found['searchplaylists'], found['altcen_users']
     videocount, channcount = found['videocount'], found['channcount']

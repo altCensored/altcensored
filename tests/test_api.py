@@ -404,6 +404,31 @@ def test_listings_give_thumbnails_only_when_asked(client, key):
     assert playlist["thumbnail"]
 
 
+# --- search -------------------------------------------------------------------
+
+def test_search_counts_then_results(client, key):
+    body = get(client, "/api/v1/search?q=deleted", key).get_json()
+    assert (body["videos"], "results" in body) == (2, False)
+    body = get(client, "/api/v1/search?q=deleted&type=videos", key).get_json()
+    assert {v["id"] for v in body["results"]} == {"vid_ia_00002", "vid_ac_00003"}
+    assert get(client, "/api/v1/search?q=deleted&type=videos&page=2", key).get_json()["results"] == []
+
+
+def test_search_channels_and_playlists(client, key):
+    body = get(client, "/api/v1/search?q=Alpha&type=channels", key).get_json()
+    assert body["channels"] == 1 and [c["id"] for c in body["results"]] == [CHAN_A]
+    # Beta holds no video the site shows
+    assert get(client, "/api/v1/search?q=Beta&type=channels", key).get_json()["results"] == []
+    body = get(client, "/api/v1/search?q=Alice&type=playlists", key).get_json()
+    assert body["playlists"] == 1 and [p["id"] for p in body["results"]] == ["plAliceOne01"]
+
+
+def test_search_bad_requests_cost_nothing(client, key, fake_redis):
+    for bad in ("", "?q=", "?q=%20", "?q=x&type=users", "?q=x&page=0", "?q=" + "x" * 201):
+        assert get(client, "/api/v1/search" + bad, key).status_code == 400, bad
+    assert fake_redis.data == {}
+
+
 # --- availability (no key) ----------------------------------------------------
 
 def test_availability_needs_no_key_and_costs_nothing(client, fake_redis):

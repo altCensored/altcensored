@@ -543,9 +543,10 @@ def channels_popular(PER_PAGE, offset):
 
 @cache.memoize(timeout=3600)
 def channels_with_videos(sort, PER_PAGE, offset):
-    """Popular or newest channels, leaving out those we show no video for."""
-    order = ((nullslast(MvChannel.view_count.desc()), MvChannel.id.desc()) if sort == 'popular'
-             else (nullslast(MvChannel.published_at.desc()), MvChannel.extractor_data.desc()))
+    """Latest, newest or popular channels, leaving out those we show no video for."""
+    order = {'latest': (MvChannel.id.desc(),),
+             'newest': (nullslast(MvChannel.published_at.desc()), MvChannel.extractor_data.desc()),
+             'popular': (nullslast(MvChannel.view_count.desc()), MvChannel.id.desc())}[sort]
     return _exec_listing(
         select(MvChannel).filter(MvChannel.extractor_data.in_(select(MvVideo.source_extractor_data)))
         .order_by(*order),

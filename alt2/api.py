@@ -31,6 +31,7 @@ MAX_CHANNEL_IDS = 20
 LIST_PER_PAGE = 50
 SORTS = ('newest', 'popular')
 VIDEO_SORTS = ('latest', 'newest', 'popular', 'trending')  # as on the site
+CHANNEL_SORTS = ('latest', 'newest', 'popular')
 KEY_RE = re.compile(r'ac_(\d+)_(\d+)_([0-9a-f]{32})')
 VIDEO_COLUMNS = {'description', 'category', 'viewcount', 'tags'}
 CHANNEL_COLUMNS = {'description'}
@@ -323,7 +324,7 @@ def videos_list():
 @bp.route('/channels/list')
 @api_key_required
 def channels_list():
-    sort, offset, err = _sort_and_page()
+    sort, offset, err = _sort_and_page(CHANNEL_SORTS)
     if err:
         return err
     if err := _charge(1):

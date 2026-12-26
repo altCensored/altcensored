@@ -341,7 +341,7 @@ def test_video_lists_match_the_site_order(client, key, app):
 
 def test_channel_list_leaves_out_channels_without_videos(client, key):
     # CHAN_B holds no video the site shows
-    for sort in ("newest", "popular"):
+    for sort in ("latest", "newest", "popular"):
         assert _listed(client, key, f"/api/v1/channels/list?sort={sort}") == [CHAN_A]
     assert get(client, "/api/v1/channels/list", key).get_json()[0]["videocount"] == 2
 

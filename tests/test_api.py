@@ -526,6 +526,25 @@ def test_ia_problem_flags_give_a_reason(app, flag, reason):
     assert api.availability(v3) == {"ac": {"available": False}, "ia": {"available": True}}
 
 
+@pytest.mark.parametrize("channel_id,deleted", [(CHAN_A, False), (CHAN_B, True)])
+def test_channel_availability_needs_no_key(client, fake_redis, channel_id, deleted):
+    r = client.get(f"/api/v1/availability/channel/{channel_id}")
+    assert r.status_code == 200
+    body = r.get_json()
+    assert set(body) == {"id", "url", "deleted"}
+    assert (body["id"], body["deleted"]) == (channel_id, deleted)
+    assert body["url"].endswith("/channel/" + channel_id)
+    assert _reqs(fake_redis) == {"availability_channel": 1}
+    assert not _credits(fake_redis)
+
+
+def test_channel_availability_matches_the_channel_page(client):
+    for channel_id in (CHAN_A, CHAN_B, CHAN_A.lower(), "UC" + "z" * 22):
+        r = client.get(f"/api/v1/availability/channel/{channel_id}")
+        assert r.status_code == client.get(f"/channel/{channel_id}").status_code, channel_id
+        assert r.is_json
+
+
 # --- no file names or URLs leak -----------------------------------------------
 
 def test_no_file_urls_or_names_in_any_response(client, key):

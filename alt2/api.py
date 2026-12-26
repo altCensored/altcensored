@@ -499,3 +499,15 @@ def video_availability(video_id):
     if video is None:
         return _error(404, 'Unknown video')
     return jsonify(id=video.extractor_data, watch=_watch_url(video.extractor_data), **availability(video))
+
+
+@bp.route('/availability/channel/<channel_id>')
+def channel_availability(channel_id):
+    """No key and no credits: whether /channel/<id> has a page, decided as that page does."""
+    _count_request('availability_channel')
+    channel = util.channeli(channel_id)
+    if channel is None:
+        return _error(404, 'Unknown channel')
+    host = current_app.config.get('MYSERVER_NAME') or request.host
+    return jsonify(id=channel.extractor_data, url=f'https://{host}/channel/{channel.extractor_data}',
+                   deleted=bool(channel.deleted))

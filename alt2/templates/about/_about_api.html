@@ -5,7 +5,7 @@
           <ul>
             <li>Base URL: <code>https://altcensored.com/api/v1</code></li>
             <li>Only <code>GET</code> requests. Every response is JSON, errors included.</li>
-            <li>Authentication: an <code>X-API-Key</code> header. The one exception is <code>/availability/&lt;id&gt;</code>, which needs no key.</li>
+            <li>Authentication: an <code>X-API-Key</code> header. The exceptions are the <code>/availability/</code> endpoints, which need no key.</li>
             <li>Every request that needs a key costs credits. You get 1000 credits each month for free.</li>
             <li>Data can lag the website by a short time, until the catalog is next refreshed.</li>
           </ul>
@@ -37,6 +37,7 @@
 <tr><td><code>GET /channels</code></td><td>1 credit per request (up to 20 ids)</td></tr>
 <tr><td><code>GET /channels/&lt;id&gt;/videos</code></td><td>1 credit per page</td></tr>
 <tr><td><code>GET /availability/&lt;id&gt;</code></td><td>free, no key</td></tr>
+<tr><td><code>GET /availability/channel/&lt;id&gt;</code></td><td>free, no key</td></tr>
             </tbody>
           </table>
           <p>Requests that fail validation (400) or are refused (401, 404) are not charged. Batch your ids to make the most of your credits.</p>
@@ -187,6 +188,18 @@
   "ia": { "available": false, "reason": "dark" }
 }</code></pre>
           <p>An unknown video gives <code>404</code>.</p>
+
+          <h4 id="availability-channel">GET /availability/channel/&lt;id&gt;</h4>
+          <p>Do we have a page for this channel? <b>Free, no key.</b> It is rate limited per IP address, so cache what you get.
+          <code>deleted</code> means the channel was removed from YouTube.</p>
+<pre><code>curl "https://altcensored.com/api/v1/availability/channel/UCxxxxxxxxxxxxxxxxxxxxxx"
+
+{
+  "id": "UCxxxxxxxxxxxxxxxxxxxxxx",
+  "url": "https://altcensored.com/channel/UCxxxxxxxxxxxxxxxxxxxxxx",
+  "deleted": true
+}</code></pre>
+          <p>An unknown channel gives <code>404</code>.</p>
 
           <h4 id="video-fields">Video object</h4>
           <table class="pure-table pure-table-horizontal">

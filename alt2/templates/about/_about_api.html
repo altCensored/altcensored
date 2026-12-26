@@ -31,6 +31,7 @@
 <tr><td><code>GET /videos/&lt;id&gt;/play</code></td><td>1 credit per video</td></tr>
 <tr><td><code>GET /videos/list</code></td><td>1 credit per page</td></tr>
 <tr><td><code>GET /channels/list</code></td><td>1 credit per page</td></tr>
+<tr><td><code>GET /search</code></td><td>1 credit per request</td></tr>
 <tr><td><code>GET /playlists/list</code>, <code>/playlists/mine</code></td><td>1 credit per page</td></tr>
 <tr><td><code>GET /playlists/&lt;id&gt;/videos</code></td><td>1 credit per page</td></tr>
 <tr><td><code>GET /channels</code></td><td>1 credit per request (up to 20 ids)</td></tr>
@@ -148,6 +149,17 @@
     "updated": "2026-10-07T12:00:00+00:00", "public": true }
 ]</code></pre>
 
+          <h4 id="search">GET /search</h4>
+          <p>The website's search. <b>1 credit per request.</b></p>
+          <ul>
+            <li><code>q</code>: required, at most 200 characters.</li>
+            <li><code>type</code>: optional, <code>videos</code>, <code>channels</code> or <code>playlists</code>. Adds <code>results</code>: 50 of that kind per <code>page</code>, best match first. <code>columns</code> works as on the lists.</li>
+          </ul>
+          <p>Always returns how many of each kind match. <code>corrected</code> holds the spelling that was searched instead, and <code>similar</code> is true when only near spellings matched.</p>
+<pre><code>curl -H "X-API-Key: YOUR_KEY" "https://altcensored.com/api/v1/search?q=example&amp;type=videos"
+
+{ "videos": 1240, "channels": 6, "playlists": 3, "corrected": null, "similar": false, "results": [ ... ] }</code></pre>
+
           <h4 id="channel-videos">GET /channels/&lt;id&gt;/videos</h4>
           <p>The videos we hold for one channel, 50 per page. <b>1 credit per page.</b></p>
           <table class="pure-table pure-table-horizontal">
@@ -237,7 +249,7 @@
 
           <h4 id="scope">What the API does not do</h4>
           <ul>
-            <li>No search and no bulk export. Look things up by id, or page through the lists.</li>
+            <li>No bulk export. Search, look things up by id, or page through the lists.</li>
             <li>No bulk download. A file address is given for one video at a time (<a href="#play"><u>/play</u></a>).</li>
             <li>No paid plans. The allowance is 1000 credits a month for everyone.</li>
           </ul>

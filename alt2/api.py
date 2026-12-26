@@ -20,7 +20,7 @@ from sqlalchemy import func, select
 from . import config, util
 from .database import db_session
 from .models import MvChannel, MvVideo, Playlist, User
-from .video import _resolve_video_url
+from .video import _resolve_video_url, find
 
 logger = logging.getLogger(__name__)
 
@@ -33,6 +33,8 @@ SORTS = ('newest', 'popular')
 VIDEO_SORTS = ('latest', 'newest', 'popular', 'trending')  # as on the site
 CHANNEL_SORTS = ('latest', 'newest', 'popular')
 PLAYLIST_SORTS = ('newest', 'popular')
+SEARCH_TYPES = ('videos', 'channels', 'playlists')
+MAX_QUERY = 200
 KEY_RE = re.compile(r'ac_(\d+)_(\d+)_([0-9a-f]{32})')
 VIDEO_COLUMNS = {'description', 'category', 'viewcount', 'tags', 'thumbnail'}
 CHANNEL_COLUMNS = {'description', 'thumbnail'}
@@ -434,6 +436,44 @@ def playlist_videos(hashid):
         select(MvVideo).filter(MvVideo.extractor_data.in_(ids))).scalars()}
     held = [rows[i] for i in ids if i in rows]
     return jsonify([_video_json(v, cols) for v in held[offset:offset + LIST_PER_PAGE]])
+
+
+@bp.route('/search')
+@api_key_required
+def search():
+    """The site's search. Always the three counts; with ?type= also one page of that kind, best match first."""
+    q = request.args.get('q', '').strip()
+    if not q:
+        return _error(400, 'q is required')
+    if len(q) > MAX_QUERY:
+        return _error(400, f'q is at most {MAX_QUERY} characters')
+    kind = request.args.get('type')
+    if kind is not None and kind not in SEARCH_TYPES:
+        return _error(400, 'type must be one of: ' + ', '.join(SEARCH_TYPES))
+    _sort, offset, err = _sort_and_page()
+    if err:
+        return err
+    cols, err = _columns(CHANNEL_COLUMNS if kind == 'channels' else VIDEO_COLUMNS)
+    if err:
+        return err
+    if err := _charge(1):
+        return err
+    _count_request('search')
+    found, corrected, similar = find(q, None, offset, True, LIST_PER_PAGE)
+    # as in the channel list, only channels we show a video for
+    held = set(db_session.execute(
+        select(MvVideo.source_extractor_data)
+        .filter(MvVideo.source_extractor_data.in_([c.extractor_data for c in found['channels']]))).scalars())
+    channels = [c for c in found['channels'] if c.extractor_data in held]
+    out = {'videos': found['videocount'], 'channels': len(channels), 'playlists': found['searchplaylistcount'],
+           'corrected': corrected, 'similar': similar}
+    if kind == 'videos':
+        out['results'] = [_video_json(v, cols) for v in found['videos']]
+    elif kind == 'channels':
+        out['results'] = _channels_json(channels[offset:offset + LIST_PER_PAGE], cols)
+    elif kind == 'playlists':
+        out['results'] = _playlists_json(found['searchplaylists'][offset:offset + LIST_PER_PAGE])
+    return jsonify(out)
 
 
 def _count_request(endpoint):

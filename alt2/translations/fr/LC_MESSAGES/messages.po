@@ -1739,3 +1739,7 @@ msgstr "Statut"
 #: alt2/templates/_helpers.html
 msgid "Removed"
 msgstr "Supprimé"
+
+#: alt2/templates/channel/channel_index.html
+msgid "monitored"
+msgstr "surveillées"

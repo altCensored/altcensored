@@ -329,19 +329,21 @@ def test_video_lists_match_the_site_order(client, key, app):
     with app.app_context():
         newest = [v.extractor_data for v in util.videos_newest(50, 0)]
         popular = [v.extractor_data for v in util.videos_popular(50, 0)]
+        latest = [v.extractor_data for v in util.videos_latest(50, 0)]
+        trending = [v.extractor_data for v in util.videos_trending(50, 0)]
     assert newest and popular
     assert _listed(client, key, "/api/v1/videos/list") == newest
     assert _listed(client, key, "/api/v1/videos/list?sort=newest") == newest
     assert _listed(client, key, "/api/v1/videos/list?sort=popular") == popular
+    assert _listed(client, key, "/api/v1/videos/list?sort=latest") == latest
+    assert _listed(client, key, "/api/v1/videos/list?sort=trending") == trending
 
 
-def test_channel_list_and_videocount(client, key, app):
-    from alt2 import util
-    with app.app_context():
-        popular = [c.extractor_data for c in util.channels_popular(50, 0)]
-    assert _listed(client, key, "/api/v1/channels/list?sort=popular") == popular
-    counts = {c["id"]: c["videocount"] for c in get(client, "/api/v1/channels/list", key).get_json()}
-    assert counts == {CHAN_A: 2, CHAN_B: 0}
+def test_channel_list_leaves_out_channels_without_videos(client, key):
+    # CHAN_B holds no video the site shows
+    for sort in ("latest", "newest", "popular"):
+        assert _listed(client, key, f"/api/v1/channels/list?sort={sort}") == [CHAN_A]
+    assert get(client, "/api/v1/channels/list", key).get_json()[0]["videocount"] == 2
 
 
 def test_channel_videos_sort(client, key):
@@ -353,6 +355,7 @@ def test_lists_page_and_bad_parameters(client, key, fake_redis):
     for p in ("/api/v1/videos/list", "/api/v1/channels/list", f"/api/v1/channels/{CHAN_A}/videos"):
         for bad in ("sort=oldest", "page=0", "page=x"):
             assert get(client, f"{p}?{bad}", key).status_code == 400, (p, bad)
+    assert get(client, "/api/v1/channels/list?sort=trending", key).status_code == 400
     assert fake_redis.data == {}
     assert _listed(client, key, "/api/v1/videos/list?page=2") == []
     assert _listed(client, key, "/api/v1/channels/list?page=2") == []

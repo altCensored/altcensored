@@ -1674,3 +1674,7 @@ msgstr "Estado"
 #: alt2/templates/_helpers.html
 msgid "Removed"
 msgstr "Removido"
+
+#: alt2/templates/channel/channel_index.html
+msgid "monitored"
+msgstr "monitorizados"

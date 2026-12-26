@@ -5,6 +5,18 @@ Flask and Postgresql based altcensored.com website.
 Production runs behind an nginx server with the included gunicorn as the Flask app server, without Docker.
 
 
+## Try it with Docker
+
+    git clone https://github.com/altCensored/altcensored.git
+    cd altcensored
+    docker compose up
+
+Wait for `Ready` from the `setup` service, then open http://127.0.0.1:8081. It loads the sample data, and you can log in as `demo` / `demo`. Videos play from archive.org, and thumbnails load through altcensored.com.
+
+This is for trying and developing the site, not for running it publicly: it uses Flask's development server and fixed passwords. Changes to the code show up without a rebuild. After changing `requirements.txt`, run `docker compose up --build`. `docker compose down -v` removes the database.
+
+The rest of this file sets the site up without Docker.
+
 ## Requirements
 
 - Python 3.12 or later

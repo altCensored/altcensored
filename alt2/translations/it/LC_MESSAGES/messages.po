@@ -1739,3 +1739,11 @@ msgstr "In Kodi, attiva \"Origini sconosciute\", quindi scegli \"Installa da un 
 #: alt2/templates/about/about_index.html
 msgid "Enter your API key in the add-on settings"
 msgstr "Inserisci la tua chiave API nelle impostazioni dell'add-on"
+
+#: alt2/config.py
+msgid "<b class=\"news-new\">NEW:</b> Both an <a href=\"/about/#api\">API</a> and a <a href=\"/about/#kodi\">Kodi add-on</a> are now available!"
+msgstr "<b class=\"news-new\">NOVITÀ:</b> Sono ora disponibili sia un’<a href=\"/about/#api\">API</a> sia un <a href=\"/about/#kodi\">add-on per Kodi</a>!"
+
+#: alt2/templates/widgets/news.html
+msgid "Close"
+msgstr "Chiudi"

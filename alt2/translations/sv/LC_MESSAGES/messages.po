@@ -1683,3 +1683,11 @@ msgstr "Aktivera \"Okända källor\" i Kodi och välj sedan \"Installera från z
 #: alt2/templates/about/about_index.html
 msgid "Enter your API key in the add-on settings"
 msgstr "Ange din API-nyckel i tilläggets inställningar"
+
+#: alt2/config.py
+msgid "<b class=\"news-new\">NEW:</b> Both an <a href=\"/about/#api\">API</a> and a <a href=\"/about/#kodi\">Kodi add-on</a> are now available!"
+msgstr "<b class=\"news-new\">NYTT:</b> Både ett <a href=\"/about/#api\">API</a> och ett <a href=\"/about/#kodi\">Kodi-tillägg</a> finns nu tillgängliga!"
+
+#: alt2/templates/widgets/news.html
+msgid "Close"
+msgstr "Stäng"

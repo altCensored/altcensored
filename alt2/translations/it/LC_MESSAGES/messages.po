@@ -1719,7 +1719,3 @@ msgstr "Rimosso"
 #: alt2/templates/channel/channel_index.html
 msgid "all"
 msgstr "tutti"
-
-#: alt2/templates/channel/channel_index.html
-msgid "limited by YouTube"
-msgstr "limitati da YouTube"

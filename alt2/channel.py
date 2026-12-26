@@ -1,4 +1,7 @@
-from flask import (Blueprint, render_template, session, make_response, request, jsonify, abort, flash)
+from functools import partial
+
+from flask import (Blueprint, render_template, session, make_response, request, jsonify, abort, flash,
+                   redirect, url_for)
 from markupsafe import Markup
 from sqlalchemy import func, select
 from .database import db_session
@@ -7,7 +10,7 @@ from .pagination import Pagination
 from datatables import ColumnDT, DataTables
 from .util import (channels_latest, channels_deleted, channels_popular, channels_newest, channels_archived,
                    channeli, channeli_videocount, channeli_videos_newest, channeli_videos_popular,
-                   channels_filtered, channels_filtered_count,
+                   channels_deleted_sorted,
                    get_channelcount, get_delchannelcount, get_archivechannelcount, get_current_user, channel_files_url
                    )
 from . import config
@@ -125,33 +128,18 @@ def deleted_feed(page):
     return response
 
 
-@bp.route('/limited', defaults={'page': 1})
-@bp.route('/limited/page/<int:page>')
-def limited(page):
-    return _filtered_listing(page, 'limited', 'latest')
-
-
-def _filtered_listing(page, show, sort):
-    channels = channels_filtered(show, sort, PER_PAGE, (page - 1) * PER_PAGE)
-    if not channels and page != 1:
-        abort(404)
-    count = channels_filtered_count(show)
-    if FLASH_MSG is not None and show != 'deleted':
-        flash(Markup(FLASH_MSG), 'error')
-    return render_template('channel/channel_index.html', pagination=Pagination(page, PER_PAGE, count),
-                           channels=channels, channelcount=count, order=sort, show=show)
-
-
 @bp.route('/deleted/<any(newest, popular):sort>', defaults={'page': 1})
 @bp.route('/deleted/<any(newest, popular):sort>/page/<int:page>')
 def deleted_sorted(sort, page):
-    return _filtered_listing(page, 'deleted', sort)
+    return _channel_listing(page, partial(channels_deleted_sorted, sort), get_delchannelcount, 'delchannelcount',
+                            sort, show_flash=False, show='deleted')
 
 
-@bp.route('/limited/<any(newest, popular):sort>', defaults={'page': 1})
-@bp.route('/limited/<any(newest, popular):sort>/page/<int:page>')
-def limited_sorted(sort, page):
-    return _filtered_listing(page, 'limited', sort)
+# the limited listing is gone (most channels have a limited video): keep old links working
+@bp.route('/limited')
+@bp.route('/limited/<path:rest>')
+def limited(rest=None):
+    return redirect(url_for('channel.index'))
 
 
 @bp.route('/archived', defaults={'page': 1})

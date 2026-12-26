@@ -1663,7 +1663,3 @@ msgstr "Borttagen"
 #: alt2/templates/channel/channel_index.html
 msgid "all"
 msgstr "alla"
-
-#: alt2/templates/channel/channel_index.html
-msgid "limited by YouTube"
-msgstr "begränsade av YouTube"

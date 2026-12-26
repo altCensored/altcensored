@@ -1743,7 +1743,3 @@ msgstr "Supprimé"
 #: alt2/templates/channel/channel_index.html
 msgid "all"
 msgstr "toutes"
-
-#: alt2/templates/channel/channel_index.html
-msgid "limited by YouTube"
-msgstr "limitées par YouTube"

@@ -1672,7 +1672,3 @@ msgstr "Verwijderd"
 #: alt2/templates/channel/channel_index.html
 msgid "all"
 msgstr "alle"
-
-#: alt2/templates/channel/channel_index.html
-msgid "limited by YouTube"
-msgstr "beperkt door YouTube"

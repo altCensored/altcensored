@@ -38,12 +38,9 @@ def test_search_second_page_has_the_other_result(client, monkeypatch, prefix):
 
 # --- channel listings --------------------------------------------------------------
 
-@pytest.mark.parametrize("prefix", ["/channel/archived", "/channel/limited"])
+@pytest.mark.parametrize("prefix", ["/channel/archived"])
 def test_channel_listing_splits_over_two_pages(client, monkeypatch, prefix):
-    from sqlalchemy import true
     monkeypatch.setattr("alt2.channel.PER_PAGE", 1)
-    # no seeded channel has limited videos: let both through the filter
-    monkeypatch.setattr("alt2.util._channel_filter", lambda show: true())
     assert_split(client, prefix, CHANNELS)
     assert client.get(f"{prefix}/page/3").status_code == 404
 

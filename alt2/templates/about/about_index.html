@@ -77,7 +77,7 @@
           </p>
 
           <div class="donate-crypto">
-    <details><summary>
+    <details id="faq"><summary>
     <b>{{ gettext('Frequently Asked Questions') }}</b>
     </summary>
 <div>
@@ -128,7 +128,7 @@ src="https://www.altcensored.com/embed/yN4Uu0OlmTg">
 &lt;/iframe&gt;
 </code></pre>
 <div style="margin-left:0.6em">
-                <details><summary>
+                <details id="privacy"><summary>
 <b>{{ gettext('Privacy Policy') }}</b>
                 </summary>
 
@@ -314,9 +314,8 @@ Logo and favicon are available in high-resolution vector format upon request.</p
       </div>
 
 <script nonce="{{ csp_nonce() }}">
-function openHash(){var e=document.getElementById(location.hash.slice(1));while(e){if(e.tagName==='DETAILS')e.open=true;e=e.parentElement;}}
+function openHash(){var e=document.getElementById(location.hash.slice(1));while(e){if(e.tagName==='DETAILS')e.open=true;e=e.parentElement;}var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();}
 window.addEventListener('hashchange',openHash);openHash();
-var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();
 </script>
 
 {% endblock %}

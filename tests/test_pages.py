@@ -149,3 +149,11 @@ def test_channel_page_survives_unreachable_files_index(client, files_index, monk
     assert "Alpha Channel" in html
     assert "ion-md-download" not in html
     assert ("channel_files_ids", set(), 300) in stored
+
+
+@pytest.mark.parametrize("anchor", ["faq", "privacy", "kodi"])
+def test_footer_and_kodi_anchors_exist(client, anchor):
+    html = client.get("/about/").get_data(as_text=True)
+    assert f'id="{anchor}"' in html
+    if anchor != "kodi":
+        assert f'href="/about/#{anchor}"' in html

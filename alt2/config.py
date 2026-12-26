@@ -87,10 +87,9 @@ AC_S3_ACCESS_KEY=os.getenv('AC_S3_ACCESS_KEY')
 AC_S3_SECRET_KEY=os.getenv('AC_S3_SECRET_KEY')
 
 
-#FLASH_MSG = 'Download preferred videos, Internet Archive is <a href=https://archive.org/details/youtube-Gv4jjFgIP_g class="alert-link" target="_blank" rel="noopener noreferrer" span style="color: darkorange;">limiting access on some items</a>'
-#FLASH_MSG  = "Download preferred videos, Internet Archive is limiting access"
-FLASH_MSG = None
-#FLASH_MSG = '<a href=https://altcensored.com/donate class="alert-link" target="_blank" rel="noopener noreferrer" span style="color: darkorange;">We Need Your Help</a>'
+# News banner on every page (HTML), or None. A visitor who closes it sees it again only when the text changes.
+NEWS = ('<b class="news-new">NEW:</b> Both an <a href="/about/#api">API</a> '
+        'and a <a href="/about/#kodi">Kodi add-on</a> are now available!')
 
 MAIL_SERVER = os.getenv('MAIL_SERVER') or 'smtp.mailersend.net'
 MAIL_PORT = int(os.getenv('MAIL_PORT') or 2525)

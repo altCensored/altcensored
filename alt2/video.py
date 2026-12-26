@@ -2,8 +2,7 @@ import logging
 import json
 import re
 from flask import (
-    Blueprint, render_template, request, make_response, session, current_app, abort, flash, jsonify, redirect, url_for)
-from markupsafe import Markup
+    Blueprint, render_template, request, make_response, session, current_app, abort, jsonify, redirect, url_for)
 from sqlalchemy import func, text, case, select, nullslast
 from sqlalchemy.orm.attributes import flag_modified
 from threading import Thread
@@ -16,13 +15,11 @@ from .util import (videos_newest, videos_popular, videos_latest, get_videocount,
                    videos_trending, increment_video_counter, check_ac_object_exists,
                    get_current_user, has_shown_video, shown_videos)
 from alt2 import csp, talisman
-from . import config
 from . import search as bm25
 
 logger = logging.getLogger(__name__)
 
 bp = Blueprint('video', __name__)
-FLASH_MSG = config.FLASH_MSG
 
 PER_PAGE = 24
 CHANN_MAX_RESULT = 28
@@ -82,8 +79,6 @@ def index(page):
     session['videocount'] = get_videocount()
     pagination = Pagination(page, PER_PAGE, session['videocount'])
     watchlater = get_current_user().watchlater if get_current_user() else None
-    if FLASH_MSG is not None:
-        flash(Markup(FLASH_MSG), 'error')
 
     return render_template('video/video_index.html', pagination=pagination, videos=videos, order=order,
                            watchlater=watchlater)
@@ -100,8 +95,6 @@ def new(page):
     get_videocount()
     pagination = Pagination(page, PER_PAGE, session['videocount'])
     watchlater = get_current_user().watchlater if get_current_user() else None
-    if FLASH_MSG is not None:
-        flash(Markup(FLASH_MSG), 'error')
 
     return render_template('video/video_index.html', pagination=pagination, videos=videos, order=order,
                            watchlater=watchlater)
@@ -118,8 +111,6 @@ def popular(page):
     get_videocount()
     pagination = Pagination(page, PER_PAGE, session['videocount'])
     watchlater = get_current_user().watchlater if get_current_user() else None
-    if FLASH_MSG is not None:
-        flash(Markup(FLASH_MSG), 'error')
 
     return render_template('video/video_index.html', pagination=pagination, videos=videos, order=order,
                            watchlater=watchlater)
@@ -143,8 +134,6 @@ def newest(page):
     get_videocount()
     pagination = Pagination(page, PER_PAGE, session['videocount'])
     watchlater = get_current_user().watchlater if get_current_user() else None
-    if FLASH_MSG is not None:
-        flash(Markup(FLASH_MSG), 'error')
 
     return render_template('video/video_index.html', pagination=pagination, videos=videos, order=order,
                            watchlater=watchlater)
@@ -171,8 +160,6 @@ def watch():
     video_id = request.args.get('v', None)
     playlist = request.args.get('playlist', None)
     userlist: str | None = request.args.get('userlist', None)
-
-    NEW_FLASH_MSG = None
 
     if video_id is None:
         abort(404)
@@ -259,20 +246,6 @@ def watch():
         for plist in plists:
             if video_id not in (plist.videos or []):
                 playlist_titles.append(plist.title)
-
-    #    if FLASH_MSG is not None:
-    #        flash(Markup(FLASH_MSG), 'error')
-
-    # FLASH_MSG = '<a href=' + video_url_download + ' class="alert-link" target="_blank" rel="noopener noreferrer" span
-    # style="color: darkorange;">Download<a> preferred videos, Internet Archive is <a
-    # href=https://archive.org/details/youtube-Gv4jjFgIP_g class="alert-link" target="_blank" rel="noopener
-    # noreferrer" span style="color: darkorange;">limiting access on some items</a>'
-
-    if NEW_FLASH_MSG is not None:
-        flash(Markup(NEW_FLASH_MSG), 'error')
-    else:
-        if FLASH_MSG is not None:
-            flash(Markup(FLASH_MSG), 'error')
 
     return render_template('video/video_item.html', video_url=video_url, video_url_short=video_url_short,
                            video_id=video_id, channel=channel, video=video, videos=videos, cat_id=cat_id, tags=tags,

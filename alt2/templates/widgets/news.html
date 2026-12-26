@@ -1,0 +1,16 @@
+{% if config['NEWS'] %}
+<div class="news" id="news">
+  <div>{{ config['NEWS']|safe }}</div>
+  <button type="button" class="news-close" id="news-close" aria-label="{{ gettext('Close') }}">&times;</button>
+</div>
+<script nonce="{{ csp_nonce() }}">
+  (function () {
+    var box = document.getElementById('news'), text = box.firstElementChild.textContent.trim();
+    try { box.hidden = localStorage.getItem('news') === text; } catch (e) {}
+    document.getElementById('news-close').addEventListener('click', function () {
+      box.hidden = true;
+      try { localStorage.setItem('news', text); } catch (e) {}
+    });
+  })();
+</script>
+{% endif %}

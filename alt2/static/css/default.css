@@ -942,6 +942,42 @@ ul.share-buttons img{
   top: 1px;
 }
 
+/* news banner */
+.news {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 90%;
+  margin: 0 auto 10px;
+  padding: 8px 16px;
+  border: 1px solid #167ac6;
+  border-radius: 3px;
+  background: #eef7fd;
+  color: #222;
+}
+
+.news[hidden] {
+  display: none;
+}
+
+.news-new {
+  color: red;
+}
+
+.news a {
+  text-decoration: underline;
+}
+
+.news-close {
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+
 /* flash starts */
 
 .flash-container {

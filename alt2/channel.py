@@ -1,8 +1,7 @@
 from functools import partial
 
-from flask import (Blueprint, render_template, session, make_response, request, jsonify, abort, flash,
+from flask import (Blueprint, render_template, session, make_response, request, jsonify, abort,
                    redirect, url_for)
-from markupsafe import Markup
 from sqlalchemy import func, select
 from .database import db_session
 from .models import MvVideo, MvChannel
@@ -13,24 +12,20 @@ from .util import (channels_latest, channels_deleted, channels_popular, channels
                    channels_deleted_sorted,
                    get_channelcount, get_delchannelcount, get_archivechannelcount, get_current_user, channel_files_url
                    )
-from . import config
 
 bp = Blueprint('channel', __name__, url_prefix='/channel' )
 
 PER_PAGE = 24
 PER_PAGE_FEED = 100
-FLASH_MSG = config.FLASH_MSG
 
 
-def _channel_listing(page, channels_fn, count_fn, session_key, order, show_flash=True, show=None):
+def _channel_listing(page, channels_fn, count_fn, session_key, order, show=None):
     offset = (page - 1) * PER_PAGE
     channels = channels_fn(PER_PAGE, offset)
     if not channels and page != 1:
         abort(404)
     count_fn()
     pagination = Pagination(page, PER_PAGE, session[session_key])
-    if show_flash and FLASH_MSG is not None:
-        flash(Markup(FLASH_MSG), 'error')
     return render_template('channel/channel_index.html',
                            pagination=pagination, channels=channels,
                            channelcount=session[session_key], order=order, show=show)
@@ -109,7 +104,7 @@ def popular(page):
 @bp.route('/deleted', defaults={'page': 1})
 @bp.route('/deleted/page/<int:page>')
 def deleted(page):
-    return _channel_listing(page, channels_deleted, get_delchannelcount, 'delchannelcount', 'latest', show_flash=False, show='deleted')
+    return _channel_listing(page, channels_deleted, get_delchannelcount, 'delchannelcount', 'latest', show='deleted')
 
 @bp.route('/deleted/feed', defaults={'page': 1})
 @bp.route('/deleted/feed/page/<int:page>')
@@ -132,7 +127,7 @@ def deleted_feed(page):
 @bp.route('/deleted/<any(newest, popular):sort>/page/<int:page>')
 def deleted_sorted(sort, page):
     return _channel_listing(page, partial(channels_deleted_sorted, sort), get_delchannelcount, 'delchannelcount',
-                            sort, show_flash=False, show='deleted')
+                            sort, show='deleted')
 
 
 # the limited listing is gone (most channels have a limited video): keep old links working
@@ -180,9 +175,6 @@ def item(ytc_id,page):
         abort(404)
     pagination = Pagination(page, PER_PAGE, videocount)
     watchlater = get_current_user().watchlater if get_current_user() else None
-    if FLASH_MSG is not None:
-        flash(Markup(FLASH_MSG), 'error')
-
     return render_template('channel/channel_item.html', pagination=pagination, channel=channel, videos=videos, videocount=videocount, order=order, watchlater=watchlater,
                            files_url=channel_files_url(channel.extractor_data))
 

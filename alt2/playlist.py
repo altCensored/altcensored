@@ -4,7 +4,6 @@ from flask import (
 )
 
 logger = logging.getLogger(__name__)
-from markupsafe import Markup
 from sqlalchemy import case
 from sqlalchemy.orm.attributes import flag_modified
 from hashids import Hashids
@@ -14,7 +13,7 @@ from datetime import timezone
 from .database import db_session
 from .models import User, Playlist, MvVideo, Counter
 from .pagination import Pagination
-from . import (util,config)
+from . import util
 from .util import (
     login_required, str_to_bool, title_exists, get_playlistcount, has_shown_video, shown_videos
     )
@@ -25,7 +24,6 @@ title_exist = lazy_gettext('Title exists')
 list_full = lazy_gettext('List is full')
 
 PER_PAGE = 24
-FLASH_MSG = config.FLASH_MSG
 url_orig = 'original_url'
 
 
@@ -40,8 +38,6 @@ def index(page):
         abort(404)
     playlistcount = get_playlistcount()
     pagination = Pagination(page, PER_PAGE, playlistcount)
-    if FLASH_MSG is not None:
-        flash(Markup(FLASH_MSG), 'error')
     shown = shown_videos(playlists)
 
     return render_template('playlist/playlist_index.html',
@@ -59,8 +55,6 @@ def popular(page):
         abort(404)
     playlistcount = get_playlistcount()
     pagination = Pagination(page, PER_PAGE, playlistcount)
-    if FLASH_MSG is not None:
-        flash(Markup(FLASH_MSG), 'error')
     shown = shown_videos(playlists)
 
     return render_template('playlist/playlist_index.html',

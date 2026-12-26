@@ -1,7 +1,7 @@
 version: "2.3"
 services:
   db:
-    image: postgres:16
+    image: paradedb/paradedb:0.27.1-pg18
     restart: always
     shm_size: '512m'
     ports: 

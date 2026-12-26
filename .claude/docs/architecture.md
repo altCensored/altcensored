@@ -29,7 +29,7 @@ Other systems share the database but are not part of this repo:
 
 | System | Role |
 |---|---|
-| `ytac` package | Defines the schema and ORM models, owns migrations, and refreshes the materialized views (`ytac_refresh` timer). Installed in the venv, not pinned in `requirements.txt`. |
+| `ytac` package | Defines the schema and ORM models, owns migrations, and refreshes the materialized views (`ytac_refresh` timer). Pinned in `requirements.txt`: move the pin whenever ytac changes a model or view, or `pip install -r requirements.txt` downgrades it and pages can 500. |
 | `ytac-archive` | Downloads videos and uploads them to IA / S3, and sets the `ia_*` / `ac_exists` flags. |
 | yt-syncac | Legacy sync workers (timers disabled). |
 
@@ -61,8 +61,8 @@ alt2/                 the Flask application package
   static/             css, js, images, flags, static error pages
   translations/       Babel catalogs (de es fr it nl pt sv); messages.pot is the template
 tests/                pytest suite against a real app and seeded PostgreSQL
+translation.sql      menu labels for a new database
 scripts/              check_ytac.sh (offline check), parity scripts, mutation check
-altcen_sample_database_pg_dump.sql   sample data for local development
 ```
 
 ## Application core
@@ -216,7 +216,7 @@ A playlist can store videos that are not in `mv_video` (for example, no longer c
 
 ## Known rough edges
 
-- The old-schema helpers in `tests/seed.py` and `tests/schema.py` are history (the old `migrations/` SQL was removed; see git history). The README still describes the pre-ytac `altcen` database and `altcen-models`.
+- The old-schema helpers in `tests/seed.py` and `tests/schema.py` are history (the old `migrations/` SQL was removed; see git history).
 - `EmailList` uses new column names (`subscribed`, `last_sent`, ...) while `User` keeps its `email_*` names, so code touching both must branch on the model.
 - `scripts/mutation_check.py` points at the retired legacy venv.
 - `alt2/templates/auth_old/` is not referenced by any Python module and looks like a leftover. Two email helpers coexist: `alt2/email.py` (used by `auth/email.py`) and `alt2/services/email.py`.

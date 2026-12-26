@@ -67,3 +67,4 @@ urllib3>=2.0.7,<3.0
 webencodings
 Werkzeug>=3.1,<4.0
 WTForms>=3.2,<4.0
+ytac @ git+https://github.com/altCensored/ytac@b534de2

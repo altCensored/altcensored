@@ -1765,8 +1765,8 @@ msgid "Enter your API key in the add-on settings"
 msgstr "Saisissez votre clé API dans les paramètres de l'extension"
 
 #: alt2/config.py
-msgid "<b class=\"news-new\">NEW:</b> Both an <a href=\"/about/#api\">API</a> and a <a href=\"/about/#kodi\">Kodi add-on</a> are now available!"
-msgstr "<b class=\"news-new\">NOUVEAU :</b> Une <a href=\"/about/#api\">API</a> et une <a href=\"/about/#kodi\">extension Kodi</a> sont maintenant disponibles !"
+msgid "<b class=\"news-new\">NEW:</b> <a href=\"/about/#api\">API</a>, <a href=\"/about/#kodi\">Kodi add-on</a> and <a href=\"/about/#peertube\">PeerTube plugin</a> are now available!"
+msgstr "<b class=\"news-new\">NOUVEAU :</b> L'<a href=\"/about/#api\">API</a>, l'<a href=\"/about/#kodi\">extension Kodi</a> et le <a href=\"/about/#peertube\">plugin PeerTube</a> sont désormais disponibles !"
 
 #: alt2/templates/widgets/news.html
 msgid "Close"

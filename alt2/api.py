@@ -30,6 +30,7 @@ MAX_VIDEO_IDS = 50
 MAX_CHANNEL_IDS = 20
 LIST_PER_PAGE = 50
 SORTS = ('newest', 'popular')
+VIDEO_SORTS = ('latest', 'newest', 'popular', 'trending')  # as on the site
 KEY_RE = re.compile(r'ac_(\d+)_(\d+)_([0-9a-f]{32})')
 VIDEO_COLUMNS = {'description', 'category', 'viewcount', 'tags'}
 CHANNEL_COLUMNS = {'description'}
@@ -230,11 +231,11 @@ def _columns(allowed):
     return cols, None
 
 
-def _sort_and_page():
+def _sort_and_page(sorts=SORTS):
     """(sort, offset) from ?sort=&page=, or an error response."""
     sort = request.args.get('sort', 'newest')
-    if sort not in SORTS:
-        return None, None, _error(400, 'sort must be newest or popular')
+    if sort not in sorts:
+        return None, None, _error(400, 'sort must be one of: ' + ', '.join(sorts))
     try:
         page = int(request.args.get('page', '1'))
     except ValueError:
@@ -308,13 +309,14 @@ def channels():
 @bp.route('/videos/list')
 @api_key_required
 def videos_list():
-    sort, offset, err = _sort_and_page()
+    sort, offset, err = _sort_and_page(VIDEO_SORTS)
     if err:
         return err
     if err := _charge(1):
         return err
     _count_request('videos_list')
-    listing = util.videos_popular if sort == 'popular' else util.videos_newest
+    listing = {'latest': util.videos_latest, 'newest': util.videos_newest,
+               'popular': util.videos_popular, 'trending': util.videos_trending}[sort]
     return jsonify([_video_json(v) for v in listing(LIST_PER_PAGE, offset)])
 
 
@@ -327,8 +329,7 @@ def channels_list():
     if err := _charge(1):
         return err
     _count_request('channels_list')
-    listing = util.channels_popular if sort == 'popular' else util.channels_newest
-    return jsonify(_channels_json(listing(LIST_PER_PAGE, offset)))
+    return jsonify(_channels_json(util.channels_with_videos(sort, LIST_PER_PAGE, offset)))
 
 
 @bp.route('/channels/<channel_id>/videos')

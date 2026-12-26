@@ -123,11 +123,11 @@
 ]</code></pre>
 
           <h4 id="lists">GET /videos/list and /channels/list</h4>
-          <p>All videos or all channels, 50 per page. <b>1 credit per page.</b></p>
+          <p>All videos, or all channels we hold videos for, 50 per page. <b>1 credit per page.</b></p>
           <table class="pure-table pure-table-horizontal">
             <thead><tr><th>Parameter</th><th>Description</th></tr></thead>
             <tbody>
-<tr><td><code>sort</code></td><td>Optional. <code>newest</code> (default: upload date, or channel join date) or <code>popular</code> (YouTube views).</td></tr>
+<tr><td><code>sort</code></td><td>Optional. <code>newest</code> (default: upload date, or channel join date) or <code>popular</code> (YouTube views). Videos also take <code>latest</code> (date removed from YouTube) and <code>trending</code> (views on altCensored).</td></tr>
 <tr><td><code>page</code></td><td>Optional. Page number, starting at 1 (default 1).</td></tr>
             </tbody>
           </table>

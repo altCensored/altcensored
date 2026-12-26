@@ -115,6 +115,12 @@ YouTube channel and video identifiers can also be used') }}:</p>
         <li>{{ gettext('In Kodi, turn on "Unknown sources", then choose "Install from zip file"') }}</li>
         <li>{{ gettext('Enter your API key in the add-on settings') }}</li>
       </ol>
+     <h4 id="peertube">{{ gettext('How can I copy a channel to PeerTube?') }}</h4>
+      <ol>
+        <li>{{ gettext('On your PeerTube server (version 9 or later), the administrator installs the plugin') }} <a href="https://www.npmjs.com/package/peertube-plugin-altcensored" target="_blank"><b><u>peertube-plugin-altcensored</u></b></a> {{ gettext('and turns on video import with a URL') }}</li>
+        <li>{{ gettext('Log in and open "My account", then "Add altCensored channel"') }}</li>
+        <li>{{ gettext('Click "Add" next to a channel and keep the page open until it says "Finished". The videos count against your video quota') }}</li>
+      </ol>
      <h4>{{ gettext('How can I embed videos?') }}</h3>
       <p>{{ gettext('Videos can be embedded (with or without iframes) using the same syntax as YouTube') }}:
         <a href = "https://www.youtube.com/embed/yN4Uu0OlmTg" target="_blank">

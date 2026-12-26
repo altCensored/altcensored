@@ -1747,3 +1747,23 @@ msgstr "<b class=\"news-new\">NOVITÀ:</b> Sono ora disponibili sia un’<a href
 #: alt2/templates/widgets/news.html
 msgid "Close"
 msgstr "Chiudi"
+
+#: alt2/templates/about/about_index.html
+msgid "How can I copy a channel to PeerTube?"
+msgstr "Come posso copiare un canale su PeerTube?"
+
+#: alt2/templates/about/about_index.html
+msgid "On your PeerTube server (version 9 or later), the administrator installs the plugin"
+msgstr "Sul tuo server PeerTube (versione 9 o successiva), l'amministratore installa il plugin"
+
+#: alt2/templates/about/about_index.html
+msgid "and turns on video import with a URL"
+msgstr "e attiva l'importazione di video tramite URL"
+
+#: alt2/templates/about/about_index.html
+msgid "Log in and open \"My account\", then \"Add altCensored channel\""
+msgstr "Accedi e apri \"Il mio account\", poi \"Add altCensored channel\""
+
+#: alt2/templates/about/about_index.html
+msgid "Click \"Add\" next to a channel and keep the page open until it says \"Finished\". The videos count against your video quota"
+msgstr "Fai clic su \"Add\" accanto a un canale e tieni aperta la pagina finché non compare \"Finished\". I video contano per la tua quota video"

@@ -1,33 +1,59 @@
-version: "2.3"
+# Try or develop the site: `docker compose up`, then http://127.0.0.1:8081
+# Not for a public server: Flask's development server, fixed passwords and the demo account.
+x-env: &env
+  ALTC_DATABASE_URL: postgresql+psycopg2://postgres:local@db/ytac
+  ALTC_SECRET_KEY: local-secret-key
+  ALTC_LOGGEDIN_SECRET: local-loggedin-secret
+  YTAC_DATABASE_URL: postgresql://postgres:local@db/ytac
+  CACHE_REDIS_HOST: redis
+  PYTHONDONTWRITEBYTECODE: "1"
+
 services:
   db:
     image: paradedb/paradedb:0.27.1-pg18
-    restart: always
-    shm_size: '512m'
-    ports: 
-      - "5432:5432"
-    environment: 
-      POSTGRES_USER: postgres
-      POSTGRES_DB: altcen
+    shm_size: 512m
+    environment:
+      POSTGRES_DB: ytac
       POSTGRES_PASSWORD: local
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      # over TCP: the server that runs during first-time initialisation listens on the socket only
+      test: pg_isready -h 127.0.0.1 -U postgres -d ytac
+      interval: 3s
+      retries: 40
 
-  web:
-    build:
+  redis:
+    image: redis:8
+
+  # creates the tables and loads the sample data, then exits
+  setup:
+    build: &build
       context: .
       dockerfile: web.Dockerfile
-    restart: always
-    links:
-      - db
-    depends_on:
-      - db
-    ports:
-      - "8081:80"
+    image: altcensored-web
+    environment: *env
     volumes:
       - ./:/app
-    environment:
-      FLASK_APP: alt2
-      FLASK_DEBUG: development
-      ALTC_DATABASE_URL: "${ALTC_DATABASE_URL}"
-      ALTC_SECRET_KEY: "${ALTC_SECRET_KEY}"
-    working_dir: /app
-    command: flask run --host=0.0.0.0 --port=80
+    command: sh docker-setup.sh
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  web:
+    build: *build
+    image: altcensored-web
+    environment: *env
+    volumes:
+      - ./:/app
+    command: flask --app alt2 run --debug --host=0.0.0.0 --port=80
+    ports:
+      - "127.0.0.1:8081:80"
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+volumes:
+  db:

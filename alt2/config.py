@@ -21,20 +21,21 @@ IARCHIVEMETAURL="archive.org/metadata/youtube-"
 
 IARCHIVEITEMFS=os.getenv('IARCHIVEITEMFS')
 
-VIDEOSERVER_URL=os.getenv('VIDEOSERVER_URL')
+# Images and channel art default to altcensored.com's public servers, for copies of the site run by others
+VIDEOSERVER_URL=os.getenv('VIDEOSERVER_URL') or 'https://videos.altcensored.com/videos/'
 #VIDEOSERVER_URL="https://videos.altCensored.com"
 #VIDEOSERVER_URL="https://s3.altCensored.com/videos"
 #IMAGESERVER_URL=os.getenv('IMAGESERVER_URL')
 
-IPROXY=os.getenv('IPROXY')
-IPROXYBIG=os.getenv('IPROXYBIG')
-IPROXYHUGE=os.getenv('IPROXYHUGE')
-IPROXYTW=os.getenv('IPROXYTW')
-IPROXYTWBIG=os.getenv('IPROXYTWBIG')
+IPROXY=os.getenv('IPROXY') or 'https://altcensored.com/ip/180x102/'
+IPROXYBIG=os.getenv('IPROXYBIG') or 'https://altcensored.com/ip/320x180/'
+IPROXYHUGE=os.getenv('IPROXYHUGE') or 'https://altcensored.com/ip/448x252/'
+IPROXYTW=os.getenv('IPROXYTW') or 'https://altcensored.com/ip/144x144/'
+IPROXYTWBIG=os.getenv('IPROXYTWBIG') or 'https://altcensored.com/ip/'
 PROPAGATE_EXCEPTIONS=False
 
-ACIPROXYHUGE=os.getenv('ACIPROXYHUGE')
-ACIPROXY=os.getenv('ACIPROXY')
+ACIPROXYHUGE=os.getenv('ACIPROXYHUGE') or 'https://altcensored.com/acip/448x252/'
+ACIPROXY=os.getenv('ACIPROXY') or 'https://altcensored.com/acip/-x-/'
 
 SUPPORTED_LANGUAGES = {'en': 'English', 'de': 'Deutsch', 'es': 'Español', 'fr': 'Français', 'pt': 'Portuguese', 'nl': 'Nederlandse', 'it': 'Italiano', 'sv': 'Sverige'}
 # Locales whose `translation` table column has a different name. Swedish is `sv`

@@ -38,6 +38,11 @@ The database layout comes from the [ytac](https://github.com/altCensored/ytac) p
         export ALTC_LOGGEDIN_SECRET=change-me-too
         flask --app alt2 run --debug
 
+5. Optional: load sample data, a few channels and videos as altcensored.com shows them. Run this after step 3, with `YTAC_DATABASE_URL` still set. Videos play from archive.org, and thumbnails load through altcensored.com.
+
+        psql -d ytac -f sample_data.sql
+        ytac refresh
+
 To add content, see `ytac channel add` and `ytac sync` in the [ytac README](https://github.com/altCensored/ytac#readme), then run `ytac refresh` to update the views. The admin buttons that run `ytac-archive` need that package, which is private.
 
 admin @ altcensored .com | altcensored @ protonmail .com

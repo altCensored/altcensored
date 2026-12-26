@@ -19,7 +19,7 @@ from sqlalchemy import func, select
 
 from . import config, util
 from .database import db_session
-from .models import MvChannel, MvVideo, User
+from .models import MvChannel, MvVideo, Playlist, User
 from .video import _resolve_video_url
 
 logger = logging.getLogger(__name__)
@@ -32,6 +32,7 @@ LIST_PER_PAGE = 50
 SORTS = ('newest', 'popular')
 VIDEO_SORTS = ('latest', 'newest', 'popular', 'trending')  # as on the site
 CHANNEL_SORTS = ('latest', 'newest', 'popular')
+PLAYLIST_SORTS = ('newest', 'popular')
 KEY_RE = re.compile(r'ac_(\d+)_(\d+)_([0-9a-f]{32})')
 VIDEO_COLUMNS = {'description', 'category', 'viewcount', 'tags'}
 CHANNEL_COLUMNS = {'description'}
@@ -213,6 +214,12 @@ def _channel_json(c, held, columns=()):
     return out
 
 
+def _playlists_json(playlists):
+    shown = util.shown_videos(playlists)
+    return [{'id': p.hashid, 'title': p.title, 'description': p.description, 'videocount': shown[p.id][0],
+             'updated': _date(p.updated), 'public': bool(p.public)} for p in playlists]
+
+
 # --- request parsing ----------------------------------------------------------
 
 def _ids(limit):
@@ -347,6 +354,59 @@ def channel_videos(channel_id):
     _count_request('channel_videos')
     listing = util.channeli_videos_popular if sort == 'popular' else util.channeli_videos_newest
     return jsonify([_video_json(v) for v in listing(channel.extractor_data, LIST_PER_PAGE, offset)])
+
+
+@bp.route('/playlists/list')
+@api_key_required
+def playlists_list():
+    """Public playlists with a video to show, ordered as on the site."""
+    sort, offset, err = _sort_and_page(PLAYLIST_SORTS)
+    if err:
+        return err
+    if err := _charge(1):
+        return err
+    _count_request('playlists_list')
+    order = Playlist.view_counter if sort == 'popular' else Playlist.updated
+    playlists = db_session.execute(
+        select(Playlist).filter(Playlist.public, util.has_shown_video(Playlist))
+        .order_by(order.desc(), Playlist.id.desc()).limit(LIST_PER_PAGE).offset(offset)).scalars().all()
+    return jsonify(_playlists_json(playlists))
+
+
+@bp.route('/playlists/mine')
+@api_key_required
+def playlists_mine():
+    """The key owner's playlists, private and empty ones included, last updated first."""
+    _sort, offset, err = _sort_and_page()
+    if err:
+        return err
+    if err := _charge(1):
+        return err
+    _count_request('playlists_mine')
+    playlists = db_session.execute(
+        select(Playlist).filter(Playlist.user_id == g.api_user_id)
+        .order_by(Playlist.updated.desc(), Playlist.id.desc()).limit(LIST_PER_PAGE).offset(offset)).scalars().all()
+    return jsonify(_playlists_json(playlists))
+
+
+@bp.route('/playlists/<hashid>/videos')
+@api_key_required
+def playlist_videos(hashid):
+    _sort, offset, err = _sort_and_page()
+    if err:
+        return err
+    playlist = db_session.execute(select(Playlist).filter(Playlist.hashid == hashid)).scalar()
+    # someone else's private playlist answers like one that does not exist
+    if playlist is None or not (playlist.public or playlist.user_id == g.api_user_id):
+        return _error(404, 'Unknown playlist')
+    if err := _charge(1):
+        return err
+    _count_request('playlist_videos')
+    ids = list(dict.fromkeys(reversed(playlist.videos or [])))  # the site's order: last added first
+    rows = {v.extractor_data: v for v in db_session.execute(
+        select(MvVideo).filter(MvVideo.extractor_data.in_(ids))).scalars()}
+    held = [rows[i] for i in ids if i in rows]
+    return jsonify([_video_json(v) for v in held[offset:offset + LIST_PER_PAGE]])
 
 
 def _count_request(endpoint):

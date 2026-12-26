@@ -31,6 +31,8 @@
 <tr><td><code>GET /videos/&lt;id&gt;/play</code></td><td>1 credit per video</td></tr>
 <tr><td><code>GET /videos/list</code></td><td>1 credit per page</td></tr>
 <tr><td><code>GET /channels/list</code></td><td>1 credit per page</td></tr>
+<tr><td><code>GET /playlists/list</code>, <code>/playlists/mine</code></td><td>1 credit per page</td></tr>
+<tr><td><code>GET /playlists/&lt;id&gt;/videos</code></td><td>1 credit per page</td></tr>
 <tr><td><code>GET /channels</code></td><td>1 credit per request (up to 20 ids)</td></tr>
 <tr><td><code>GET /channels/&lt;id&gt;/videos</code></td><td>1 credit per page</td></tr>
 <tr><td><code>GET /availability/&lt;id&gt;</code></td><td>free, no key</td></tr>
@@ -133,6 +135,18 @@
           </table>
           <p>Returns an array of video or channel objects, without the optional columns.</p>
 <pre><code>curl -H "X-API-Key: YOUR_KEY" "https://altcensored.com/api/v1/videos/list?sort=popular"</code></pre>
+
+          <h4 id="playlists">Playlists</h4>
+          <p>50 per page. <b>1 credit per page.</b> <code>page</code> is optional and starts at 1.</p>
+          <ul>
+            <li><code>GET /playlists/list</code>: public playlists. <code>sort</code> is <code>newest</code> (default: last updated) or <code>popular</code> (views on altCensored).</li>
+            <li><code>GET /playlists/mine</code>: your own playlists, private ones included.</li>
+            <li><code>GET /playlists/&lt;id&gt;/videos</code>: video objects, last added first. Someone else's private playlist gives <code>404</code>.</li>
+          </ul>
+<pre><code>[
+  { "id": "abc123", "title": "Example playlist", "description": "", "videocount": 12,
+    "updated": "2026-10-07T12:00:00+00:00", "public": true }
+]</code></pre>
 
           <h4 id="channel-videos">GET /channels/&lt;id&gt;/videos</h4>
           <p>The videos we hold for one channel, 50 per page. <b>1 credit per page.</b></p>

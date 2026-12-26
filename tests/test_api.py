@@ -363,6 +363,34 @@ def test_lists_page_and_bad_parameters(client, key, fake_redis):
     assert _reqs(fake_redis) == {"videos_list": 1, "channels_list": 1}
 
 
+# --- playlists ----------------------------------------------------------------
+
+def test_playlist_lists_and_videos(client, key):
+    for path in ("/api/v1/playlists/list", "/api/v1/playlists/list?sort=popular", "/api/v1/playlists/mine"):
+        rows = get(client, path, key).get_json()
+        assert [(p["id"], p["videocount"], p["public"]) for p in rows] == [("plAliceOne01", 2, True)], path
+    # stored as ia, ac: the site shows the last added first
+    assert _listed(client, key, "/api/v1/playlists/plAliceOne01/videos") == ["vid_ac_00003", "vid_ia_00002"]
+    assert _listed(client, key, "/api/v1/playlists/plAliceOne01/videos?page=2") == []
+
+
+@pytest.mark.writes
+def test_private_playlist_is_for_its_owner_only(client, app, sql, key, engine, fake_redis):
+    from sqlalchemy import text
+    with engine.begin() as c:
+        c.execute(text("update playlist set public = false where hashid = 'plAliceOne01'"))
+    other = _key_for(app, sql, "admin")
+    path = "/api/v1/playlists/plAliceOne01/videos"
+    assert get(client, path, other).status_code == 404
+    assert get(client, "/api/v1/playlists/nope/videos", other).status_code == 404
+    assert fake_redis.data == {}
+    for p in ("/api/v1/playlists/list", "/api/v1/playlists/mine"):
+        assert _listed(client, other, p) == []
+    assert len(_listed(client, key, path)) == 2
+    assert _listed(client, key, "/api/v1/playlists/mine") == ["plAliceOne01"]
+    assert _listed(client, key, "/api/v1/playlists/list") == []
+
+
 # --- availability (no key) ----------------------------------------------------
 
 def test_availability_needs_no_key_and_costs_nothing(client, fake_redis):

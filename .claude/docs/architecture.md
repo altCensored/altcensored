@@ -163,7 +163,7 @@ Thumbnails and channel images are never hotlinked from YouTube. They go through 
 | `GET /channels?id=UC..,UC..` | key | 1 | Up to 20 IDs, removed channels included. `videocount` is the videos we serve for the channel (counted in `mv_video`, matches the paging below). Optional `columns=description,thumbnail`. |
 | `GET /channels/<id>/videos?sort=&page=` | key | 1 per page | 50 per page, `newest` (default) or `popular`, no page cap. An empty page is still charged. |
 | `GET /videos/list?sort=&page=` | key | 1 per page | `latest`, `newest` (default), `popular`, `trending`, ordered as on the site. |
-| `GET /channels/list?sort=&page=` | key | 1 per page | `latest`, `newest` (default), `popular`. Only channels with a shown video. |
+| `GET /channels/list?sort=&page=&deleted=` | key | 1 per page | `latest`, `newest` (default), `popular`. Only channels with a shown video. `deleted=1`: only deleted ones, `latest` by date deleted. |
 | `GET /playlists/list?sort=&page=` | key | 1 per page | Public playlists with a shown video, `newest` (default) or `popular` (site views). |
 | `GET /playlists/mine?page=` | key | 1 per page | The key owner's, private and empty ones included. |
 | `GET /playlists/<hashid>/videos?page=` | key | 1 per page | Last added first, as on the site. Someone else's private playlist is `404`. |

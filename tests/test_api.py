@@ -2,7 +2,7 @@
 import re
 
 import pytest
-from sqlalchemy import select
+from sqlalchemy import select, text
 
 from tests.conftest import login
 
@@ -344,6 +344,26 @@ def test_channel_list_leaves_out_channels_without_videos(client, key):
     for sort in ("latest", "newest", "popular"):
         assert _listed(client, key, f"/api/v1/channels/list?sort={sort}") == [CHAN_A]
     assert get(client, "/api/v1/channels/list", key).get_json()[0]["videocount"] == 2
+
+
+def test_channel_list_deleted(client, key, engine):
+    from tests import seed
+
+    def set_deleted(value):
+        with engine.begin() as con:
+            con.execute(text("UPDATE source SET deleted = :v WHERE extractor_data = :id"),
+                        {"v": value, "id": CHAN_A})
+        seed.refresh_matviews(engine)
+
+    # CHAN_B is deleted but holds no video the site shows
+    assert _listed(client, key, "/api/v1/channels/list?deleted=1") == []
+    set_deleted(True)
+    try:
+        for sort in ("latest", "newest", "popular"):
+            assert _listed(client, key, f"/api/v1/channels/list?sort={sort}&deleted=1") == [CHAN_A]
+    finally:
+        set_deleted(False)
+    assert get(client, "/api/v1/channels/list?deleted=yes", key).status_code == 400
 
 
 def test_channel_videos_sort(client, key):

@@ -542,16 +542,19 @@ def channels_popular(PER_PAGE, offset):
 
 
 @cache.memoize(timeout=3600)
-def channels_with_videos(sort, PER_PAGE, offset):
-    """Latest, newest or popular channels, leaving out those we show no video for."""
+def channels_with_videos(sort, PER_PAGE, offset, deleted=False):
+    """Latest, newest or popular channels, leaving out those we show no video for.
+    With deleted, only deleted channels; their latest order is by date deleted, as channels_deleted."""
     order = {'latest': (MvChannel.id.desc(),),
              'newest': (nullslast(MvChannel.published_at.desc()), MvChannel.extractor_data.desc()),
              'popular': (nullslast(MvChannel.view_count.desc()), MvChannel.id.desc())}[sort]
-    return _exec_listing(
-        select(MvChannel).filter(MvChannel.extractor_data.in_(select(MvVideo.source_extractor_data)))
-        .order_by(*order),
-        PER_PAGE, offset,
-    )
+    query = select(MvChannel).filter(MvChannel.extractor_data.in_(select(MvVideo.source_extractor_data)))
+    if deleted:
+        query = query.filter(MvChannel.deleted)
+        if sort == 'latest':
+            order = (nullslast(func.coalesce(MvChannel.deleted_date, MvChannel.added_date).desc()),
+                     MvChannel.extractor_data.desc())
+    return _exec_listing(query.order_by(*order), PER_PAGE, offset)
 
 
 @cache.memoize(timeout=3600)

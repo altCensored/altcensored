@@ -132,6 +132,7 @@
             <tbody>
 <tr><td><code>sort</code></td><td>Optional. <code>newest</code> (default: upload date, or channel join date) or <code>popular</code> (YouTube views). <code>latest</code> is the site's default order (videos: date removed from YouTube; channels: last added). Videos also take <code>trending</code> (views on altCensored).</td></tr>
 <tr><td><code>page</code></td><td>Optional. Page number, starting at 1 (default 1).</td></tr>
+<tr><td><code>deleted</code></td><td>Optional, channels only. <code>1</code> lists deleted channels; <code>latest</code> is then by date deleted.</td></tr>
             </tbody>
           </table>
           <p>Returns an array of video or channel objects. The list endpoints, channel and playlist videos included, take the same <code>columns</code> as the lookups. <code>thumbnail</code> is the address of a picture.</p>

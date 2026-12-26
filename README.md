@@ -43,6 +43,8 @@ The database layout comes from the [ytac](https://github.com/altCensored/ytac) p
         psql -d ytac -f sample_data.sql
         ytac refresh
 
+The user named `admin` is the administrator and gets the admin pages. Register that name yourself before you let anyone else reach the site.
+
 To add content, see `ytac channel add` and `ytac sync` in the [ytac README](https://github.com/altCensored/ytac#readme), then run `ytac refresh` to update the views. The admin buttons that run `ytac-archive` need that package, which is private.
 
 admin @ altcensored .com | altcensored @ protonmail .com
